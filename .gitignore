@@ -1,0 +1,78 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.secrets/
+secrets/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local caches
+.cache/
+hf_cache/
+huggingface/
+tmp/
+temp/
+
+# Training outputs and experiment tracking
+checkpoints/
+checkpoint-*/
+outputs/
+runs/
+logs/
+wandb/
+tensorboard/
+mlruns/
+ray_results/
+lightning_logs/
+artifacts/
+
+# Model weights and exported models
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+*.bin
+
+# Local datasets
+/data/
+/datasets/
+/raw_data/
+/processed_data/
+
+# Large archives
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
