@@ -26,4 +26,32 @@ reports/        阶段总结、数据报告与实验分析
 
 ## 当前状态
 
-阶段 0：仓库骨架已建立。依赖版本将在最小环境验证通过后锁定。
+阶段 1.1：已提供 Qwen2.5-VL 单图推理入口和基础配置。
+
+## 单图推理
+
+使用 Python 3.11 创建环境并安装依赖：
+
+```bash
+pip install -r requirements.txt
+```
+
+先验证配置、图片和最终提示词，不加载模型：
+
+```bash
+python scripts/run_inference.py \
+  --image path/to/image.png \
+  --question "图中有多少个红色圆形？" \
+  --dry-run
+```
+
+运行模型并保存结构化结果：
+
+```bash
+python scripts/run_inference.py \
+  --image path/to/image.png \
+  --question "图中有多少个红色圆形？" \
+  --output-json results/example.json
+```
+
+默认配置位于 `configs/inference/base.yaml`。首次正式运行后，应记录实际的 Python、CUDA、PyTorch 和 Transformers 版本，并生成 `requirements-lock.txt`。
