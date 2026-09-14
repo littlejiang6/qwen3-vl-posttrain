@@ -1,0 +1,1 @@
+"""Structured output format reward."""

@@ -56,11 +56,14 @@ artifacts/
 *.gguf
 *.bin
 
-# Local datasets
+# Local datasets outside the versioned dataset workspace
 /data/
-/datasets/
 /raw_data/
 /processed_data/
+
+# Generated dataset images
+/datasets/images/*
+!/datasets/images/.gitkeep
 
 # Large archives
 *.tar
