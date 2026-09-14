@@ -26,17 +26,21 @@ reports/        阶段总结、数据报告与实验分析
 
 ## 当前状态
 
-阶段 1.1：已提供 Qwen2.5-VL 单图推理入口和基础配置。
+阶段 1.1：已提供面向云端 GPU 的 Qwen2.5-VL 完整推理入口。
+
+## 推理环境
+
+本地代码检查使用 Conda 环境 `D:\anaconda\envs\pytorch`。云服务器应创建独立环境，并根据服务器 CUDA 版本选择对应的 PyTorch 安装源，再安装其余依赖：
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+当前推理基线版本为 PyTorch 2.10.0、Transformers 5.3.0 和 Accelerate 1.13.0。正式评测前还应将 `model.revision` 从 `main` 改为验证过的 Hugging Face commit hash，并生成 `requirements-lock.txt`。
 
 ## 单图推理
 
-使用 Python 3.11 创建环境并安装依赖：
-
-```bash
-pip install -r requirements.txt
-```
-
-先验证配置、图片和最终提示词，不加载模型：
+先检查配置、图片和最终提示词，不加载模型：
 
 ```bash
 python scripts/run_inference.py \
@@ -51,7 +55,33 @@ python scripts/run_inference.py \
 python scripts/run_inference.py \
   --image path/to/image.png \
   --question "图中有多少个红色圆形？" \
-  --output-json results/example.json
+  --sample-id count_circle_000001 \
+  --output-jsonl results/single_image.jsonl
 ```
 
-默认配置位于 `configs/inference/base.yaml`。首次正式运行后，应记录实际的 Python、CUDA、PyTorch 和 Transformers 版本，并生成 `requirements-lock.txt`。
+## JSONL 批量推理
+
+输入清单中的相对图片路径以清单文件所在目录为基准：
+
+```json
+{"sample_id":"count_circle_000001","image_path":"../images/count_circle_000001.png","question":"图中有多少个红色圆形？","metadata":{"answer":"3"}}
+```
+
+运行批量推理：
+
+```bash
+python scripts/run_inference.py \
+  --input-jsonl datasets/manifests/manual_10.jsonl \
+  --output-jsonl results/base_model_10.jsonl
+```
+
+中断后继续时使用 `--resume`。程序会跳过已有的成功样本，并重新尝试失败样本：
+
+```bash
+python scripts/run_inference.py \
+  --input-jsonl datasets/manifests/manual_10.jsonl \
+  --output-jsonl results/base_model_10.jsonl \
+  --resume
+```
+
+默认配置位于 `configs/inference/base.yaml`。每次运行会为每个样本保存回答、耗时、输入/输出 token 数和各 GPU 峰值显存，并在结果旁生成 `.log` 与 `.run.json` 文件，记录有效配置、Git commit、模型 revision、Python/CUDA/GPU 和核心依赖版本。
