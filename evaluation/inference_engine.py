@@ -33,6 +33,7 @@ class InferenceSample:
     metadata: Mapping[str, Any] = field(default_factory=dict)
 
 
+#读取并解析 YAML 配置文件，检查整体及各配置部分的格式是否正确，然后返回配置字典
 def load_config(path: Path) -> dict[str, Any]:
     """Load and validate the top-level YAML configuration."""
     try:
@@ -44,7 +45,7 @@ def load_config(path: Path) -> dict[str, Any]:
     if not resolved.is_file():
         raise ConfigurationError(f"Configuration file does not exist: {resolved}")
     with resolved.open("r", encoding="utf-8") as handle:
-        config = yaml.safe_load(handle)
+        config = yaml.safe_load(handle)     #就是以安全的方式把yaml文件内容加载为python对象
     if not isinstance(config, dict):
         raise ConfigurationError("The configuration root must be a mapping.")
 
@@ -53,6 +54,7 @@ def load_config(path: Path) -> dict[str, Any]:
     return config
 
 
+#确保拿到的是字典
 def section(config: Mapping[str, Any], name: str) -> dict[str, Any]:
     """Return one required mapping section."""
     value = config.get(name)
@@ -61,6 +63,7 @@ def section(config: Mapping[str, Any], name: str) -> dict[str, Any]:
     return value
 
 
+#在不修改原始配置的前提下，用明确传入的命令行参数覆盖配置中的对应项，并返回更新后的新配置。
 def apply_overrides(
     config: Mapping[str, Any],
     *,
@@ -72,7 +75,7 @@ def apply_overrides(
     max_new_tokens: int | None = None,
 ) -> dict[str, Any]:
     """Create a deep-copied configuration with explicit CLI overrides."""
-    updated = deepcopy(dict(config))
+    updated = deepcopy(dict(config))    #深拷贝updated内层字典改变不影响config
     model_config = section(updated, "model")
     generation_config = section(updated, "generation")
     replacements = {
@@ -87,11 +90,16 @@ def apply_overrides(
             model_config[key] = value
     if max_new_tokens is not None:
         generation_config["max_new_tokens"] = max_new_tokens
+
+        #上面修改的model_config和generation_config 都是同样在修改updated相应的部分
+        #a字典包含b、c字典，直接把b、c赋值给其他变量，再从其他变量修改时还是会改变b、c
+
     return updated
 
-
+#将配置序列化后计算 SHA-256 哈希，生成一个用于识别配置内容是否变化的唯一指纹
 def config_digest(config: Mapping[str, Any]) -> str:
     """Return a stable SHA-256 digest for the effective configuration."""
+    #把congig转成json字符串，sort_keys=True表示按键名排序，避免相同配置因字典顺序不同而得到不同结果
     serialized = json.dumps(config, ensure_ascii=False, sort_keys=True, default=str)
     return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
 
@@ -135,6 +143,7 @@ def build_messages(
     return messages
 
 
+#在进行耗时的模型推理之前，检查图片路径是否有效、文件是否存在，以及文件是否能被 Pillow 识别为正常图片，最后返回规范的绝对路径
 def validate_image(path: Path) -> Path:
     """Resolve and decode-check an image before expensive model inference."""
     try:
@@ -143,11 +152,11 @@ def validate_image(path: Path) -> Path:
         raise RuntimeError("Pillow is required to validate image inputs.") from exc
 
     resolved = path.expanduser().resolve()
-    if not resolved.is_file():
+    if not resolved.is_file():  #文件是否存在，目录也不行
         raise FileNotFoundError(f"Image file does not exist: {resolved}")
     try:
         with Image.open(resolved) as image:
-            image.verify()
+            image.verify()      #做完整性检查，检查是不是图片，PIL是不是支持这个格式
     except (OSError, UnidentifiedImageError) as exc:
         raise ValueError(f"Invalid or unsupported image: {resolved}") from exc
     return resolved
@@ -156,27 +165,42 @@ def validate_image(path: Path) -> Path:
 def generation_kwargs(config: Mapping[str, Any]) -> dict[str, Any]:
     """Validate and build keyword arguments for ``model.generate``."""
     generation = section(config, "generation")
+    #generation也是一个字典，保存控制模型如何生成回答的参数
+
     max_new_tokens = int(generation.get("max_new_tokens", 256))
     if max_new_tokens <= 0:
         raise ConfigurationError("`generation.max_new_tokens` must be positive.")
 
-    do_sample = bool(generation.get("do_sample", False))
+    do_sample = bool(generation.get("do_sample", False))        #是否采用随机采样
     kwargs: dict[str, Any] = {
         "max_new_tokens": max_new_tokens,
         "do_sample": do_sample,
-        "num_beams": int(generation.get("num_beams", 1)),
+        "num_beams": int(generation.get("num_beams", 1)),   #束搜索宽度，1表示不采用束搜索
         "repetition_penalty": float(generation.get("repetition_penalty", 1.0)),
+        #重复惩罚系数，1表示不惩罚，大于1会降低模型反复生成相同内容的概率
+
         "use_cache": bool(generation.get("use_cache", True)),
     }
+
     if kwargs["num_beams"] <= 0:
         raise ConfigurationError("`generation.num_beams` must be positive.")
     if kwargs["repetition_penalty"] <= 0:
         raise ConfigurationError("`generation.repetition_penalty` must be positive.")
 
+
+
+    #温度用来调整概率分布的陡峭程度，adjusted_logits = logits / temperature
+    # 大于1时低概率token更容易被选中，结果更随机
+    #小于1时放大高概率token优势，结果更保守
     if do_sample:
         temperature = float(generation.get("temperature", 1.0))
+
+        #选出概率和为top_p的几个最高概率的token为候选
         top_p = float(generation.get("top_p", 1.0))
+
+        #top_k就是只让概率最高的k个token参与采样
         top_k = int(generation.get("top_k", 50))
+
         if temperature <= 0:
             raise ConfigurationError(
                 "`generation.temperature` must be positive when sampling is enabled."
@@ -268,6 +292,8 @@ def _normalize_max_memory(value: Any) -> dict[int | str, str | int] | None:
     if not isinstance(value, dict):
         raise ConfigurationError("`model.max_memory` must be null or a mapping.")
     normalized: dict[int | str, str | int] = {}
+
+    #.isdigit()用来判断字符串中是否全是数字
     for key, limit in value.items():
         normalized[int(key) if str(key).isdigit() else str(key)] = limit
     return normalized
@@ -277,7 +303,7 @@ class QwenVLInferenceEngine:
     """Load one model instance and run sequential image-question inference."""
 
     def __init__(self, config: Mapping[str, Any]) -> None:
-        self.config = deepcopy(dict(config))
+        self.config = deepcopy(dict(config))        #这里不使用深拷贝的话，字典内层的字典仍然和传进来的那个共享
         self.torch: Any = None
         self.model: Any = None
         self.processor: Any = None
@@ -319,28 +345,40 @@ class QwenVLInferenceEngine:
         random.seed(seed)
         torch.manual_seed(seed)
         if torch.cuda.is_available():
-            torch.cuda.manual_seed_all(seed)
+            torch.cuda.manual_seed_all(seed)        #用于给所有 CUDA GPU 的随机数生成器设置相同的随机种子
+
+        #这段代码用于开启 PyTorch 的“确定性计算模式”，尽量让相同输入和配置下的多次运行得到相同结果
+        #warn_only代表如果某个操作没有确定性实现，只发出警告，不中断程序
+        #torch.manual_seed(seed)控制的是随机数序列，但某些 GPU 算法由于并行计算方式，即使随机种子相同，结果仍可能有细微差异
         if bool(runtime_config.get("deterministic", False)):
             torch.use_deterministic_algorithms(True, warn_only=True)
 
+        #保存模型和处理器加载时都会使用的公共参数
         common_kwargs: dict[str, Any] = {
-            "revision": model_config.get("revision", "main"),
-            "cache_dir": model_config.get("cache_dir"),
-            "local_files_only": bool(model_config.get("local_files_only", False)),
+            "revision": model_config.get("revision", "main"),   #指定从模型仓库加载哪个版本
+            "cache_dir": model_config.get("cache_dir"),     #指定模型文件下载后的本地缓存目录
+            "local_files_only": bool(model_config.get("local_files_only", False)),    #控制是否只允许使用本地已有文件
             "trust_remote_code": bool(model_config.get("trust_remote_code", False)),
+            #控制是否允许执行模型仓库提供的自定义 Python 代码
         }
+
         model_kwargs = {
             **common_kwargs,
             "dtype": dtypes[dtype_name],
             "device_map": model_config.get("device_map", "auto"),
-            "low_cpu_mem_usage": True,
+            "low_cpu_mem_usage": True,      #尽量降低加载模型过程中占用的 CPU 内存峰值
         }
-        attention = model_config.get("attn_implementation")
+
+        attention = model_config.get("attn_implementation")     #注意力机制的具体实现方式
+
         if attention:
             model_kwargs["attn_implementation"] = str(attention)
+        #用来限制模型加载和自动分配时，每个设备最多可以使用多少内存
         max_memory = _normalize_max_memory(model_config.get("max_memory"))
         if max_memory:
             model_kwargs["max_memory"] = max_memory
+
+        #用于读取“模型权重卸载目录”
         offload_folder = model_config.get("offload_folder")
         if offload_folder:
             offload_path = Path(str(offload_folder)).expanduser().resolve()
@@ -364,20 +402,32 @@ class QwenVLInferenceEngine:
             **model_kwargs,
         )
         self.model.eval()
+
+        #processor是模型的“输入预处理器和输出解码器”，负责把人类使用的图片、文本和对话消息，转换成模型能够处理的张量
+        #自动加载与模型配套的处理器，通常整合了tokenizer，图片预处理器，chat-template
         self.processor = AutoProcessor.from_pretrained(
             model_name,
             **processor_kwargs,
         )
+
+
         self.torch = torch
         self.input_device = self._find_input_device()
+
+        #_commit_hash为配置对象上的内部属性，一般表示从 Hugging Face Hub 下载模型时实际解析到的 Git commit hash。
+        #resolved_model_revision就是最终解析出的模型版本标识
         self.resolved_model_revision = getattr(self.model.config, "_commit_hash", None)
 
+    #找到模型参数所在的一个真实设备，并把它作为模型输入数据应放置的设备。
     def _find_input_device(self) -> Any:
         for parameter in self.model.parameters():
+            #跳过位于 meta 设备上的参数。meta 参数通常只是保存形状和数据类型等元信息，并没有实际分配内存，因此不能用来执行真实计算。
             if parameter.device.type != "meta":
                 return parameter.device
         raise RuntimeError("Could not determine a non-meta model input device.")
 
+
+    #该方法将模型的名称、请求与实际版本、数据类型及设备分布等信息整理成字典，作为当前模型加载与部署状态的快照返回。
     def model_snapshot(self) -> dict[str, Any]:
         """Return the requested and resolved model placement information."""
         model_config = section(self.config, "model")
@@ -392,12 +442,13 @@ class QwenVLInferenceEngine:
             snapshot["device_map"] = getattr(self.model, "hf_device_map", None)
         return snapshot
 
+    #这个方法用于在模型推理前，清零所有 GPU 的显存峰值统计数据，方便准确统计本次推理的峰值显存
     def _reset_cuda_metrics(self) -> None:
         if not self.torch.cuda.is_available():
             return
         for index in range(self.torch.cuda.device_count()):
-            self.torch.cuda.synchronize(index)
-            self.torch.cuda.reset_peak_memory_stats(index)
+            self.torch.cuda.synchronize(index)          #让 CPU 停下来，等待编号为 index 的 GPU 把之前安排给它的任务全部做完
+            self.torch.cuda.reset_peak_memory_stats(index)      #重置该 GPU 的显存峰值计数器
 
     def _cuda_metrics(self) -> list[dict[str, Any]]:
         if not self.torch.cuda.is_available():
@@ -409,10 +460,15 @@ class QwenVLInferenceEngine:
                 {
                     "index": index,
                     "peak_allocated_mib": round(
+                        #返回编号为 index 的 GPU 上，PyTorch 张量实际占用显存的历史峰值，单位是字节，除是为了把单位换算成MiB
                         self.torch.cuda.max_memory_allocated(index) / 2**20,
                         2,
                     ),
+
+                    #PyTorch 为了提高效率，张量不再使用某块显存后，通常不会立刻把它归还给 GPU，而是保留在缓存池中，方便后续重复利用
+                    #reserved memory = 实际使用的显存 + PyTorch 缓存的显存
                     "peak_reserved_mib": round(
+                        ##返回 PyTorch 显存分配器向 GPU 申请并保留的显存峰值
                         self.torch.cuda.max_memory_reserved(index) / 2**20,
                         2,
                     ),
@@ -422,7 +478,7 @@ class QwenVLInferenceEngine:
 
     def infer(self, sample: InferenceSample) -> dict[str, Any]:
         """Run one sample and return a JSON-serializable success record."""
-        self.load()
+        self.load()     #防御性设计
         image_path = validate_image(sample.image_path)
         prompt_config = section(self.config, "prompt")
         prompt = build_prompt(sample.question, str(prompt_config.get("template", "")))
@@ -435,22 +491,30 @@ class QwenVLInferenceEngine:
 
         inputs = self.processor.apply_chat_template(
             messages,
-            add_generation_prompt=True,
-            tokenize=True,
-            return_dict=True,
-            return_tensors="pt",
+            add_generation_prompt=True,         #在对话末尾添加“现在轮到 assistant 回答”的提示标记
+            tokenize=True,          #不只生成格式化后的文本，还会把文本转换为 token ID
+            return_dict=True,         #将处理结果以类似字典的结构返回，而不是只返回 input_ids
+            return_tensors="pt",        #将结果转换为 PyTorch 张量
         )
+
+        # input_tokens 就是当前这个样本送进模型的输入序列总长度，包括系统提示词、问题、聊天格式标记以及图片对应的视觉 token
         input_tokens = int(inputs["input_ids"].shape[-1])
         inputs = inputs.to(self.input_device)
 
         self._reset_cuda_metrics()
-        started = time.perf_counter()
+
+        started = time.perf_counter()       #这行代码用于记录当前的高精度时间点，通常作为计时的起点
+        #time.perf_counter() 返回的数字本身通常没有实际日期含义，主要用来计算两个时间点之间的差值。它使用高精度、单调递增的计时器，
+        # 不会受到系统时钟调整的影响，因此适合测量程序耗时
+
+        #PyTorch 进入纯推理模式，不记录梯度，也不构建用于反向传播的计算图
         with self.torch.inference_mode():
             output_ids = self.model.generate(
                 **inputs,
                 **generation_kwargs(self.config),
             )
         elapsed = time.perf_counter() - started
+
 
         generated_ids = output_ids[:, input_tokens:]
         output_tokens = int(generated_ids.shape[-1])
@@ -471,7 +535,7 @@ class QwenVLInferenceEngine:
             "response": decoded[0].strip(),
             "metadata": dict(sample.metadata),
             "metrics": {
-                "latency_seconds": round(elapsed, 6),
+                "latency_seconds": round(elapsed, 6),       #四舍五入，最多保留小数点后 6 位
                 "input_tokens": input_tokens,
                 "output_tokens": output_tokens,
                 "output_tokens_per_second": (
