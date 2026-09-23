@@ -26,7 +26,64 @@ reports/        阶段总结、数据报告与实验分析
 
 ## 当前状态
 
-阶段 1.3：已提供面向云端 GPU 的推理入口和结构化输出解析器。
+阶段 2：已实现三个任务族的数据生成器、图像渲染、答案执行、证据提取和反事实验证。已有的云端 GPU 推理入口与输出解析器可直接读取生成清单。
+
+## 数据生成（阶段 2，CPU 即可）
+
+只生成数据时，无需安装模型和 GPU 依赖：
+
+```bash
+python -m pip install -r requirements-data.txt
+```
+
+先生成 10 个原始样本做检查，再生成 100 个原始样本：
+
+```bash
+python scripts/generate_data.py --output-dir datasets/generated/stage2_smoke_10 --num-base-samples 10
+python scripts/generate_data.py --output-dir datasets/generated/stage2_100 --num-base-samples 100
+```
+
+`--num-base-samples` **只计算原始样本**。每个原图另带一个相关反事实和一个无关反事实，因此上述两次运行分别输出 **30 条、300 条记录及对应 PNG**。输出目录必须不存在；已有数据不会被覆盖，重跑时请使用新的目录。默认配置为 `configs/data/stage2.yaml`，可用 `--config`、`--seed` 覆盖。第一版支持难度 1、2，暂不做阶段三的源外切分。
+
+| 任务族 | 答案来源 | 最小证据 | 相关反事实 |
+| --- | --- | --- | --- |
+| `count_by_color_shape` | 按颜色和形状筛选后计数 | 所有匹配对象 | 新增一个匹配对象 |
+| `spatial_relation` | 比较目标与参照物的坐标 | 目标及参照物 | 交换两者位置 |
+| `supplementary_angle` | `180 - 图中已知角度` | 已知角、直线 | 改变已知角并重新绘图 |
+
+三个任务的无关反事实均改变背景颜色，答案及证据保持不变。图中显示对象 ID，供模型引用。角度数值仅出现在图片中；空间关系只使用明确的水平/垂直布局。计数原图含 1–5 个目标，相关变体含 2–6 个目标，暂不包含零计数题，保持证据集合非空。
+
+每次生成得到：
+
+```text
+datasets/generated/stage2_100/
+├── images/                  每条记录一张 PNG
+├── samples.jsonl            场景图、问题、答案、证据、答案程序及反事实组
+├── run.json                 有效配置、种子、数据版本、Git 状态、环境和运行状态
+└── validation_report.json   数量/答案分布及逐项一致性验证结果
+```
+
+`samples.jsonl` 中 `image_path` 相对于清单文件所在目录。真值字段既位于记录顶层，也复制到 `metadata`，以便现有推理流程保留真值；`scene_graph` 可独立重新渲染，`object_regions` 保存对象及 ID 标签的图像区域，`image_sha256` 用于检测图片变化。答案程序是受限操作列表，不执行任意代码。完整字段及设计见 [阶段二说明](docs/stage2_data_engine.md)。
+
+生成时立即验证每条样本及每个反事实组，保存后还会读回全部 PNG，与场景图重新渲染的像素逐一比对。可以独立复核已有数据：
+
+```bash
+python scripts/generate_data.py --output-dir datasets/generated/stage2_100 --validate-only
+```
+
+接入现有推理入口，先执行无需模型的检查：
+
+```bash
+python scripts/run_inference.py --input-jsonl datasets/generated/stage2_100/samples.jsonl --dry-run
+```
+
+实际模型推理时去掉 `--dry-run`，添加 `--output-jsonl results/stage2_base_model.jsonl`。测试使用标准库 `unittest`，无需额外安装 pytest：
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+固定配置和种子可复现相同 JSONL 和 PNG；像素级复现需保持 Pillow 版本及字体一致，`run.json` 的运行时间不参与复现比较。生成目录已被 Git 忽略。程序验证通过率表示数据内部一致性，不能替代模型评测准确率和人工图片检查。
 
 ## 推理环境
 

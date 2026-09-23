@@ -1,0 +1,3 @@
+# CPU-only stage 2; no Torch/Transformers/GPU needed.
+Pillow>=11,<13
+PyYAML==6.0.3

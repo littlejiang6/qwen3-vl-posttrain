@@ -64,6 +64,7 @@ artifacts/
 # Generated dataset images
 /datasets/images/*
 !/datasets/images/.gitkeep
+/datasets/generated/
 
 # Large archives
 *.tar

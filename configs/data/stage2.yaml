@@ -1,0 +1,17 @@
+# 原始样本数：每条另外生成两条反事实，因此总数为 3 倍。
+seed: 42
+num_base_samples: 100
+task_families:
+  - count_by_color_shape
+  - spatial_relation
+  - supplementary_angle
+difficulties: [1, 2]
+width: 800
+height: 640
+object_radius: 28
+line_width: 3
+font_size: 18
+# null 使用 Pillow 内置字体；图内只绘制 ASCII 标签，无中文字体依赖。
+# 自定义 TTF 路径相对于当前 YAML；跨环境复现时须使用相同字体和 Pillow 版本。
+font_path: null
+noise_points: 80
