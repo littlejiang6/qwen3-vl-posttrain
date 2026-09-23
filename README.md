@@ -26,7 +26,7 @@ reports/        阶段总结、数据报告与实验分析
 
 ## 当前状态
 
-阶段 1.1：已提供面向云端 GPU 的 Qwen2.5-VL 完整推理入口。
+阶段 1.3：已提供面向云端 GPU 的推理入口和结构化输出解析器。
 
 ## 推理环境
 
@@ -85,3 +85,23 @@ python scripts/run_inference.py \
 ```
 
 默认配置位于 `configs/inference/base.yaml`。每次运行会为每个样本保存回答、耗时、输入/输出 token 数和各 GPU 峰值显存，并在结果旁生成 `.log` 与 `.run.json` 文件，记录有效配置、Git commit、模型 revision、Python/CUDA/GPU 和核心依赖版本。
+
+## 输出解析（阶段 1.3）
+
+新推理结果的每条 JSONL 记录包含 `parsed`：
+
+```json
+{"evidence":["object_1","object_3"],"analysis":"简短推理","answer":"65","answer_raw":"65 度","answer_unit":"度","parse_success":true,"errors":[]}
+```
+
+解析器要求 `<evidence>`、`<analysis>`、`<answer>` 各出现一次且顺序正确。缺少/重复标签、空字段、多答案及标签外多余文字会返回 `parse_success=false` 和错误代码；原始 `response` 始终保留。带单位的数值答案会去掉单位作为标准答案，同时保存 `answer_raw` 与 `answer_unit`。
+
+已有推理结果无需重新运行模型，可单独解析：
+
+```bash
+python scripts/parse_outputs.py \
+  --input-jsonl results/base_model_10.jsonl \
+  --output-jsonl results/base_model_10.parsed.jsonl
+```
+
+也可以使用 `--text` 解析单条输出。这个解析器只检查结构与答案唯一性，不判断答案是否正确；准确率与证据真值比较在后续评测阶段实现。

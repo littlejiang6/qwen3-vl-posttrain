@@ -27,6 +27,7 @@ from evaluation.inference_engine import (
     section,
     validate_image,
 )
+from evaluation.parse_output import parse_output
 
 
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "configs" / "inference" / "base.yaml"
@@ -534,7 +535,7 @@ def run(args: argparse.Namespace) -> int:
             "sample_count": len(samples),
         },
         "output_jsonl": str(output_path) if output_path else None,
-        "counts": {"ok": 0, "error": 0, "skipped": 0},
+        "counts": {"ok": 0, "error": 0, "skipped": 0, "parse_failed": 0},
         "model": None,
     }
 
@@ -565,6 +566,9 @@ def run(args: argparse.Namespace) -> int:
                 record["created_at"] = utc_now()
                 record["config_digest"] = digest
                 record["model"] = engine.model_snapshot()
+                record["parsed"] = parse_output(record["response"])
+                if not record["parsed"]["parse_success"]:
+                    run_metadata["counts"]["parse_failed"] += 1
                 run_metadata["counts"]["ok"] += 1
                 if output_handle is not None:
                     append_record(output_handle, record)
