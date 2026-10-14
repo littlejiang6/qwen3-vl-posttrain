@@ -162,3 +162,24 @@ python scripts/parse_outputs.py \
 ```
 
 也可以使用 `--text` 解析单条输出。这个解析器只检查结构与答案唯一性，不判断答案是否正确；准确率与证据真值比较在后续评测阶段实现。
+
+## 基线行为记录（阶段 1.4）
+
+在云端完成推理后，用同一份带 `answer`（顶层或 `metadata.answer`）的清单与推理结果离线生成记录，无需再次加载模型：
+
+```bash
+python scripts/record_baseline.py \
+  --manifest datasets/manifests/manual_10.jsonl \
+  --inference-jsonl results/base_model_10.jsonl \
+  --output-dir results/baseline_10_report
+```
+
+输出目录必须不存在；会生成 `records.jsonl`（保留完整推理记录和重新解析结果）、`table.csv`（方便人工检查）和 `summary.json`（计数、严格准确率、有效答案准确率及输入 SHA256）。清单中的 `sample_id` 必须唯一，推理结果允许失败后重试，但拒绝多次成功或混入清单外样本。缺失、推理异常、格式错误、答案错误分别记录，不能混为“答错”。`strict_accuracy` 以清单全体为分母；`valid_answer_accuracy` 只以格式有效的答案为分母。已有推理文件里若带 `parsed`，会与原文重新解析的结果核对，防止旧解析结果混入。
+
+可选的人工观察清单每行形如：
+
+```json
+{"sample_id":"count_circle_000001","visual_use_observation":"apparent_reference","notes":"提到了图中对象的颜色"}
+```
+
+通过 `--annotations-jsonl path/to/review.jsonl` 传入。观察值为 `apparent_reference`、`no_visible_reference`、`uncertain`；未标注为 `not_assessed`。表中的 `image_dependence_assessment` 始终为 `not_determined`：这些观察只描述输出文本的表象，**不能证明模型真的看图**。后续应通过图像移除/文本对照及反事实配对实验评估视觉依赖性。阶段 1 的 10 张人工图片目前尚未随仓库提供；本脚本不生成虚构图像、真值或模型结果。相同记录程序可复用于后续批量推理。
