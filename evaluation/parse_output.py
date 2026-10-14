@@ -10,17 +10,30 @@ import re
 import unicodedata
 from typing import Any
 
-
+#它用来识别模型回答中的 <evidence>、</analysis>、<answer> 等标签
 _TAG = re.compile(r"<\s*(/?)\s*(evidence|analysis|answer)\s*>", re.IGNORECASE)
+
 _SECTIONS = ("evidence", "analysis", "answer")
+
+#用来识别 evidence 内容中的分隔符
 _EVIDENCE_SEPARATOR = re.compile(r"[,，;；、\n]+")
+
+#用来识别答案开头的“答案：”一类前缀
 _ANSWER_PREFIX = re.compile(r"^(?:答案|最终答案|answer|final answer)\s*[:：]\s*", re.I)
+
+#用来检查答案里是否出现“多个候选答案”的连接写法，独立的英文 or/and  |  中文的 或者/或/和  |  两边可带空格的 /
 _MULTIPLE_ALTERNATIVES = re.compile(r"\b(?:or|and)\b|(?:或者|或|和)|\s*/\s*", re.I)
+
+#用于匹配数字文本的正则表达式字符串，支持正负号、千位分隔逗号、小数和 /整数 形式
 _NUMERIC = r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:/\d+)?"
+
+#它匹配一个数字，后面可带单位，数字和单位之间允许有空白，且必须匹配整个字符串
 _NUMBER_WITH_UNIT = re.compile(
     rf"^(?P<number>{_NUMERIC})\s*(?P<unit>°|度|个|cm|mm|km|m|kg|g|厘米|毫米|千米|米|千克|克)?$",
     re.I,
 )
+
+
 _TWO_NUMBERS = re.compile(rf"^{_NUMERIC}\s*[,，;；、]\s*{_NUMERIC}$")
 
 
@@ -67,7 +80,10 @@ def parse_output(response: str) -> dict[str, Any]:
         "errors": [],
     }
     errors: list[str] = result["errors"]
+    #找出 response 中所有符合 _TAG 规则的标签，并保存为列表
     tags = list(_TAG.finditer(response))
+
+    #re.Match[str] 表示：正则表达式在字符串（str）中找到的一次匹配结果对象
     positions: dict[tuple[str, str], list[re.Match[str]]] = {}
     for tag in tags:
         name = tag.group(2).lower()

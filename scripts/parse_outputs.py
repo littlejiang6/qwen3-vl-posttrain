@@ -11,6 +11,9 @@ from typing import Any, Sequence
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+#sys.path 是 Python 导入模块时查找目录的列表
+#就是把项目根目录插入列表最前面
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
