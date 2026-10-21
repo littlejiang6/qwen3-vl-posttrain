@@ -38,7 +38,7 @@ _TWO_NUMBERS = re.compile(rf"^{_NUMERIC}\s*[,，;；、]\s*{_NUMERIC}$")
 
 
 def _normalize_answer(raw: str) -> tuple[str, str | None]:
-    value = unicodedata.normalize("NFKC", raw).strip()
+    value = unicodedata.normalize("NFKC", raw).replace("\u2212", "-").strip()
     value = _ANSWER_PREFIX.sub("", value).strip()
     value = value.rstrip(".。!！;； ").strip()
     match = _NUMBER_WITH_UNIT.fullmatch(value)

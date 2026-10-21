@@ -122,6 +122,8 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Validate config and images without loading model weights.",
     )
+    parser.add_argument("--text-only", action="store_true",
+                        help="Omit the image entirely; accept question-only JSONL and preserve the same prompt.")
 
     parser.add_argument("--model", help="Override model.name_or_path.")
     parser.add_argument("--revision", help="Override model.revision.")
@@ -227,6 +229,7 @@ def sample_from_mapping(
     *,
     base_dir: Path,
     line_number: int,
+    text_only: bool = False,
 ) -> InferenceSample:
     #这里payload必须是键值映射的类型，其中键必须是str，值可以是任何
     #这里的*表示的是后面的参数只能通过命名参数的方法传递
@@ -242,7 +245,7 @@ def sample_from_mapping(
         raise ConfigurationError(f"Line {line_number}: sample_id is required.")
     if not question:
         raise ConfigurationError(f"Line {line_number}: question is required.")
-    if not isinstance(image_value, str) or not image_value.strip():
+    if not text_only and (not isinstance(image_value, str) or not image_value.strip()):
         raise ConfigurationError(f"Line {line_number}: image_path is required.")
 
     #metadata为这条样本的补充信息
@@ -255,7 +258,7 @@ def sample_from_mapping(
     #InferenceSample 是一张“推理任务单”，把一次推理所需要的样本编号、图片、问题和附加信息装在一起
     return InferenceSample(
         sample_id=sample_id,
-        image_path=_resolve_image(image_value, base_dir),
+        image_path=None if text_only else _resolve_image(image_value, base_dir),
         question=question,
         metadata=metadata,
     )
@@ -264,7 +267,7 @@ def sample_from_mapping(
 
 #用来逐行读取并校验 JSONL 样本清单，将其中的数据转换成 InferenceSample 对象列表。
 #limit为样本数的上限，None则为没有上限
-def load_manifest(path: Path, limit: int | None = None) -> list[InferenceSample]:
+def load_manifest(path: Path, limit: int | None = None, *, text_only: bool = False) -> list[InferenceSample]:
     """Load a JSONL manifest while rejecting malformed or duplicate samples."""
 
     resolved = path.expanduser().resolve()
@@ -297,6 +300,7 @@ def load_manifest(path: Path, limit: int | None = None) -> list[InferenceSample]
                 payload,
                 base_dir=resolved.parent,
                 line_number=line_number,
+                text_only=text_only,
             )
 
             if sample.sample_id in seen:
@@ -317,12 +321,12 @@ def load_manifest(path: Path, limit: int | None = None) -> list[InferenceSample]
 #根据命令行参数选择从 JSONL 清单批量加载样本，或者直接根据单张图片和问题创建一个 InferenceSample 对象列表。
 def load_samples(args: argparse.Namespace) -> list[InferenceSample]:
     if args.input_jsonl:
-        return load_manifest(args.input_jsonl, args.limit)
+        return load_manifest(args.input_jsonl, args.limit, text_only=args.text_only)
     image_path = args.image.expanduser().resolve()
     return [
         InferenceSample(
             sample_id=(args.sample_id or image_path.stem).strip(),
-            image_path=image_path,
+            image_path=None if args.text_only else image_path,
             question=args.question.strip(),
         )
     ]
@@ -369,6 +373,24 @@ def prepare_output(
                 f"Output already exists: {resolved}. Use --resume or --overwrite."
             )
     return resolved, set()      #文件之前不存在或者允许覆盖，那直接返回空集合
+
+
+def validate_resume_records(path: Path, config: Mapping[str, Any]) -> None:
+    """Prevent mixed input conditions; accept equivalent pre-stage-3 image records."""
+    mode = section(config, "runtime").get("input_mode", "image")
+    allowed = {config_digest(config)}
+    if mode == "image":
+        legacy = dict(config)
+        legacy["runtime"] = {key: value for key, value in section(config, "runtime").items() if key != "input_mode"}
+        allowed.add(config_digest(legacy))
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        previous = json.loads(line)
+        if previous.get("input_mode", "image") != mode:
+            raise ConfigurationError("Cannot resume with a different image/text-only mode")
+        if previous.get("config_digest") not in allowed:
+            raise ConfigurationError("Cannot resume with a different inference configuration")
 
 
 #把一条记录转换成 JSON，追加写入已经打开的 JSONL 文件，然后立即刷新写入缓冲区
@@ -421,7 +443,8 @@ def dry_run_summary(
     preview: list[dict[str, Any]] = []      #样本消息预览列表
     count = 0
     for sample in samples:
-        image_path = validate_image(sample.image_path)          #验证路径是否存在、图片格式、图片完整性
+        text_only = section(config, "runtime").get("input_mode", "image") == "text_only"
+        image_path = None if text_only else validate_image(sample.image_path)  # 无图模式不会读取图片
 
         #就是把question填入template中
         prompt = build_prompt(sample.question, str(prompt_config.get("template", "")))
@@ -439,6 +462,7 @@ def dry_run_summary(
             preview.append({"sample_id": sample.sample_id, "messages": messages})
     return {
         "status": "dry-run-ok",
+        "input_mode": section(config, "runtime").get("input_mode", "image"),
         "sample_count": count,
         "config_digest": config_digest(config),
         "model": section(config, "model"),
@@ -458,7 +482,8 @@ def error_record(
         "sample_id": sample.sample_id,
         "status": "error",
         "created_at": utc_now(),
-        "image_path": str(sample.image_path),
+        "image_path": str(sample.image_path) if sample.image_path is not None else None,
+        "input_mode": "text_only" if sample.image_path is None else "image",
         "question": sample.question,
         "metadata": dict(sample.metadata),
         "config_digest": digest,
@@ -482,6 +507,8 @@ def run(args: argparse.Namespace) -> int:
     )
 
     runtime = section(config, "runtime")
+    # 唯一变化是移除图像，系统提示和输出格式保持一致，以便进行成对对照。
+    runtime["input_mode"] = "text_only" if args.text_only else "image"
 
     #output_jsonl表示模型推理结果要保存到哪个 JSONL 文件
     output_path_hint = args.output_jsonl.expanduser().resolve() if args.output_jsonl else None
@@ -513,6 +540,8 @@ def run(args: argparse.Namespace) -> int:
 
     #获得该配置唯一的哈希指纹
     digest = config_digest(config)
+    if args.resume and output_path is not None and output_path.exists():
+        validate_resume_records(output_path, config)
     #元数据文件的路径
     metadata_path = args.run_metadata
 

@@ -28,7 +28,7 @@ class InferenceSample:
     """One image-question pair."""
 
     sample_id: str
-    image_path: Path
+    image_path: Path | None
     question: str
     metadata: Mapping[str, Any] = field(default_factory=dict)
 
@@ -118,7 +118,7 @@ def build_prompt(question: str, template: str) -> str:
 
 
 def build_messages(
-    image_path: Path,
+    image_path: Path | None,
     prompt: str,
     system_prompt: str | None,
 ) -> list[dict[str, Any]]:
@@ -134,10 +134,8 @@ def build_messages(
     messages.append(
         {
             "role": "user",
-            "content": [
-                {"type": "image", "path": str(image_path)},
-                {"type": "text", "text": prompt},
-            ],
+            "content": ([{"type": "image", "path": str(image_path)}] if image_path is not None else [])
+            + [{"type": "text", "text": prompt}],
         }
     )
     return messages
@@ -479,7 +477,12 @@ class QwenVLInferenceEngine:
     def infer(self, sample: InferenceSample) -> dict[str, Any]:
         """Run one sample and return a JSON-serializable success record."""
         self.load()     #防御性设计
-        image_path = validate_image(sample.image_path)
+        input_mode = section(self.config, "runtime").get("input_mode", "image")
+        if input_mode not in ("image", "text_only"):
+            raise ConfigurationError("runtime.input_mode must be image or text_only")
+        if input_mode == "image" and sample.image_path is None:
+            raise ConfigurationError("Image mode requires an image")
+        image_path = validate_image(sample.image_path) if input_mode == "image" else None
         prompt_config = section(self.config, "prompt")
         prompt = build_prompt(sample.question, str(prompt_config.get("template", "")))
         system_prompt = prompt_config.get("system")
@@ -529,7 +532,8 @@ class QwenVLInferenceEngine:
         return {
             "sample_id": sample.sample_id,
             "status": "ok",
-            "image_path": str(image_path),
+            "image_path": str(image_path) if image_path is not None else None,
+            "input_mode": input_mode,
             "question": sample.question.strip(),
             "prompt": prompt,
             "response": decoded[0].strip(),

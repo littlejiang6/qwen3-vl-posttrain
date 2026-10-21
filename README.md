@@ -26,7 +26,21 @@ reports/        阶段总结、数据报告与实验分析
 
 ## 当前状态
 
-阶段 2：已实现三个任务族的数据生成器、图像渲染、答案执行、证据提取和反事实验证。已有的云端 GPU 推理入口与输出解析器可直接读取生成清单。
+阶段 3 的 CPU 数据链路已实现：四个任务族、难度 1–5、组级切分、四种源外测试、文本先验诊断和质量报告。默认发布为 2,000 道原题及其两个反事实，共 6,000 条图片记录。真实模型的有图/text-only 对照需要在有模型权重的环境运行，完成后才能确认视觉依赖验收。阶段 2 的原入口和数据格式继续可用。
+
+## 阶段 3 操作入口
+
+完整设计、难度定义、切分配额和云端操作见 [阶段三操作说明](docs/stage3_data_engine.md)，本次实际结果见 [阶段三总结](reports/stage3_summary.md) 和 [数据质量报告](reports/data_report_stage3_v001.md)。
+
+```bash
+python scripts/generate_stage3.py --output-dir datasets/generated/stage3_smoke_80 --num-base-samples 80
+python scripts/generate_stage3.py --output-dir datasets/generated/stage3_2000
+python scripts/generate_stage3.py --output-dir datasets/generated/stage3_2000 --validate-only
+python scripts/run_inference.py --input-jsonl datasets/generated/stage3_2000/splits/test_iid.jsonl --dry-run
+python scripts/run_inference.py --input-jsonl datasets/generated/stage3_2000/text_only/test_iid.jsonl --text-only --dry-run
+```
+
+已有输出目录不会被覆盖；本地若已有本次生成的数据，直接运行 `--validate-only`，再次生成请换目录。Windows 终端遇到中文或数学符号编码问题时使用 `python -X utf8 ...`。计数单位为原始问题/反事实组，默认每类 500 组；难度 5 的 100 组全部保留在 `test_difficulty`，不会进入训练或调参集。
 
 ## 数据生成（阶段 2，CPU 即可）
 

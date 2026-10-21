@@ -20,6 +20,11 @@ def completion(evidence: str, analysis: str, answer: str) -> str:
 
 
 class ParserTests(unittest.TestCase):
+    def test_unicode_minus_is_normalized_for_stage3_differences(self) -> None:
+        parsed = parse_output(completion("o1, o2", "前者减去后者", "−3"))
+        self.assertTrue(parsed["parse_success"])
+        self.assertEqual(parsed["answer"], "-3")
+
     def test_valid_output_extracts_all_sections(self) -> None:
         parsed = parse_output(completion("object_1, object_3", "相加得到 65", "65"))
         self.assertTrue(parsed["parse_success"])

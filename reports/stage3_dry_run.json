@@ -1,0 +1,37 @@
+{
+  "train": {
+    "image_status": "dry-run-ok",
+    "text_only_status": "dry-run-ok",
+    "sample_count": 3600
+  },
+  "validation": {
+    "image_status": "dry-run-ok",
+    "text_only_status": "dry-run-ok",
+    "sample_count": 600
+  },
+  "test_iid": {
+    "image_status": "dry-run-ok",
+    "text_only_status": "dry-run-ok",
+    "sample_count": 600
+  },
+  "test_template": {
+    "image_status": "dry-run-ok",
+    "text_only_status": "dry-run-ok",
+    "sample_count": 300
+  },
+  "test_style": {
+    "image_status": "dry-run-ok",
+    "text_only_status": "dry-run-ok",
+    "sample_count": 300
+  },
+  "test_parameter": {
+    "image_status": "dry-run-ok",
+    "text_only_status": "dry-run-ok",
+    "sample_count": 300
+  },
+  "test_difficulty": {
+    "image_status": "dry-run-ok",
+    "text_only_status": "dry-run-ok",
+    "sample_count": 300
+  }
+}
