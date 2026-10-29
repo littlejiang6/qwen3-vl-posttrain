@@ -2,7 +2,7 @@
 
 基于证据可验证奖励与反事实课程学习的多模态推理强化学习后训练项目。
 
-项目以 `Qwen2.5-VL-3B-Instruct` 为基础模型，构建视觉数学、几何和空间关系等可程序验证的数据，依次开展 SFT、GRPO/DAPO 训练，并比较答案、证据、反事实与动态课程奖励对源外准确率、视觉依赖性和训练效率的影响。
+项目以 `Qwen/Qwen3-VL-4B-Instruct` 为基础模型，构建视觉数学、几何和空间关系等可程序验证的数据，依次开展 SFT、GRPO/DAPO 训练，并比较答案、证据、反事实与动态课程奖励对源外准确率、视觉依赖性和训练效率的影响。
 
 ## 核心研究问题
 
@@ -107,7 +107,11 @@ python -m unittest discover -s tests -v
 python -m pip install -r requirements.txt
 ```
 
-当前推理基线版本为 PyTorch 2.10.0、Transformers 5.3.0 和 Accelerate 1.13.0。正式评测前还应将 `model.revision` 从 `main` 改为验证过的 Hugging Face commit hash，并生成 `requirements-lock.txt`。
+当前依赖固定为 PyTorch 2.10.0、Transformers 5.3.0 和 Accelerate 1.13.0；已核验本地 AutoModel 映射为 `Qwen3VLForConditionalGeneration`。GPU 训练/正式推理建议使用 Linux CUDA 环境。完整 4B 预训练权重的基线评测仍需在目标机器完成，正式评测前将 `model.revision` 从 `main` 改为已验收的 Hugging Face commit，并生成 `requirements-lock.txt`。
+
+默认图片预算为 262,144–1,048,576 像素，对应约 256–1024 个视觉 token；这是面积而非边长，Qwen3-VL 按 `16 × 2 = 32` 像素单元处理图片。程序直接设置实际 image processor 的 `size`，在生成前校验图像 patch、网格与视觉占位 token 一致性。推理结果包含实际 `visual_tokens`、`image_grid_thw`、`processed_image_sizes`；运行快照记录 processor/tokenizer 类型、有效图片预算和模板哈希。抽查缩放后的数字、ID 和细线，不能只看原图。
+
+迁移详情及云端复验见 [Qwen3-VL 迁移说明](docs/qwen3_vl_migration.md)。默认 4B Instruct；低成本调试可传 `--model Qwen/Qwen3-VL-2B-Instruct`，使用独立输出目录并重建该模型的基线。
 
 ## 单图推理
 
@@ -127,7 +131,7 @@ python scripts/run_inference.py \
   --image path/to/image.png \
   --question "图中有多少个红色圆形？" \
   --sample-id count_circle_000001 \
-  --output-jsonl results/single_image.jsonl
+  --output-jsonl results/qwen3vl4b_single_image.jsonl
 ```
 
 ## JSONL 批量推理
@@ -143,15 +147,15 @@ python scripts/run_inference.py \
 ```bash
 python scripts/run_inference.py \
   --input-jsonl datasets/manifests/manual_10.jsonl \
-  --output-jsonl results/base_model_10.jsonl
+  --output-jsonl results/qwen3vl4b_base_model_10.jsonl
 ```
 
-中断后继续时使用 `--resume`。程序会跳过已有的成功样本，并重新尝试失败样本：
+中断后继续时使用 `--resume`。程序会跳过已有的成功样本，并重新尝试失败样本。模型或像素预算变化时会拒绝续跑；本次迁移请使用新的 `qwen3vl4b_` 结果文件：
 
 ```bash
 python scripts/run_inference.py \
   --input-jsonl datasets/manifests/manual_10.jsonl \
-  --output-jsonl results/base_model_10.jsonl \
+  --output-jsonl results/qwen3vl4b_base_model_10.jsonl \
   --resume
 ```
 
@@ -171,8 +175,8 @@ python scripts/run_inference.py \
 
 ```bash
 python scripts/parse_outputs.py \
-  --input-jsonl results/base_model_10.jsonl \
-  --output-jsonl results/base_model_10.parsed.jsonl
+  --input-jsonl results/qwen3vl4b_base_model_10.jsonl \
+  --output-jsonl results/qwen3vl4b_base_model_10.parsed.jsonl
 ```
 
 也可以使用 `--text` 解析单条输出。这个解析器只检查结构与答案唯一性，不判断答案是否正确；准确率与证据真值比较在后续评测阶段实现。
@@ -184,7 +188,7 @@ python scripts/parse_outputs.py \
 ```bash
 python scripts/record_baseline.py \
   --manifest datasets/manifests/manual_10.jsonl \
-  --inference-jsonl results/base_model_10.jsonl \
+  --inference-jsonl results/qwen3vl4b_base_model_10.jsonl \
   --output-dir results/baseline_10_report
 ```
 

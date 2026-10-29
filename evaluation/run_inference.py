@@ -1,4 +1,4 @@
-"""Cloud-ready CLI for single-image and JSONL Qwen2.5-VL inference."""
+"""Cloud-ready CLI for single-image and JSONL Qwen3-VL inference."""
 
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ from evaluation.inference_engine import (
     environment_snapshot,
     generation_kwargs,
     load_config,
+    processor_pixel_bounds,
     section,
     validate_image,
 )
@@ -48,7 +49,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     #description在--help时会显示，为程序说明
     parser = argparse.ArgumentParser(
         description=(
-            "Run Qwen2.5-VL inference for one local image or a JSONL manifest."
+            "Run Qwen3-VL inference for one local image or a JSONL manifest."
         )
     )
 
@@ -466,6 +467,7 @@ def dry_run_summary(
         "sample_count": count,
         "config_digest": config_digest(config),
         "model": section(config, "model"),
+        "processor": processor_pixel_bounds(config),
         "generation": generation_kwargs(config),
         "preview": preview,
     }

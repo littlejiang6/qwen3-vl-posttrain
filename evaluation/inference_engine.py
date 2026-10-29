@@ -1,4 +1,4 @@
-"""Reusable Qwen2.5-VL inference engine for local or cloud GPU execution."""
+"""Reusable Qwen3-VL inference engine for local or cloud GPU execution."""
 
 from __future__ import annotations
 
@@ -17,6 +17,8 @@ from typing import Any, Mapping, Sequence
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_MIN_PIXELS = 256 * 32 * 32
+DEFAULT_MAX_PIXELS = 1024 * 32 * 32
 
 
 class ConfigurationError(ValueError):
@@ -51,6 +53,7 @@ def load_config(path: Path) -> dict[str, Any]:
 
     for name in ("model", "processor", "generation", "prompt", "runtime"):
         section(config, name)
+    processor_pixel_bounds(config)
     return config
 
 
@@ -61,6 +64,67 @@ def section(config: Mapping[str, Any], name: str) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise ConfigurationError(f"Missing or invalid `{name}` section.")
     return value
+
+
+def processor_pixel_bounds(config: Mapping[str, Any]) -> dict[str, int]:
+    """Validate pixel area limits before loading weights, including in dry runs."""
+    processor = section(config, "processor")
+    bounds = {
+        "min_pixels": processor.get("min_pixels", DEFAULT_MIN_PIXELS),
+        "max_pixels": processor.get("max_pixels", DEFAULT_MAX_PIXELS),
+    }
+    for key, value in bounds.items():
+        if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+            raise ConfigurationError(f"`processor.{key}` must be a positive integer.")
+    if bounds["max_pixels"] < bounds["min_pixels"]:
+        raise ConfigurationError(
+            "`processor.max_pixels` must be at least `processor.min_pixels`."
+        )
+    return bounds
+
+
+def configure_image_processor(processor: Any, bounds: Mapping[str, int]) -> None:
+    """Set the effective area limits on the image processor, not the tokenizer."""
+    image_processor = processor.image_processor
+    image_processor.size = {
+        "shortest_edge": bounds["min_pixels"],
+        "longest_edge": bounds["max_pixels"],
+    }
+
+
+def visual_input_metrics(
+    inputs: Mapping[str, Any], processor: Any, *, expect_image: bool
+) -> dict[str, Any]:
+    """Verify single-image patch/token alignment and report actual resize results."""
+    grid_tensor = inputs.get("image_grid_thw")
+    pixels = inputs.get("pixel_values")
+    token_ids = inputs["input_ids"].tolist()[0]
+    image_token_id = processor.image_token_id
+    token_count = token_ids.count(image_token_id)
+    if not expect_image:
+        if grid_tensor is not None or pixels is not None or token_count:
+            raise ConfigurationError("Text-only inputs unexpectedly contain image data.")
+        return {"visual_tokens": 0, "image_grid_thw": [], "processed_image_sizes": []}
+    if grid_tensor is None or pixels is None:
+        raise ConfigurationError("Image inputs are missing pixel_values or image_grid_thw.")
+    grid = grid_tensor.tolist()
+    if len(grid) != 1 or len(grid[0]) != 3 or any(value <= 0 for value in grid[0]):
+        raise ConfigurationError("Expected one valid image_grid_thw for a single image.")
+    temporal, height, width = grid[0]
+    image_processor = processor.image_processor
+    patch_size = int(image_processor.patch_size)
+    merge_size = int(image_processor.merge_size)
+    if patch_size <= 0 or merge_size <= 0 or height % merge_size or width % merge_size:
+        raise ConfigurationError("Image grid is incompatible with the spatial merge size.")
+    patches = temporal * height * width
+    visual_tokens = patches // merge_size**2
+    if int(pixels.shape[0]) != patches or token_count != visual_tokens:
+        raise ConfigurationError("Image patches, grid and placeholder tokens do not match.")
+    return {
+        "visual_tokens": visual_tokens,
+        "image_grid_thw": grid,
+        "processed_image_sizes": [{"height": height * patch_size, "width": width * patch_size}],
+    }
 
 
 #在不修改原始配置的前提下，用明确传入的命令行参数覆盖配置中的对应项，并返回更新后的新配置。
@@ -310,7 +374,7 @@ class QwenVLInferenceEngine:
 
     def load(self) -> None:
         """Load the model and processor exactly once."""
-        if self.model is not None:
+        if self.model is not None and self.processor is not None and self.input_device is not None:
             return
         try:
             import torch
@@ -321,7 +385,7 @@ class QwenVLInferenceEngine:
             ) from exc
 
         model_config = section(self.config, "model")
-        processor_config = section(self.config, "processor")
+        pixel_bounds = processor_pixel_bounds(self.config)
         runtime_config = section(self.config, "runtime")
         model_name = str(model_config.get("name_or_path", "")).strip()
         if not model_name:
@@ -383,30 +447,23 @@ class QwenVLInferenceEngine:
             offload_path.mkdir(parents=True, exist_ok=True)
             model_kwargs["offload_folder"] = str(offload_path)
 
-        processor_kwargs = {
-            **common_kwargs,
-            "min_pixels": int(processor_config.get("min_pixels", 200704)),
-            "max_pixels": int(processor_config.get("max_pixels", 802816)),
-        }
-        if processor_kwargs["min_pixels"] <= 0:
-            raise ConfigurationError("`processor.min_pixels` must be positive.")
-        if processor_kwargs["max_pixels"] < processor_kwargs["min_pixels"]:
-            raise ConfigurationError(
-                "`processor.max_pixels` must be at least `processor.min_pixels`."
-            )
-
         self.model = AutoModelForMultimodalLM.from_pretrained(
             model_name,
             **model_kwargs,
         )
         self.model.eval()
+        self.resolved_model_revision = getattr(self.model.config, "_commit_hash", None)
 
         #processor是模型的“输入预处理器和输出解码器”，负责把人类使用的图片、文本和对话消息，转换成模型能够处理的张量
         #自动加载与模型配套的处理器，通常整合了tokenizer，图片预处理器，chat-template
         self.processor = AutoProcessor.from_pretrained(
             model_name,
-            **processor_kwargs,
+            **{
+                **common_kwargs,
+                "revision": self.resolved_model_revision or common_kwargs["revision"],
+            },
         )
+        configure_image_processor(self.processor, pixel_bounds)
 
 
         self.torch = torch
@@ -438,6 +495,20 @@ class QwenVLInferenceEngine:
         }
         if self.model is not None:
             snapshot["device_map"] = getattr(self.model, "hf_device_map", None)
+            snapshot["architecture"] = type(self.model).__name__
+        if self.processor is not None:
+            image_processor = self.processor.image_processor
+            template = json.dumps(self.processor.chat_template, ensure_ascii=False, sort_keys=True)
+            snapshot["processor"] = {
+                "class": type(self.processor).__name__,
+                "revision": self.resolved_model_revision or model_config.get("revision", "main"),
+                "tokenizer_class": type(self.processor.tokenizer).__name__,
+                "image_processor_class": type(image_processor).__name__,
+                "size": dict(image_processor.size),
+                "patch_size": image_processor.patch_size,
+                "merge_size": image_processor.merge_size,
+                "chat_template_sha256": hashlib.sha256(template.encode("utf-8")).hexdigest(),
+            }
         return snapshot
 
     #这个方法用于在模型推理前，清零所有 GPU 的显存峰值统计数据，方便准确统计本次推理的峰值显存
@@ -502,6 +573,9 @@ class QwenVLInferenceEngine:
 
         # input_tokens 就是当前这个样本送进模型的输入序列总长度，包括系统提示词、问题、聊天格式标记以及图片对应的视觉 token
         input_tokens = int(inputs["input_ids"].shape[-1])
+        image_metrics = visual_input_metrics(
+            inputs, self.processor, expect_image=input_mode == "image"
+        )
         inputs = inputs.to(self.input_device)
 
         self._reset_cuda_metrics()
@@ -541,6 +615,7 @@ class QwenVLInferenceEngine:
             "metrics": {
                 "latency_seconds": round(elapsed, 6),       #四舍五入，最多保留小数点后 6 位
                 "input_tokens": input_tokens,
+                **image_metrics,
                 "output_tokens": output_tokens,
                 "output_tokens_per_second": (
                     round(output_tokens / elapsed, 4) if elapsed > 0 else None

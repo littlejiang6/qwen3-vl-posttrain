@@ -1,4 +1,4 @@
-# Stage 1.1 cloud inference environment.
+# Qwen3-VL cloud inference dependencies; CPU checks do not validate 4B weights.
 # Select the PyTorch wheel/index that matches the cloud image's CUDA runtime.
 torch==2.10.0
 torchvision==0.25.0

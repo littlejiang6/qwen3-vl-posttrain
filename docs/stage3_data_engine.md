@@ -122,12 +122,12 @@ python scripts/run_inference.py --input-jsonl datasets/generated/stage3_2000/spl
 python scripts/run_inference.py --input-jsonl datasets/generated/stage3_2000/text_only/test_iid.jsonl --text-only --dry-run
 ```
 
-在有 Qwen2.5-VL-3B-Instruct 权重的环境，用相同配置运行两种条件。建议先固定 `configs/inference/base.yaml` 中的模型 revision，再运行正式结果。
+在有 `Qwen/Qwen3-VL-4B-Instruct` 权重的环境，用相同配置运行两种条件。建议先固定 `configs/inference/base.yaml` 中的模型 revision，再运行正式结果。模型迁移后新建结果文件，不复用旧模型输出；图片预处理与云端复验见 `docs/qwen3_vl_migration.md`。
 
 ```bash
-python scripts/run_inference.py --input-jsonl datasets/generated/stage3_2000/splits/test_iid.jsonl --output-jsonl results/stage3_iid_image.jsonl
-python scripts/run_inference.py --input-jsonl datasets/generated/stage3_2000/text_only/test_iid.jsonl --text-only --output-jsonl results/stage3_iid_text.jsonl
-python scripts/check_text_leakage.py --manifest datasets/generated/stage3_2000/splits/test_iid.jsonl --image-predictions results/stage3_iid_image.jsonl --text-predictions results/stage3_iid_text.jsonl --output reports/stage3_iid_model_comparison.json
+python scripts/run_inference.py --input-jsonl datasets/generated/stage3_2000/splits/test_iid.jsonl --output-jsonl results/qwen3vl4b_stage3_iid_image.jsonl
+python scripts/run_inference.py --input-jsonl datasets/generated/stage3_2000/text_only/test_iid.jsonl --text-only --output-jsonl results/qwen3vl4b_stage3_iid_text.jsonl
+python scripts/check_text_leakage.py --manifest datasets/generated/stage3_2000/splits/test_iid.jsonl --image-predictions results/qwen3vl4b_stage3_iid_image.jsonl --text-predictions results/qwen3vl4b_stage3_iid_text.jsonl --output reports/qwen3vl4b_stage3_iid_model_comparison.json
 ```
 
 其余测试集替换 `test_iid` 和输出文件名即可。比较工具同时读取推理输出旁的 `.run.json` 配置，要求除输入模态外配置相同；不要丢失这些 sidecar 文件。`--resume` 只允许相同配置、相同输入模态的结果继续写入。

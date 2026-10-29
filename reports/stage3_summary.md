@@ -44,6 +44,6 @@
 
 ## 尚待真实模型完成的验收
 
-真实模型评测按用户选择在云端运行，本次未下载或运行项目指定的 Qwen2.5-VL-3B-Instruct 模型。真实有图/无图推理和比较入口已实现，云端操作命令见 `docs/stage3_data_engine.md`。当前报告将模型准确率保留为 null，状态为 `pending_model_inference`。
+真实模型评测按用户选择在云端运行，当时未下载或运行原计划的 Qwen2.5-VL-3B-Instruct 模型。2026-10-29 已将默认推理迁移为 Qwen3-VL-4B-Instruct，完整预训练模型的有图/无图评测仍待云端完成，迁移记录见 `docs/qwen3_vl_migration.md`。真实有图/无图推理和比较入口已实现，云端操作命令见 `docs/stage3_data_engine.md`。当前报告将模型准确率保留为 null，状态为 `pending_model_inference`。
 
 所以本阶段的数据工程与 CPU 验证已完成，完整视觉依赖验收仍待真实模型对照。SFT 轨迹、训练与 GRPO 结果属于后续工作，本次没有用合成结果代替实际训练或模型评测。
