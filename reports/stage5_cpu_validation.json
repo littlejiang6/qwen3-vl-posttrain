@@ -1,0 +1,66 @@
+{
+  "kind": "stage5_local_cpu_validation",
+  "date": "2026-10-30",
+  "tests_run": 107,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "wall_seconds": 63.752,
+  "packages": {
+    "torch": "2.10.0+cu126",
+    "transformers": "5.3.0",
+    "accelerate": "1.13.0",
+    "peft": "0.18.1",
+    "Pillow": "12.0.0",
+    "PyYAML": "6.0.3"
+  },
+  "verified_sft_data": {
+    "schema": "stage5-sft-v1",
+    "dataset": "../stage3_2000",
+    "source_manifests": {
+      "../stage3_2000/splits/train.jsonl": "025fddd810ac8383973ad8c7014142e7b0ce15fb399123a48715cb641f5e1c73",
+      "../stage3_2000/splits/validation.jsonl": "ff82e75bf2f9afeee923c3d92740e2225b51e9c679fdf60b2a9f2590fdb1cad1"
+    },
+    "files": {
+      "train.jsonl": "89b0d880376feb1c3b17d2ab38f23777996988ad9cab4bfb1c8bdcd0290eb19e",
+      "validation.jsonl": "9a993c5945d336096f05bf707e3fcf8d3f4ab6e7bdbfc9b90177c78a8aa8ab8f"
+    },
+    "counts": {
+      "train": {
+        "records": 3600,
+        "groups": 1200,
+        "tasks": {
+          "count_by_color_shape": 900,
+          "spatial_relation": 900,
+          "supplementary_angle": 900,
+          "visual_arithmetic": 900
+        }
+      },
+      "validation": {
+        "records": 600,
+        "groups": 200,
+        "tasks": {
+          "count_by_color_shape": 150,
+          "spatial_relation": 150,
+          "supplementary_angle": 150,
+          "visual_arithmetic": 150
+        }
+      }
+    },
+    "acceptance": {
+      "max_accuracy_drop": 0.01,
+      "min_format_rate": 0.95,
+      "min_evidence_f1": 0.9,
+      "min_image_drop": 0.05,
+      "max_truncation_rate": 0.01
+    },
+    "target_source": "verified_program_v1",
+    "teacher_model_used": false
+  },
+  "pretrained_4b_weights_loaded": false,
+  "cloud_training_completed": false,
+  "b0_b1_effectiveness": null,
+  "tiny_random_model_tests": "test_sft_model.SFTModelTests",
+  "test_log": "outputs/stage5_local_tests.log"
+}

@@ -9,11 +9,12 @@ from collections import Counter, defaultdict
 
 from .config import FAMILIES, SPLIT_WEIGHTS
 
-
+#把数据转换成格式统一的 JSON
 def canonical_json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
+#给场景生成用于查重的指纹
 def scene_fingerprint(scene):
     """忽略 ID 名字、对象列表顺序和渲染噪声，保留几何、属性及问题依赖。"""
     objects = sorted(scene["objects"], key=lambda obj: canonical_json({k: v for k, v in obj.items() if k != "id"}))
@@ -31,6 +32,8 @@ def scene_fingerprint(scene):
     return hashlib.sha256(canonical_json(remap(content)).encode()).hexdigest()
 
 
+
+#检查不看图片时，简单猜答案能有多准
 def text_priors(rows):
     originals = [row for row in rows if row["variant"] == "original"]
     family_answers, question_answers = defaultdict(Counter), defaultdict(Counter)
@@ -65,6 +68,8 @@ def text_priors(rows):
             "splits": results}
 
 
+
+#执行主要检查并汇总结果
 def audit_rows(rows):
     groups = defaultdict(list)
     fingerprints, image_hashes = defaultdict(set), defaultdict(set)

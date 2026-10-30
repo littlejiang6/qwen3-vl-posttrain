@@ -11,7 +11,7 @@ import yaml
 
 VERSION = "stage3-v1"
 ROOT = Path(__file__).resolve().parents[2]
-FONT_DIR = ROOT / "assets" / "fonts"
+FONT_DIR = ROOT / "assets" / "fonts"        #存放 Stage 3 生成图片时使用的字体资源
 FAMILIES = ("count_by_color_shape", "spatial_relation", "supplementary_angle", "visual_arithmetic")
 SPLIT_WEIGHTS = {"train": 60, "validation": 10, "test_iid": 10,
                  "test_template": 5, "test_style": 5, "test_parameter": 5, "test_difficulty": 5}
@@ -28,11 +28,13 @@ STYLES = {
                       "noise": "strokes", "palette": {"red": "#bf2534", "blue": "#2250b1", "green": "#167452", "yellow": "#d4aa18"}},
 }
 # 每种域的边界对原图和两个变体都成立。
+
+#id指常规范围，ood指测试集范围
 PARAMETERS = {
-    "count_by_color_shape": {"id": [1, 4], "ood": [5, 6]},
-    "spatial_relation": {"id": [105, 125], "ood": [145, 155]},
-    "supplementary_angle": {"id": [80, 140], "ood": [150, 160]},
-    "visual_arithmetic": {"id": [1, 9], "ood": [11, 19]},
+    "count_by_color_shape": {"id": [1, 4], "ood": [5, 6]},      #物体数量
+    "spatial_relation": {"id": [105, 125], "ood": [145, 155]},      #物体距离
+    "supplementary_angle": {"id": [80, 140], "ood": [150, 160]},        #已知角角度的综合
+    "visual_arithmetic": {"id": [1, 9], "ood": [11, 19]},       #图中参与运算的单个数字
 }
 
 
@@ -58,7 +60,7 @@ def load_config(path: Path) -> Stage3Config:
         raise ValueError("Stage 3 config accepts only seed and num_base_samples")
     return Stage3Config(**payload)
 
-
+#它把任意多个参数拼接后计算哈希，生成一个可重复的整数随机种子：相同参数总会得到相同种子。
 def stable_seed(*parts) -> int:
     return int.from_bytes(hashlib.sha256(":".join(map(str, parts)).encode()).digest()[:8], "big")
 
@@ -70,6 +72,7 @@ def generation_plan(config: Stage3Config) -> list[dict]:
     for family in FAMILIES:
         levels = [d for d, weight in DIFFICULTY_WEIGHTS.items() if d < 5
                   for _ in range(per_family * weight // 100)]
+        #原地通过种子随机打乱levels（每个样本对应的难度列表）
         random.Random(stable_seed(config.seed, family, "levels")).shuffle(levels)
         cursor = 0
         for split, weight in SPLIT_WEIGHTS.items():

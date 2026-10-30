@@ -11,6 +11,7 @@ from data_engine.generators.questions import generate_question
 from data_engine.scene_graph.schema import object_index, validate_scene
 
 
+#检查场景、问题、推理程序、答案和证据是否一致，并核对元数据及物体区域坐标
 def validate_sample(sample: dict) -> None:
     scene = sample["scene_graph"]
     validate_scene(scene)
@@ -39,6 +40,7 @@ def validate_sample(sample: dict) -> None:
                 raise ValueError("Object-region map is outside the image")
 
 
+#检查一组“原始、相关改动、无关改动”三个样本是否符合预期：相关改动应改变答案，无关改动应保持答案和证据不变
 def validate_counterfactual_group(samples: list[dict]) -> None:
     if len(samples) != 3 or {s["variant"] for s in samples} != {"original", "relevant", "irrelevant"}:
         raise ValueError("A counterfactual group must contain exactly three variants")

@@ -1,0 +1,32 @@
+# Stage 5 initial scope: single CUDA GPU, language-model attention LoRA only.
+inference_config: configs/inference/base.yaml
+model:
+  name_or_path: Qwen/Qwen3-VL-4B-Instruct
+  revision: main  # Override with --revision FULL_COMMIT before processor/weight loading.
+  dtype: bfloat16
+  attn_implementation: sdpa
+lora:
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  r: 16
+  alpha: 32
+  dropout: 0.05
+training:
+  seed: 42
+  learning_rate: 0.00005
+  epochs: 1
+  micro_batch_size: 1
+  effective_batch_size: 64
+  max_total_tokens: 4096
+  target_max_tokens: 512
+  overlength_policy: error  # error or filter; neither truncates images/answers.
+  gradient_checkpointing: true
+  max_grad_norm: 1.0
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  logging_steps: 1
+  eval_steps: 100
+  save_steps: 100
+  save_total_limit: 3
+  max_steps: -1
+  train_max_groups: null
+  validation_max_groups: null

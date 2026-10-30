@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-29",
+  "kind": "CPU-only validation; no model weights or B0 predictions",
+  "source_sha256": {
+    "evaluation\\__init__.py": "636f751bf47e65134b0e0e804fdae991f23e07968dfb3335e88296060df2c768",
+    "evaluation\\bootstrap_ci.py": "6cbe3434fb1111b944fab75ca52fdc7ef43e98bf5637cbd08f88a20bdd4cec05",
+    "evaluation\\evaluate_accuracy.py": "32ca9c5e92bc187af3c66bf51691c62af40138c149a1074a6008f17148d32f64",
+    "evaluation\\evaluate_counterfactual.py": "d9995f278ff23872b27f189b18f3af9ef28af62697cdca8986deea000575966a",
+    "evaluation\\evaluate_evidence.py": "af5be20818d629d0f8c30111fe1b81a70ab1b90107e9085e6820c8c3f44b2eb3",
+    "evaluation\\inference_engine.py": "cc5eca2d7c2eea9e997c1a0a5bf191e407507fef108bfe7b8801a6a20bdec465",
+    "evaluation\\parse_output.py": "f1dab8b1347cf728ecbfb39a7ab6e05831be20d12669b58899e8d920b65e57db",
+    "evaluation\\record_baseline.py": "0fb9c3796b3884ee527dbca27e5f3a17724e05100b4101c8b98f9f4fa06aa342",
+    "evaluation\\run_inference.py": "0df41b7fe115596a4a231b7751a20aa40ee2871a2839a778aa5149a171a66581",
+    "evaluation\\stage4_protocol.py": "c28a142cf79ebcd22abc86a87b78afc5288935f33d475cf77406a3b6f9892031",
+    "evaluation\\stage4_report.py": "551427455f1569324e8e81dde9325025a6c22542666492d53e0d91cb76de1bea",
+    "evaluation\\text_leakage.py": "b9a493af130966086459e6731b6b386a11c94db6df8b1898722b3aa94896427d",
+    "configs\\inference\\base.yaml": "b5923310f267e9cde1646449bd52f47ae16ff08d9c299df66af7663d0a791661",
+    "configs\\evaluation\\stage4.json": "d73869e374fd4360fd6327701cab87fc2dde53d81020ba4f53d88fed4aecddcc",
+    "scripts\\stage4.py": "ed92b0cb61061495fed0f7dc5c06f0ae0580e6c7b8544d6487fb0bb1a49c2920"
+  },
+  "datasets": {
+    "stage3_smoke_80": {
+      "sample_count": 72,
+      "group_count": 24,
+      "splits": {
+        "test_iid": 24,
+        "test_template": 12,
+        "test_style": 12,
+        "test_parameter": 12,
+        "test_difficulty": 12
+      },
+      "conditions": [
+        "image",
+        "text_only",
+        "random_image"
+      ],
+      "dry_run_exit_code": 0,
+      "placeholder_revision_used_only_in_temporary_cpu_fixture": true
+    },
+    "stage3_2000": {
+      "sample_count": 1800,
+      "group_count": 600,
+      "splits": {
+        "test_iid": 600,
+        "test_template": 300,
+        "test_style": 300,
+        "test_parameter": 300,
+        "test_difficulty": 300
+      },
+      "conditions": [
+        "image",
+        "text_only",
+        "random_image"
+      ],
+      "dry_run_exit_code": 0,
+      "placeholder_revision_used_only_in_temporary_cpu_fixture": true
+    }
+  }
+}

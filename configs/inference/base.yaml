@@ -39,9 +39,10 @@ prompt:
     问题：{question}
 
     请严格使用以下格式：
+    证据仅填写图中可见且与答案直接相关的对象 ID，多个 ID 用英文逗号分隔。
 
     <evidence>
-    与答案直接相关的视觉对象或区域
+    对象 ID 列表
     </evidence>
 
     <analysis>

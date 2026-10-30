@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import time
 import sys
 import traceback
 import uuid
@@ -29,6 +30,7 @@ from evaluation.inference_engine import (
     validate_image,
 )
 from evaluation.parse_output import parse_output
+from evaluation.record_baseline import sha256_file
 
 
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "configs" / "inference" / "base.yaml"
@@ -128,6 +130,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
     parser.add_argument("--model", help="Override model.name_or_path.")
     parser.add_argument("--revision", help="Override model.revision.")
+    parser.add_argument("--adapter", type=Path, help="Stage 5 local LoRA adapter with matching base-model provenance")
     parser.add_argument(
         "--dtype",
         choices=("auto", "float16", "bfloat16", "float32"),
@@ -508,6 +511,9 @@ def run(args: argparse.Namespace) -> int:
         max_new_tokens=args.max_new_tokens,
     )
 
+    if getattr(args, "adapter", None):
+        from evaluation.adapters import adapter_identity
+        config["model"]["adapter"] = adapter_identity(args.adapter, config)
     runtime = section(config, "runtime")
     # 唯一变化是移除图像，系统提示和输出格式保持一致，以便进行成对对照。
     runtime["input_mode"] = "text_only" if args.text_only else "image"
@@ -551,6 +557,15 @@ def run(args: argparse.Namespace) -> int:
     if metadata_path is None and output_path is not None:
         metadata_path = default_sidecar_path(output_path, ".run.json")
 
+    attempt_history = []
+    if args.resume and metadata_path is not None and metadata_path.exists():
+        previous = json.loads(metadata_path.read_text(encoding="utf-8"))
+        previous_sha = previous.get("input", {}).get("sha256")
+        if args.input_jsonl and previous_sha and previous_sha != sha256_file(args.input_jsonl):
+            raise ConfigurationError("Cannot resume with a changed input manifest")
+        attempt_history = previous.pop("attempt_history", []) + [previous]
+    attempt_started = time.perf_counter()
+
     run_metadata: dict[str, Any] = {
         "run_id": uuid.uuid4().hex,
         "status": "running",
@@ -568,7 +583,9 @@ def run(args: argparse.Namespace) -> int:
         "output_jsonl": str(output_path) if output_path else None,
         "counts": {"ok": 0, "error": 0, "skipped": 0, "parse_failed": 0},
         "model": None,
+        "attempt_history": attempt_history,
     }
+    run_metadata["input"]["sha256"] = sha256_file(args.input_jsonl) if args.input_jsonl else None
 
     if metadata_path is not None:
         write_json_atomic(metadata_path, run_metadata)
@@ -642,6 +659,7 @@ def run(args: argparse.Namespace) -> int:
         if output_handle is not None:
             output_handle.close()
         run_metadata["finished_at"] = utc_now()
+        run_metadata["wall_seconds"] = time.perf_counter() - attempt_started
         if metadata_path is not None:
             write_json_atomic(metadata_path, run_metadata)
     return return_code

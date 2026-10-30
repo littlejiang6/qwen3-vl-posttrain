@@ -1,5 +1,7 @@
 """确定性的 Pillow 渲染器，同时返回对象 ID 到图像区域的映射。"""
 
+#把 scene 字典描述的场景画成图片
+
 from __future__ import annotations
 
 import math
@@ -87,3 +89,4 @@ def render_scene(scene: dict) -> tuple[Image.Image, dict]:
             mapping[obj["id"]] = {"geometry_bbox": box,
                                    "label_bbox": label(obj["id"], (x, y + r + 18))}
     return image, mapping
+#image 是 Pillow 图片对象，mapping 是对象 ID 到图形区域、文字区域的对应表。它本身不负责把图片保存到文件

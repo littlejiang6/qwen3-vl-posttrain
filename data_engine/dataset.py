@@ -28,6 +28,7 @@ GOLD_FIELDS = ("answer", "answer_type", "evidence_object_ids", "reasoning_progra
                "parent_sample_id", "data_version")
 
 
+#把 value 转成 JSON 字符串
 def _json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True)
 
@@ -35,16 +36,19 @@ def _json(value: object) -> str:
 def _save_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
-
+#相同的 seed 和 index 总会得到相同结果；改变其中任意一个，通常会得到不同结果。因此它适合给每个样本生成可复现的独立随机种子
 def _seed(seed: int, index: int) -> int:
     return int.from_bytes(hashlib.sha256(f"{seed}:{index}".encode()).digest()[:8], "big")
+
 
 
 def generate_group(config: GeneratorConfig, index: int) -> list[tuple[dict, Image.Image]]:
     """返回一个原图 + 两个反事实；index 从 0 开始，不读写磁盘。"""
     if type(index) is not int or index < 0:
         raise ValueError("Group index must be a nonnegative integer")
-    family = config.task_families[index % len(config.task_families)]
+    family = config.task_families[index % len(config.task_families)]#根据样本序号交替生成任务类别
+
+    #例如有 3 种任务类型，难度为 [1, 2]，那么 index 为 0–2 时选难度 1，3–5 时选难度 2，6–8 时又选难度 1。
     difficulty = config.difficulties[(index // len(config.task_families)) % len(config.difficulties)]
     seed = _seed(config.seed, index)
     scene = generate_scene(family, seed, difficulty, config)
@@ -70,6 +74,8 @@ def generate_group(config: GeneratorConfig, index: int) -> list[tuple[dict, Imag
             "object_regions": regions,
         }
         # 现有推理入口只转存 metadata；这里显式复制真值，避免推理后丢失。
+        #把它们再复制到 metadata，是为了适配现有推理流程：该流程会把 sample.metadata 转存到推理结果中。
+        # 这样结果里仍保留正确答案和分组信息，便于后续评估；数据集复核时也会检查这份副本与顶层字段一致
         sample["metadata"] = {key: sample[key] for key in GOLD_FIELDS}
         validate_sample(sample)
         result.append((sample, image))
@@ -77,6 +83,7 @@ def generate_group(config: GeneratorConfig, index: int) -> list[tuple[dict, Imag
     return result
 
 
+#读取当前项目的 Git 提交编号，并判断工作目录有没有未提交的改动
 def _git_snapshot() -> dict:
     root = Path(__file__).resolve().parents[1]
     def git(*args: str) -> str | None:
@@ -94,8 +101,12 @@ def _git_snapshot() -> dict:
 def generate_dataset(config: GeneratorConfig, output_dir: Path) -> dict:
     """新建输出目录；中断/失败的目录留存 failed/running 状态，拒绝静默覆盖。"""
     output_dir = output_dir.expanduser().resolve()
+
+    #创建输出目录，exist_ok=False表示已存在则报错，避免覆盖
     output_dir.mkdir(parents=True, exist_ok=False)
     (output_dir / "images").mkdir()
+
+    #run 是一次数据集生成任务的运行记录
     run = {"status": "running", "data_version": DATA_VERSION,
            "started_at": datetime.now(timezone.utc).isoformat(), "finished_at": None,
            "config": config.to_dict(), "git": _git_snapshot(),

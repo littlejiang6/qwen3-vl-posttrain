@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+- 实现阶段五 `scripts/stage5.py prepare/train/compare`：复核阶段三发布，仅从 train/validation 生成可执行程序验证的三段 SFT 轨迹，预先固定验收阈值。
+- 实现 Qwen3-VL 单 GPU 语言层 LoRA SFT：助手监督 mask、图文长度/网格检查、冻结范围和梯度审计、训练指标、完整 checkpoint、来源绑定、保存重载和续训；新增云端 smoke/正式配置及固定 PEFT 候选依赖。
+- 阶段四和独立推理支持有来源记录的本地 SFT adapter，保持相同评测协议并绑定权重摘要；新增 B0/B1 配对区间与阶段五验收、随机小模型反向/重载/续训测试。真实 4B 训练和效果验收留待云端执行。
+
+- 实现阶段四固定评测协议与 `scripts/stage4.py prepare/run/score`：五个测试集、正常图/无图/随机图对照、答案/证据/反事实指标、组级 bootstrap、分层报告、HTML 案例和 100 条人工核验导入。
+- 推理记录新增停止原因/截断标志、EOS 等默认值；保留断点续跑尝试历史与输入摘要，累计推理加载及重试成本；默认提示词明确要求逗号分隔的图上证据 ID。真实 B0 留待云端运行。
+
 - 默认基础模型迁移为 `Qwen/Qwen3-VL-4B-Instruct`；图片面积预算改为 `256–1024 × 32 × 32`，直接设置 image processor 的有效 size。
 - 推理前校验图片 patch、网格与视觉 token 对齐，记录实际预处理尺寸和视觉 token；模型快照新增 processor/tokenizer、模板哈希及有效预算，processor 跟随模型解析后的 revision。
 - 更新 CLI、README 和阶段三云端命令，使用独立的 Qwen3-VL 结果文件；保留原有数据协议与三段输出格式，增加迁移回归测试。

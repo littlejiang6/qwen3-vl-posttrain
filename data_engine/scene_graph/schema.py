@@ -7,14 +7,21 @@ import math
 from data_engine.config import COLORS, SHAPES
 
 
+#它检查场景中的对象是否非空且 ID 唯一，并返回一个可通过 ID 查找对象的字典。
 def object_index(scene: dict) -> dict[str, dict]:
-    objects = scene["objects"]
+    objects = scene["objects"]          #[{"id": "obj_1", "color": "red"}, {"id": "obj_2", "color": "blue"}]
     result = {obj["id"]: obj for obj in objects}
+#result=
+#     {
+#     "obj_1": {"id": "obj_1", "color": "red"},
+#     "obj_2": {"id": "obj_2", "color": "blue"},
+# }
     if not objects or len(result) != len(objects):
         raise ValueError("Scene must contain objects with unique IDs")
     return result
 
-
+#validate_scene(scene) 用来检查生成的场景是否有效：对象 ID 是否唯一、图片和图形的位置是否合理、图形是否重叠，
+# 以及补角题中的对象关系是否正确；发现问题就抛出 ValueError
 def validate_scene(scene: dict) -> None:
     object_index(scene)
     width, height = scene["width"], scene["height"]

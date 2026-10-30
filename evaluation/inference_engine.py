@@ -279,6 +279,14 @@ def generation_kwargs(config: Mapping[str, Any]) -> dict[str, Any]:
     return kwargs
 
 
+def completion_stop_metrics(output_tokens: int, last_token: int | None, eos_ids: Any, max_new_tokens: int) -> dict[str, Any]:
+    """Reaching the budget with a final EOS is a natural stop, not truncation."""
+    eos_ids = eos_ids if isinstance(eos_ids, (list, tuple)) else [eos_ids]
+    eos = last_token is not None and last_token in eos_ids
+    truncated = output_tokens >= max_new_tokens and not eos
+    return {"truncated": truncated, "finish_reason": "length" if truncated else ("eos" if eos else "other")}
+
+
 def _package_version(name: str) -> str | None:
     try:
         return importlib.metadata.version(name)
@@ -386,6 +394,8 @@ class QwenVLInferenceEngine:
 
         model_config = section(self.config, "model")
         pixel_bounds = processor_pixel_bounds(self.config)
+        from evaluation.adapters import verify_adapter
+        adapter = verify_adapter(self.config)
         runtime_config = section(self.config, "runtime")
         model_name = str(model_config.get("name_or_path", "")).strip()
         if not model_name:
@@ -454,6 +464,11 @@ class QwenVLInferenceEngine:
         self.model.eval()
         self.resolved_model_revision = getattr(self.model.config, "_commit_hash", None)
 
+        if adapter:
+            from peft import PeftModel
+            self.model = PeftModel.from_pretrained(self.model, adapter["path"], is_trainable=False)
+            self.model.eval()
+
         #processor是模型的“输入预处理器和输出解码器”，负责把人类使用的图片、文本和对话消息，转换成模型能够处理的张量
         #自动加载与模型配套的处理器，通常整合了tokenizer，图片预处理器，chat-template
         self.processor = AutoProcessor.from_pretrained(
@@ -464,6 +479,11 @@ class QwenVLInferenceEngine:
             },
         )
         configure_image_processor(self.processor, pixel_bounds)
+        if adapter:
+            provenance = json.loads((Path(adapter["path"]) / "model_provenance.json").read_text(encoding="utf-8"))
+            template = json.dumps(self.processor.chat_template, ensure_ascii=False, sort_keys=True)
+            if hashlib.sha256(template.encode("utf-8")).hexdigest() != provenance["training_binding"]["chat_template_sha256"]:
+                raise ConfigurationError("Inference chat template differs from the SFT training template")
 
 
         self.torch = torch
@@ -493,9 +513,17 @@ class QwenVLInferenceEngine:
             "dtype": model_config.get("dtype", "auto"),
             "input_device": str(self.input_device) if self.input_device else None,
         }
+        if model_config.get("adapter"):
+            snapshot["adapter"] = model_config["adapter"]
         if self.model is not None:
             snapshot["device_map"] = getattr(self.model, "hf_device_map", None)
             snapshot["architecture"] = type(self.model).__name__
+            generation = getattr(self.model, "generation_config", None)
+            if generation is not None:
+                snapshot["generation_defaults"] = {
+                    key: getattr(generation, key, None) for key in
+                    ("eos_token_id", "pad_token_id", "bos_token_id", "forced_eos_token_id")
+                }
         if self.processor is not None:
             image_processor = self.processor.image_processor
             template = json.dumps(self.processor.chat_template, ensure_ascii=False, sort_keys=True)
@@ -590,11 +618,17 @@ class QwenVLInferenceEngine:
                 **inputs,
                 **generation_kwargs(self.config),
             )
+        if self.torch.cuda.is_available():
+            for index in range(self.torch.cuda.device_count()):
+                self.torch.cuda.synchronize(index)
         elapsed = time.perf_counter() - started
 
 
         generated_ids = output_ids[:, input_tokens:]
         output_tokens = int(generated_ids.shape[-1])
+        eos_ids = getattr(self.model.generation_config, "eos_token_id", None)
+        last_token = int(generated_ids[0, -1].item()) if output_tokens else None
+        stop_metrics = completion_stop_metrics(output_tokens, last_token, eos_ids, generation_kwargs(self.config)["max_new_tokens"])
         decoded = self.processor.batch_decode(
             generated_ids,
             skip_special_tokens=True,
@@ -617,6 +651,7 @@ class QwenVLInferenceEngine:
                 "input_tokens": input_tokens,
                 **image_metrics,
                 "output_tokens": output_tokens,
+                **stop_metrics,
                 "output_tokens_per_second": (
                     round(output_tokens / elapsed, 4) if elapsed > 0 else None
                 ),

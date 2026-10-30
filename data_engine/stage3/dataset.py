@@ -24,7 +24,7 @@ GOLD_FIELDS = ("data_version", "task_family", "template_family", "difficulty", "
                "answer_type", "evidence_object_ids", "reasoning_program", "counterfactual_group", "variant",
                "render_style", "parameter_regime", "seed")
 
-
+#读取 JSONL 文件，把每行的 JSON 对象转换成字典，最终返回字典列表
 def read_rows(path):
     rows = []
     with Path(path).open(encoding="utf-8") as handle:
@@ -38,22 +38,22 @@ def read_rows(path):
                 raise ValueError(f"{path}: line {number}: {exc}") from exc
     return rows
 
-
+#用来保存多条样本记录
 def write_rows(path, rows):
     with Path(path).open("w", encoding="utf-8", newline="\n") as handle:
         for row in rows:
             handle.write(canonical_json(row) + "\n")
 
-
+#用来保存配置、统计报告
 def write_json(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-
+#为两个字体文件分别计算 SHA-256 哈希值，返回一个字典
 def font_hashes():
     return {name: hashlib.sha256((FONT_DIR / name).read_bytes()).hexdigest()
             for name in ("DejaVuSans.ttf", "DejaVuSerif.ttf")}
 
-
+#这个方法会计算当前文件所在目录中所有 .py 文件的 SHA-256 哈希值，返回“文件名 → 哈希值”的字典
 def source_hashes():
     return {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(Path(__file__).parent.glob("*.py"))}
 
@@ -65,10 +65,22 @@ def generate_group(entry):
         scene, intervention = ((original, {"kind": "original", "operation": "none"}) if variant == "original"
                                else counterfactual(original, variant, entry["seed"]))
         answer, evidence = execute(scene)
+        #这里的evidence不同人物情况不同
+        #对于数图形：这里证据包括被计数的目标图形，以及计数时使用的框。干扰图形不加入证据
+        #对于位置关系，这里证据包括起始对象、定位链中的中间对象和最终比较的对象。如果两条链经过同一个对象，它只出现一次
+        #对于补角计算，这里证据包括主直线和参与求和的已知角。当前实现中，未知角 o91 不加入证据，独立小图中的干扰角也不加入。
+        #对于视觉算术，这里证据就是算式实际读取的数字对象，干扰数字不加入
+
         image, regions = render_scene(scene)
-        buffer = io.BytesIO()
+        #regions 是一个字典，记录每个对象在最终图片中的位置范围
+        #一个对象包括两个键。
+        # geometry_bbox：对象本身的包围框，例如图形或数字卡片所在范围。
+        # label_bbox：对象编号等文字标签的包围框
+
+        buffer = io.BytesIO()   #在内存中创建一个存放二进制数据的缓冲区
         image.save(buffer, format="PNG")
-        pixels = buffer.getvalue()
+        pixels = buffer.getvalue()      #取出全部内容，得到 bytes 类型的数据
+
         identifier = f"{entry['group_id']}_{variant}"
         sample = {
             "data_version": VERSION, "sample_id": identifier, "counterfactual_group": entry["group_id"],
@@ -95,13 +107,14 @@ def generate_group(entry):
         raise ValueError("Counterfactual is not visible")
     return result
 
-
+#筛选出指定数据集划分的样本，并调整它们的图片相对路径
+#rows：所有样本组成的列表，每个样本是一个字典。
 def split_rows(rows, split):
     result = []
     for row in rows:
         if row["split"] == split:
             item = dict(row)
-            item["image_path"] = "../" + row["image_path"]
+            item["image_path"] = "../" + row["image_path"]      #"../" 在相对路径中表示上一级目录，也就是父目录
             result.append(item)
     return result
 

@@ -17,6 +17,7 @@ from data_engine.dataset import generate_dataset, validate_dataset
 DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "configs" / "data" / "stage2.yaml"
 
 
+#它根据命令行参数，决定生成新数据集还是校验已有数据集。
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate or validate stage-2 visual reasoning data (CPU only).")
     parser.add_argument("--output-dir", type=Path, required=True, help="New dataset directory, or existing directory with --validate-only.")

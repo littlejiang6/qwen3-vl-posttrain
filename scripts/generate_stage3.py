@@ -20,13 +20,20 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--num-base-samples", type=int)
     parser.add_argument("--seed", type=int)
+
+    #用于选择“验证已有数据”或“重建数据”。
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--validate-only", action="store_true")
     mode.add_argument("--rebuild-from", type=Path)
+    #这里的“重建”指的是：使用之前保存的配置和随机种子，重新运行数据生成程序，生成与原来一致的数据集
+    #用来保证可复现
+
     args = parser.parse_args(argv)
+
+    #如果选择“验证”或“重建”，就不能同时指定新的随机种子或样本数量。 参数组合不符合要求时，就报错并退出。
     if (args.validate_only or args.rebuild_from) and (args.seed is not None or args.num_base_samples is not None):
         parser.error("Validation/rebuild cannot use generation overrides")
-    progress = lambda message: print(message, file=sys.stderr, flush=True)
+    progress = lambda message: print(message, file=sys.stderr, flush=True)  #通过标准错误流及时输出进度信息
     try:
         if args.validate_only:
             report = validate_dataset(args.output_dir, progress)

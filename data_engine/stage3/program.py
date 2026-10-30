@@ -11,20 +11,24 @@ def object_index(scene):
     return indexed
 
 
+#就是先序遍历program这表达棵树
 def nodes(program):
     yield program
     for value in program.values():
         if isinstance(value, dict) and "op" in value:
-            yield from nodes(value)
+            yield from nodes(value)     #就是依次交出该节点往下的节点
 
 
 def execute(scene, program=None):
     index = object_index(scene)
 
+    #depth 表示当前递归到了第几层，也就是当前节点在计算程序中的嵌套深度
     def visit(node, depth=0):
         if depth > 30:
             raise ValueError("Program nesting exceeds limit")
         op = node["op"]
+
+        #第一次调用不会走这个if
         if op in ("object", "read", "line_total"):
             obj = index[node["id"]]
             value = obj["id"]
@@ -37,6 +41,8 @@ def execute(scene, program=None):
                     raise ValueError("line_total expects a straight line")
                 value = 180
             return value, {obj["id"]}
+
+
         if op == "count":
             region = index[node["region"]] if node.get("region") else None
             if region is not None and region["kind"] != "region":

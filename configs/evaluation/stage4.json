@@ -1,0 +1,12 @@
+{
+  "schema": "stage4-v1",
+  "test_splits": ["test_iid", "test_template", "test_style", "test_parameter", "test_difficulty"],
+  "conditions": ["image", "text_only", "random_image"],
+  "image_drop": "alias_of_text_only",
+  "numeric_atol": 0.0,
+  "numeric_rtol": 0.0,
+  "bootstrap_samples": 2000,
+  "seed": 42,
+  "review_count": 100,
+  "primary_population": "originals"
+}
