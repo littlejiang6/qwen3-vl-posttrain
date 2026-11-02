@@ -1,0 +1,128 @@
+2026-10-30 16:16:41,235 INFO Loading model Qwen/Qwen3-VL-4B-Instruct
+2026-10-30 16:16:46,462 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-30 16:16:46,463 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-30 16:16:46,693 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fconfig.json=&etag=%2222be8bb79043d39840ca5e70d7a2dab80311602c%22 "HTTP/1.1 200 OK"
+2026-10-30 16:16:50,812 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fconfig.json=&etag=%2222be8bb79043d39840ca5e70d7a2dab80311602c%22 "HTTP/1.1 200 OK"
+2026-10-30 16:16:53,398 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/model.safetensors "HTTP/1.1 404 Not Found"
+2026-10-30 16:16:59,190 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/model.safetensors.index.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-30 16:16:59,452 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/model.safetensors.index.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fmodel.safetensors.index.json=&etag=%223b52de97496e2f4501dfa92a87642f60db3e22a1%22 "HTTP/1.1 200 OK"
+2026-10-30 16:17:00,839 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/model.safetensors.index.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fmodel.safetensors.index.json=&etag=%223b52de97496e2f4501dfa92a87642f60db3e22a1%22 "HTTP/1.1 200 OK"
+2026-10-30 16:17:02,645 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/tree/ebb281ec70b05090aa6165b016eac8ec08e71b17?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-30 16:17:02,997 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/xet-read-token/ebb281ec70b05090aa6165b016eac8ec08e71b17 "HTTP/1.1 200 OK"
+2026-10-30 16:20:53,343 ERROR Inference run failed
+Traceback (most recent call last):
+  File "/root/qwen3-vl-posttrain/evaluation/run_inference.py", line 593, in run
+    engine.load()
+  File "/root/qwen3-vl-posttrain/evaluation/inference_engine.py", line 458, in load
+    self.model = AutoModelForMultimodalLM.from_pretrained(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 374, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4060, in from_pretrained
+    checkpoint_files, sharded_metadata = _get_resolved_checkpoint_files(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/transformers/modeling_utils.py", line 738, in _get_resolved_checkpoint_files
+    checkpoint_files, sharded_metadata = get_checkpoint_shard_files(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/transformers/utils/hub.py", line 874, in get_checkpoint_shard_files
+    cached_filenames = cached_files(
+                       ^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/transformers/utils/hub.py", line 508, in cached_files
+    raise e
+  File "/root/miniconda3/lib/python3.12/site-packages/transformers/utils/hub.py", line 434, in cached_files
+    snapshot_download(
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 266, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 532, in snapshot_download
+    hf_thread_map(
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/utils/tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 512, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 266, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1285, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 2016, in _download_to_tmp_and_move
+    xet_get(
+  File "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 589, in xet_get
+    with session.new_file_download_group(
+RuntimeError: Task error: File reconstruction error: CAS Client Error: Request middleware error: error sending request for url (https://us.aws.cdn.hf.co/xorbs/default/67dd07ba5d841a5bf112c82d03cb6e1c6444966473c4845e9eae7bd9276c09ba?user_id=public&repo_id=68ea05ea8bfbf816c8e9ad2e&X-Xet-Session-Id=01a18be2-4018-7612-96ae-f6e7c72957c8&xip=FpHD05l2seY&Expires=1793351825&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hvcmJzL2RlZmF1bHQvNjdkZDA3YmE1ZDg0MWE1YmYxMTJjODJkMDNjYjZlMWM2NDQ0OTY2NDczYzQ4NDVlOWVhZTdiZDkyNzZjMDliYVxcP3VzZXJfaWQ9cHVibGljJnJlcG9faWQ9NjhlYTA1ZWE4YmZiZjgxNmM4ZTlhZDJlJlgtWGV0LVNlc3Npb24tSWQ9MDFhMThiZTItNDAxOC03NjEyLTk2YWUtZjZlN2M3Mjk1N2M4JnhpcD1GcEhEMDVsMnNlWSIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiRXBvY2hUaW1lIjoxNzkzMzUxODI1fSwiQnl0ZVJhbmdlIjp7IkV4cGVjdGVkSGVhZGVyIjoiYnl0ZXM9MC01ODM4ODQ1MCJ9fX1dfQ__&Signature=MEYCIQCX8exRyxZzl-Q5RDJ%7EcSwZosFMbqFq3SUx-EUGf4LjZwIhAKThaul-CjLJxqrRT4RVJOSLNchIfYQI-HvCil8r6Vzb&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256)
+2026-10-30 16:23:26,144 INFO Loading model Qwen/Qwen3-VL-4B-Instruct
+2026-10-30 16:23:30,064 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/model-00002-of-00002.safetensors "HTTP/1.1 302 Found"
+2026-10-30 16:23:30,064 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-30 16:23:30,432 INFO HTTP Request: GET https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/model-00002-of-00002.safetensors "HTTP/1.1 302 Found"
+2026-10-30 16:23:31,723 INFO HTTP Request: GET https://us.aws.cdn.hf.co/xet-bridge-us/68ea05ea8bfbf816c8e9ad2e/e530db6da487045339c71adbc0fc93c26d67f63064fc525713217547ac7fce2d?xip=0jgK4ua3gdM&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27model-00002-of-00002.safetensors%3B+filename%3D%22model-00002-of-00002.safetensors%22%3B&user_id=public&X-Xet-Cas-Uid=public&Expires=1793352210&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjhlYTA1ZWE4YmZiZjgxNmM4ZTlhZDJlL2U1MzBkYjZkYTQ4NzA0NTMzOWM3MWFkYmMwZmM5M2MyNmQ2N2Y2MzA2NGZjNTI1NzEzMjE3NTQ3YWM3ZmNlMmRcXD94aXA9MGpnSzR1YTNnZE0mcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj1pbmxpbmUlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN21vZGVsLTAwMDAyLW9mLTAwMDAyLnNhZmV0ZW5zb3JzJTNCK2ZpbGVuYW1lJTNEJTIybW9kZWwtMDAwMDItb2YtMDAwMDIuc2FmZXRlbnNvcnMlMjIlM0ImdXNlcl9pZD1wdWJsaWMmWC1YZXQtQ2FzLVVpZD1wdWJsaWMiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkVwb2NoVGltZSI6MTc5MzM1MjIxMH19fV19&Signature=MEUCIQDHWhB2IAF-j5nVwRGBW84Pd46nOnlrgBlL1o3RkEC0mgIgIx%7E4Uy5bF7lF9h98%7EpLbRrH8UO%7E8NOnrW%7Ea9X1A%7EPgU_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 200 OK"
+2026-10-30 16:23:36,299 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/model-00001-of-00002.safetensors "HTTP/1.1 302 Found"
+2026-10-30 16:23:36,659 INFO HTTP Request: GET https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/model-00001-of-00002.safetensors "HTTP/1.1 302 Found"
+2026-10-30 16:23:43,024 INFO HTTP Request: GET https://us.aws.cdn.hf.co/xet-bridge-us/68ea05ea8bfbf816c8e9ad2e/e7f4c02d10be7611b607d8c6d53cfb6f16581341e711d3caa9cef56c88c1b8dc?response-content-disposition=inline%3B+filename*%3DUTF-8%27%27model-00001-of-00002.safetensors%3B+filename%3D%22model-00001-of-00002.safetensors%22%3B&xip=0jgK4ua3gdM&user_id=public&X-Xet-Cas-Uid=public&Expires=1793352216&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjhlYTA1ZWE4YmZiZjgxNmM4ZTlhZDJlL2U3ZjRjMDJkMTBiZTc2MTFiNjA3ZDhjNmQ1M2NmYjZmMTY1ODEzNDFlNzExZDNjYWE5Y2VmNTZjODhjMWI4ZGNcXD9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWlubGluZSUzQitmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3bW9kZWwtMDAwMDEtb2YtMDAwMDIuc2FmZXRlbnNvcnMlM0IrZmlsZW5hbWUlM0QlMjJtb2RlbC0wMDAwMS1vZi0wMDAwMi5zYWZldGVuc29ycyUyMiUzQiZ4aXA9MGpnSzR1YTNnZE0mdXNlcl9pZD1wdWJsaWMmWC1YZXQtQ2FzLVVpZD1wdWJsaWMiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkVwb2NoVGltZSI6MTc5MzM1MjIxNn19fV19&Signature=MEUCIQDa%7EENvDoY7CpKKK0OQyEnBomzeNaHPQOshGh6Db9jh1gIgQXJqqnk2wr95t6B-knS5xAFxfnsdH5H0cY858OG-Iy4_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 200 OK"
+2026-10-30 17:07:20,140 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-30 17:07:20,418 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/generation_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fgeneration_config.json=&etag=%22e116347d7ef42621c7a5957f82c015c38d939c1f%22 "HTTP/1.1 200 OK"
+2026-10-30 17:07:33,821 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/generation_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fgeneration_config.json=&etag=%22e116347d7ef42621c7a5957f82c015c38d939c1f%22 "HTTP/1.1 200 OK"
+2026-10-30 17:07:35,219 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-10-30 17:07:35,519 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-30 17:07:35,719 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/preprocessor_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%222ea84a437d448ff71b08df68fdd949d5cc4ebb64%22 "HTTP/1.1 200 OK"
+2026-10-30 17:07:39,321 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/preprocessor_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%222ea84a437d448ff71b08df68fdd949d5cc4ebb64%22 "HTTP/1.1 200 OK"
+2026-10-30 17:07:41,386 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/processor_config.json "HTTP/1.1 404 Not Found"
+2026-10-30 17:07:41,698 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/tree/ebb281ec70b05090aa6165b016eac8ec08e71b17/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-30 17:07:42,729 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/processor_config.json "HTTP/1.1 404 Not Found"
+2026-10-30 17:07:43,021 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/chat_template.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-30 17:07:43,261 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/chat_template.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fchat_template.json=&etag=%22e49e75bdda104c8de941eb20e0b3765184fb27bc%22 "HTTP/1.1 200 OK"
+2026-10-30 17:07:44,519 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/chat_template.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fchat_template.json=&etag=%22e49e75bdda104c8de941eb20e0b3765184fb27bc%22 "HTTP/1.1 200 OK"
+2026-10-30 17:07:45,959 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-10-30 17:07:46,294 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-10-30 17:07:46,646 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/processor_config.json "HTTP/1.1 404 Not Found"
+2026-10-30 17:07:46,944 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/processor_config.json "HTTP/1.1 404 Not Found"
+2026-10-30 17:07:47,234 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-30 17:07:47,451 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/tokenizer_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Ftokenizer_config.json=&etag=%22d3d3763207692c78780f4bf42d4dadf49a5c8012%22 "HTTP/1.1 200 OK"
+2026-10-30 17:07:49,939 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/tokenizer_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Ftokenizer_config.json=&etag=%22d3d3763207692c78780f4bf42d4dadf49a5c8012%22 "HTTP/1.1 200 OK"
+2026-10-30 17:07:57,175 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/tree/ebb281ec70b05090aa6165b016eac8ec08e71b17/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-30 17:07:57,713 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-30 17:07:58,015 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/vocab.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-30 17:07:58,221 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/vocab.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fvocab.json=&etag=%224783fe10ac3adce15ac8f358ef5462739852c569%22 "HTTP/1.1 200 OK"
+2026-10-30 17:07:59,825 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/vocab.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fvocab.json=&etag=%224783fe10ac3adce15ac8f358ef5462739852c569%22 "HTTP/1.1 200 OK"
+2026-10-30 17:08:02,228 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/merges.txt "HTTP/1.1 307 Temporary Redirect"
+2026-10-30 17:08:03,667 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/merges.txt?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fmerges.txt=&etag=%2220024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0%22 "HTTP/1.1 200 OK"
+2026-10-30 17:08:05,390 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/merges.txt?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fmerges.txt=&etag=%2220024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0%22 "HTTP/1.1 200 OK"
+2026-10-30 17:08:08,389 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-30 17:08:08,588 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/tokenizer.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Ftokenizer.json=&etag=%22c6cc1014128b19d1fc46b1d30a23e3b1d35db421%22 "HTTP/1.1 200 OK"
+2026-10-30 17:08:09,781 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/tokenizer.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Ftokenizer.json=&etag=%22c6cc1014128b19d1fc46b1d30a23e3b1d35db421%22 "HTTP/1.1 200 OK"
+2026-10-30 17:08:13,006 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-10-30 17:08:13,276 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/special_tokens_map.json "HTTP/1.1 404 Not Found"
+2026-10-30 17:08:14,294 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct "HTTP/1.1 200 OK"
+2026-10-30 17:08:15,267 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/processor_config.json "HTTP/1.1 404 Not Found"
+2026-10-30 17:08:15,589 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/video_preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-30 17:08:15,893 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/video_preprocessor_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fvideo_preprocessor_config.json=&etag=%223ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe%22 "HTTP/1.1 200 OK"
+2026-10-30 17:08:19,205 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/video_preprocessor_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Febb281ec70b05090aa6165b016eac8ec08e71b17%2Fvideo_preprocessor_config.json=&etag=%223ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe%22 "HTTP/1.1 200 OK"
+2026-10-30 17:08:21,758 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/ebb281ec70b05090aa6165b016eac8ec08e71b17/processor_config.json "HTTP/1.1 404 Not Found"
+2026-10-30 17:08:22,571 INFO [1/10] infer s3_1751ee57ce9676d1_original
+2026-10-30 17:08:26,401 INFO [2/10] infer s3_1751ee57ce9676d1_relevant
+2026-10-30 17:08:28,588 INFO [3/10] infer s3_1751ee57ce9676d1_irrelevant
+2026-10-30 17:08:30,982 INFO [4/10] infer s3_c2b32bdbb6c1832a_original
+2026-10-30 17:08:33,184 INFO [5/10] infer s3_c2b32bdbb6c1832a_relevant
+2026-10-30 17:08:34,757 INFO [6/10] infer s3_c2b32bdbb6c1832a_irrelevant
+2026-10-30 17:08:36,965 INFO [7/10] infer s3_116aeed7f571b211_original
+2026-10-30 17:08:38,720 INFO [8/10] infer s3_116aeed7f571b211_relevant
+2026-10-30 17:08:40,243 INFO [9/10] infer s3_116aeed7f571b211_irrelevant
+2026-10-30 17:08:42,005 INFO [10/10] infer s3_e218092a52e5f1fc_original

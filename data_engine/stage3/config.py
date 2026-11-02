@@ -42,6 +42,7 @@ PARAMETERS = {
 class Stage3Config:
     seed: int = 42
     num_base_samples: int = 2000
+    extra_train_groups: int = 0
 
     def __post_init__(self):
         if type(self.seed) is not int or self.seed < 0:
@@ -49,6 +50,10 @@ class Stage3Config:
         if (type(self.num_base_samples) is not int or not 80 <= self.num_base_samples <= 50000
                 or self.num_base_samples % 80):
             raise ValueError("num_base_samples must be a multiple of 80 in [80, 50000]")
+        if (type(self.extra_train_groups) is not int or self.extra_train_groups < 0
+                or self.extra_train_groups % len(FAMILIES)
+                or self.num_base_samples + self.extra_train_groups > 50000):
+            raise ValueError("extra_train_groups must be a nonnegative multiple of 4; total groups <= 50000")
 
     def to_dict(self):
         return asdict(self)
@@ -56,8 +61,8 @@ class Stage3Config:
 
 def load_config(path: Path) -> Stage3Config:
     payload = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if not isinstance(payload, dict) or set(payload) - {"seed", "num_base_samples"}:
-        raise ValueError("Stage 3 config accepts only seed and num_base_samples")
+    if not isinstance(payload, dict) or set(payload) - {"seed", "num_base_samples", "extra_train_groups"}:
+        raise ValueError("Stage 3 config accepts only seed, num_base_samples and extra_train_groups")
     return Stage3Config(**payload)
 
 #它把任意多个参数拼接后计算哈希，生成一个可重复的整数随机种子：相同参数总会得到相同种子。
@@ -91,4 +96,18 @@ def generation_plan(config: Stage3Config) -> list[dict]:
                                 "split": split, "difficulty": level, "template_id": template,
                                 "style_id": "heldout_serif" if split == "test_style" else rng.choice(("plain", "soft")),
                                 "parameter_regime": "ood" if split == "test_parameter" else "id"})
+    # Append training-only groups after the frozen base plan. A separate seed
+    # namespace leaves every existing question, image and held-out split intact.
+    # Cycle the base training levels to retain its difficulty mix when doubled.
+    for family in FAMILIES:
+        training = [entry for entry in entries if entry["task_family"] == family and entry["split"] == "train"]
+        for index in range(config.extra_train_groups // len(FAMILIES)):
+            level = training[index % len(training)]["difficulty"]
+            seed = stable_seed(config.seed, family, "train_extension_v1", index)
+            rng = random.Random(stable_seed(seed, "presentation"))
+            identity = stable_seed(VERSION, seed, level)
+            entries.append({"group_id": f"s3_{identity:016x}", "seed": seed, "task_family": family,
+                            "split": "train", "difficulty": level,
+                            "template_id": rng.choice(("direct", "instruction", "question")),
+                            "style_id": rng.choice(("plain", "soft")), "parameter_regime": "id"})
     return entries

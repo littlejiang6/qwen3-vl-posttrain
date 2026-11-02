@@ -21,6 +21,18 @@ def load_sft_config(path, revision=None, model=None):
     config["model"].pop("device_map", None)
     config["model"].pop("adapter", None)
     config.update(lora=raw["lora"], training=raw["training"])
+    tracking = {"mode": "disabled", "project": "evigrpo-vl", "workspace": None, "experiment_name": None}
+    tracking.update(raw.get("tracking", {}))
+    if tracking["mode"] not in ("online", "offline", "local", "disabled"):
+        raise ValueError("tracking.mode must be online, offline, local or disabled")
+    if set(tracking) - {"mode", "project", "workspace", "experiment_name"}:
+        raise ValueError("Unknown tracking setting; use swanlab login or SWANLAB_API_KEY for credentials")
+    if not isinstance(tracking["project"], str) or not tracking["project"].strip():
+        raise ValueError("tracking.project must be a nonempty string")
+    for key in ("workspace", "experiment_name"):
+        if tracking[key] is not None and (not isinstance(tracking[key], str) or not tracking[key].strip()):
+            raise ValueError(f"tracking.{key} must be a nonempty string or null")
+    config["tracking"] = tracking
     if revision:
         config["model"]["revision"] = revision
     if model:

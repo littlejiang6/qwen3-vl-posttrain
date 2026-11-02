@@ -1,3 +1,4 @@
 -r requirements.txt
 # Initial pinned candidate; validate forward/backward, reload and resume on cloud.
 peft==0.18.1
+swanlab==0.8.0

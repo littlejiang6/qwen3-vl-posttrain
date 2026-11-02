@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- 阶段三渲染显式固定 BASIC 字体排版；新增 `--validate-only --image-comparison pixels`，支持 Windows/Linux PNG 编码不同但全部像素一致的发布复核，保留原文件 SHA256、对象区域及真值检查，不改写数据。
+
+- SFT 保留本地 JSONL 原始指标并接入固定 SwanLab 0.8.0 实时曲线；增加每步 token 长度、GPU 当前占用/每步峰值/全程峰值、长度直方图、异常事件和实验来源记录，支持离线/禁用及正常续训/回退重放。
+- 正式 SFT 的 `eval_steps` 从 100 调整为 10，训练前后继续验证；smoke 保持每步验证。新增 SwanLab 离线 SDK、同步异常和原始指标测试。
+
 - 实现阶段五 `scripts/stage5.py prepare/train/compare`：复核阶段三发布，仅从 train/validation 生成可执行程序验证的三段 SFT 轨迹，预先固定验收阈值。
 - 实现 Qwen3-VL 单 GPU 语言层 LoRA SFT：助手监督 mask、图文长度/网格检查、冻结范围和梯度审计、训练指标、完整 checkpoint、来源绑定、保存重载和续训；新增云端 smoke/正式配置及固定 PEFT 候选依赖。
 - 阶段四和独立推理支持有来源记录的本地 SFT adapter，保持相同评测协议并绑定权重摘要；新增 B0/B1 配对区间与阶段五验收、随机小模型反向/重载/续训测试。真实 4B 训练和效果验收留待云端执行。

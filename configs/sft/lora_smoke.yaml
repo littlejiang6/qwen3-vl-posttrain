@@ -9,6 +9,11 @@ lora:
   r: 16
   alpha: 32
   dropout: 0.05
+tracking:
+  mode: online
+  project: evigrpo-vl
+  workspace: null
+  experiment_name: null
 training:
   seed: 42
   learning_rate: 0.00005

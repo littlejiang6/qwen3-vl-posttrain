@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import PIL
+from PIL import Image
 
 from data_engine.dataset import _git_snapshot
 from .audit import audit_rows, canonical_json, markdown_report
@@ -165,7 +166,9 @@ def generate_dataset(config: Stage3Config, output_dir: Path, progress=None):
         write_json(root / "run.json", run)
 
 
-def validate_dataset(root: Path, progress=None):
+def validate_dataset(root: Path, progress=None, *, image_comparison="bytes"):
+    if image_comparison not in ("bytes", "pixels"):
+        raise ValueError("image_comparison must be bytes or pixels")
     root = Path(root).resolve()
     run = json.loads((root / "run.json").read_text(encoding="utf-8"))
     if run["data_version"] != VERSION or run["fonts"] != font_hashes():
@@ -187,15 +190,34 @@ def validate_dataset(root: Path, progress=None):
     for i, entry in enumerate(plan, 1):
         saved = grouped.get(entry["group_id"], [])
         expected = generate_group(entry)
-        if saved != [row for row, _ in expected]:
+        # PNG compression can differ across zlib builds while decoded pixels
+        # remain identical. Only its regenerated hash may differ in pixel mode;
+        # the saved hash is still checked against the actual uploaded file.
+        expected_rows = [row for row, _ in expected]
+        comparison_rows = saved
+        if image_comparison == "pixels" and len(saved) == len(expected_rows):
+            comparison_rows = [{**row, "image_sha256": current["image_sha256"]}
+                               for row, current in zip(saved, expected_rows)
+                               if "image_sha256" in row]
+        if comparison_rows != expected_rows:
             raise ValueError(f"Record/group differs from saved scene generation: {entry['group_id']}")
-        for row, png in expected:
+        for original_row, (row, png) in zip(saved, expected):
             path = root / row["image_path"]
             if path.is_symlink() or not path.resolve().is_relative_to(root / "images"):
                 raise ValueError("Image escapes dataset directory")
             expected_paths.add(path)
-            if path.read_bytes() != png:
-                raise ValueError(f"Image checksum/pixels differ: {row['sample_id']}")
+            actual = path.read_bytes()
+            if hashlib.sha256(actual).hexdigest() != original_row["image_sha256"]:
+                raise ValueError(f"Image checksum differs from saved manifest: {row['sample_id']}")
+            if image_comparison == "bytes":
+                if actual != png:
+                    raise ValueError(f"Image checksum/pixels differ: {row['sample_id']}")
+            else:
+                with Image.open(io.BytesIO(actual)) as uploaded, Image.open(io.BytesIO(png)) as regenerated:
+                    if (uploaded.format != "PNG" or getattr(uploaded, "n_frames", 1) != 1
+                            or uploaded.mode != regenerated.mode or uploaded.size != regenerated.size
+                            or uploaded.tobytes() != regenerated.tobytes()):
+                        raise ValueError(f"Image pixels differ from regenerated scene: {row['sample_id']}")
         if progress and (i % 100 == 0 or i == len(plan)):
             progress(f"Verified {i}/{len(plan)} groups")
     if expected_paths != set((root / "images").iterdir()):
@@ -208,7 +230,10 @@ def validate_dataset(root: Path, progress=None):
             raise ValueError(f"Split view changed: {split}")
         if read_rows(root / "text_only" / f"{split}.jsonl") != text_only_rows(rows, split):
             raise ValueError(f"Text-only view changed or contains gold data: {split}")
-    return audit_rows(rows)
+    report = audit_rows(rows)
+    report["image_validation"] = {"comparison": image_comparison, "saved_sha256_checked": True,
+                                  "font_layout": "BASIC"}
+    return report
 
 
 def rebuild_dataset(source: Path, destination: Path, progress=None):

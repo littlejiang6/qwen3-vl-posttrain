@@ -1,0 +1,6 @@
+2026-10-30 16:08:55,354 INFO Loading model Qwen/Qwen3-VL-4B-Instruct
+2026-10-30 16:10:10,652 WARNING '[Errno 101] Network is unreachable' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve//config.json
+2026-10-30 16:10:10,653 WARNING Retrying in 1s [Retry 1/5].
+2026-10-30 16:11:11,700 WARNING '[Errno 101] Network is unreachable' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve//config.json
+2026-10-30 16:11:11,700 WARNING Retrying in 2s [Retry 2/5].
+2026-10-30 16:11:34,572 WARNING Inference interrupted by user

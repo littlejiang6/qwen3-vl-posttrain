@@ -1,0 +1,1617 @@
+{
+  "reviewer": "Codex (AI visual review)",
+  "reviewer_type": "ai",
+  "created_at": "2026-10-30T14:00:52.439524+00:00",
+  "scope": "Original fixed 100-record sample; every corresponding image and raw response inspected by Codex",
+  "reviewed_count": 100,
+  "human_reviewed_count": 0,
+  "no_issue_count": 49,
+  "answer_assessments": {
+    "scorer_unit_mismatch": 12,
+    "correct": 69,
+    "incorrect": 10,
+    "truncated": 9
+  },
+  "error_type_counts": {
+    "relation": 29,
+    "format": 19,
+    "evidence_missing": 50,
+    "evidence_excess": 24,
+    "other": 12,
+    "visual_reading": 10,
+    "multistep_reasoning": 8,
+    "truncation": 9,
+    "arithmetic": 2
+  },
+  "by_family": {
+    "supplementary_angle": {
+      "scorer_unit_mismatch": 12,
+      "total": 24,
+      "correct": 4,
+      "truncated": 6,
+      "incorrect": 2
+    },
+    "count_by_color_shape": {
+      "correct": 20,
+      "total": 24,
+      "no_issues": 12,
+      "incorrect": 4
+    },
+    "spatial_relation": {
+      "correct": 18,
+      "total": 25,
+      "no_issues": 10,
+      "incorrect": 4,
+      "truncated": 3
+    },
+    "visual_arithmetic": {
+      "correct": 27,
+      "total": 27,
+      "no_issues": 27
+    }
+  },
+  "correct_answer_with_reading_or_reasoning_issue_ids": [
+    "s3_551b5a1958eae10a_original",
+    "s3_66e7f8a9076fdc77_original",
+    "s3_a02479607a254e32_original",
+    "s3_77e0c095c001ebb6_irrelevant",
+    "s3_fb4d370f33789167_irrelevant",
+    "s3_26aa98f64b78f253_relevant",
+    "s3_4ca550cd82fc8fa3_original",
+    "s3_8cf6bf21e3622522_irrelevant",
+    "s3_e3a060ae4037137a_original",
+    "s3_82687b9102be0936_original",
+    "s3_4feedc515d808fad_irrelevant",
+    "s3_eaca8ebe9c89655f_relevant",
+    "s3_6f48301921a9467f_original",
+    "s3_e3a060ae4037137a_relevant"
+  ],
+  "notes": [
+    "AI review, not a human attestation. The original scorer does not distinguish reviewer types.",
+    "Original metrics, protocol, predictions, and automatic errors remain unchanged; no score rerun.",
+    "other denotes confirmed deg-unit scoring mismatch, not a model arithmetic error.",
+    "format includes malformed object IDs as well as incomplete output tags; categories overlap.",
+    "Correct-answer assessments do not imply evidence correctness or sound reasoning.",
+    "Counts describe the stratified 100-row review sample, not population accuracy estimates."
+  ],
+  "original_review_sha256": "81d3ddf71ab964d1d8989353af5b9930eca66eff185cd2e218c795ceccbe5314",
+  "completed_review_sha256": "0d3eee537fc485ea0036a4189d680359d19d5ea75dea779d9c4342da97ae9650",
+  "frozen_source_sha256": {
+    "results\\b0_base_model\\report_v001\\errors.csv": "eec781584265a018b3669b02cb81d9f7f0b502de011dc6d9e24d15e1737e218b",
+    "results\\b0_base_model\\report_v001\\image.records.jsonl": "bc30b2bc03c848dc3e079bac7b0edc1ac7bed7eccabc53acd8c908df2ed823bd",
+    "results\\b0_base_model\\report_v001\\metrics.json": "9ad64b47bbb11598365164892c3848ba65992c4d210e155ce78a48d59cc26685",
+    "results\\b0_base_model\\report_v001\\random_image.records.jsonl": "1a21d11c83726efbfaf5747b13b39ee0793e6b0cbd0ab7219925f62d314a55a3",
+    "results\\b0_base_model\\report_v001\\summary.md": "5097f6b06dee510ebf3971bcc86cb599b836fded9763dd323b47d99ec8352d32",
+    "results\\b0_base_model\\report_v001\\text_only.records.jsonl": "81c228353f35b665187393aaa01d8f46f9ebc08325d3cb3a14211cc92c0bd9e7",
+    "results\\b0_base_model\\image\\predictions.jsonl": "ae8054eec5d926f5d0adb4e3d075ad327dc0b0fefdf3982310db18a86edf5561",
+    "results\\b0_base_model\\image\\predictions.run.json": "4cde802a22ee1e6060fad8fd0a1b79380e4360971bf417dcbe842d72c9009169",
+    "results\\b0_base_model\\text_only\\predictions.jsonl": "d30e0e4fe50e7dea6e83f048da56bd1512bdedb0aea164af1186dad555a18ccc",
+    "results\\b0_base_model\\text_only\\predictions.run.json": "f7ecf0a8b8f63a4c6475f4f2f834c1df4d477cbdbc1fef54e4a4eea89d480bd1",
+    "results\\b0_base_model\\random_image\\predictions.jsonl": "58d82e5c421dee875494ebfeb5235543e40b4e00df66b6ef3dd84d9e77feab05",
+    "results\\b0_base_model\\random_image\\predictions.run.json": "9157034858977769385670993ef7fd9a7a69374f0dcaef09353a4fdc9f97ffc9",
+    "results\\stage4_protocol_v001\\protocol.json": "20edf2954673c10a0710c48f47f133079a24fe2a652452ea02c52b9540e87a64"
+  },
+  "validation": {
+    "selected_ids_match_seed42": true,
+    "read_reviews_import_passed": true,
+    "all_100_images_match_saved_sha256": true,
+    "all_100_gold_answers_and_evidence_recomputed": true,
+    "original_scores_and_predictions_unchanged": true
+  },
+  "records": [
+    {
+      "row_number": 1,
+      "sample_id": "s3_551b5a1958eae10a_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "0b4707ad303810179f39bc6ddeee551a1a76e047c8f1f1954183dcdf4211aa40",
+      "response_sha256": "a72e47193e804dc5dc0799c46221a01fbe8555348161f463f68c38478365b13c",
+      "error_types": [
+        "relation",
+        "format",
+        "evidence_missing",
+        "evidence_excess",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "180−150=30，最终30 deg数值正确；原评分器不识别deg，属于答案误判。分析把主直线标识o91当成未知角并与o32等同，概念不准确；证据应写o91而非MAIN o91。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 2,
+      "sample_id": "s3_61631d6ce96d7a8d_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "aefcf7c638184089aa56e9ff0ca5b38b242e10396c054a2a17bb3a52fce4dc47",
+      "response_sha256": "38f9b07b14689005dc5ed8da963bf77d8302ed2d451292273b813e622a7408ea",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "图中5个黄色正方形为o99、o90、o22、o55、o96；答案、推理和证据一致。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 3,
+      "sample_id": "s3_aa7a5a5e3cee37af_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "eab02971233afb554609add9eee0e1d14720ac0884c5dc90946a1d452f187ed9",
+      "response_sha256": "1ba0affa8c6a9b3869624cfd3489729aa1adb94babc4e51603ded962d9dcbe10",
+      "error_types": [
+        "evidence_missing",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "29+30+25+34=118，180−118=62，最终62 deg正确但被单位解析误判。已知角数值读取与计算正确，证据漏主线o99；文字顺序可对应底部数值图例，不据此判为视觉错误。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 4,
+      "sample_id": "s3_206e9261aef359fb_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "93c74a2fe3f65aae748c3f0aea9a47fea8687024e701fd2b6ab2d410e6c2d222",
+      "response_sha256": "b4e7558634abc4971e220a88698a161da799cdd30f89f72635f281448dc97351",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o63红圆与o48蓝三角同一行，o63在左；答案left和双对象证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 5,
+      "sample_id": "s3_c543638f397da628_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "3f58cc6f10a12bdd913d186f684fb462c6555a41ca34765a2bea7035833062f4",
+      "response_sha256": "7e3ece4ff076c9ca60ac625a9f09860e5b03482ea47438c18322615dbe5ea63d",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "图中o71=8、o85=7、o10=4、o20=2；(8+7)×(4−2)=30，读数、运算与证据完整。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 6,
+      "sample_id": "s3_eb052445a7d98a97_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "f565eee0a5319ad91ba409036030e3bb1880ac72aac66f616b22edadcd41cccc",
+      "response_sha256": "aa930faf492dde5ce5df0492af3e3a902192e31537d93b394c9a7a547c701666",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "红色三角形为o65、o35、o57，共3个；答案和证据完整。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 7,
+      "sample_id": "s3_66e7f8a9076fdc77_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "4a5e269298f5a25aa1b4c45aa89d250ee04e4cd49598b8328ad72457d392e0d4",
+      "response_sha256": "8867550a98ba9890f01826de4760b737dec861428ef85a414db9175794f8573c",
+      "error_types": [
+        "relation",
+        "format",
+        "evidence_missing",
+        "evidence_excess",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "180−120=60，最终60 deg正确但被单位解析误判。分析将主线o5当成另一个60度角并混淆与目标o48关系；证据应为o5，不能带MAIN前缀。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 8,
+      "sample_id": "s3_a02479607a254e32_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "49dec8c295ad695c6e0d08c3104437f8ed7f728e6c6ffc6282fa7d364852230c",
+      "response_sha256": "02180dc7ebd4845128772bea557e50a66e4be26203211fa1c226c639f5ad0b4c",
+      "error_types": [
+        "relation",
+        "format",
+        "evidence_missing",
+        "evidence_excess",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "180−120=60，最终60 deg正确但被单位解析误判。主线o7不是另一个角，图中也不存在所述o82与MAIN o7的对顶角关系；证据MAIN o7无法匹配o7。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 9,
+      "sample_id": "s3_c30b3f2ee8c2c755_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "b883f61eb54516b6c9c688e0b40df9954cc91fb3357a55da855083fb933cf6cc",
+      "response_sha256": "d76234669bb8ba93c14de27f9d6d88b099f6cbccf66cd8ac2e937aad67411673",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o17=2、o88=5、o42=6、o96=3；(2+5)×(6−3)=21，读数、运算与证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 10,
+      "sample_id": "s3_03437fd9f95d001c_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "dd90fa552b84cee021da08a14170d7cb9f826048c4b4eac7e195f8005155d041",
+      "response_sha256": "2905ccfd4db976460367ce4c1f02497c3630a9ffeae2524186d9ac1ce13e8a7b",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o43=7、o94=6、o28=8、o95=3；(7+6)×(8−3)=65，证据完整。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 11,
+      "sample_id": "s3_29869f50ee758a78_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "bd665aa8d1d5c229f8e7747c55a887116d7a3306659b19aaa19a661d706da9ee",
+      "response_sha256": "c65dd936f55dadc830e3d7b3bdefddd8891449ccd77f7434d29996dc586cba87",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o74与o49均为8，8+8=16；读数、答案、证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 12,
+      "sample_id": "s3_9b524a55dd9b3dd1_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "fbb2c16422519359a4528ddafe46c9b498ff0ef1413be0957b1455a05e0f16ad",
+      "response_sha256": "7e5370fe637fcc1f08b46cd638af223acf4d2f55600f5e633bd29e4a1e1476a5",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "底行o5在o1左侧；答案left和证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 13,
+      "sample_id": "s3_3d6fc5d8a52fda0d_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "b1a3bc2d7444af6d6018bfaba3836a151bc3d477ccdf45ace556c49f3081f75c",
+      "response_sha256": "b1eb1e33063108e33e1100199c1e9df95764001591d9d7cf0684eff358871447",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o92=6、o87=8，6+8=14；正确排除其他数字框，证据完整。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 14,
+      "sample_id": "s3_c1547f78765296e7_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "2f755fd9d912894a6d2a5de30ca94d777dfe0302a484a815a456a15df7222457",
+      "response_sha256": "27fc580dc4593a8d6c41d987723f04fbfc3a27ddc3900d8bf5e4e0ed39911b09",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o18=2、o12=9、o65=8；(2+9)−8=3，读数和运算正确，证据完整。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 15,
+      "sample_id": "s3_2f7281f2c8fbf137_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "93e59736e57bafee9d14d37bd7816c9b6754d66d100ca13c35fcb025f0a1d7a3",
+      "response_sha256": "32df752485c8a4c9b7fc8a3d8ee81361a8cdbb2d8e165099cce53f99f9b7cecc",
+      "error_types": [
+        "visual_reading",
+        "relation",
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "incorrect",
+      "notes": "o6上方最近是o82，o37上方最近是o56，故right。模型将o6上方对象误选成第一列o22，并把第二列o37说成第三列；证据只有无关o22。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 16,
+      "sample_id": "s3_d266d450ee896420_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "f2b04c3df10700c10bc0ac570b88896f9669c79564a203ca771747cc9b147a6b",
+      "response_sha256": "8909704432f026e65b1d146be30b32391e3a5c61320fb4ecfddd0ad7c8aecffe",
+      "error_types": [
+        "visual_reading",
+        "relation",
+        "evidence_missing"
+      ],
+      "answer_assessment": "incorrect",
+      "notes": "o95下方最近o89正确，但o19、o95、o89都在第4列，o89在o19下方。模型把o19说成第3列而答right；漏o19、o89证据。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 17,
+      "sample_id": "s3_b9acda6e335a103d_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "47f087962514dc55c76dac1a0f15e1534fd4999f5581fee2903990b83e75ad77",
+      "response_sha256": "9c50ceb379b1fbeb0691718332e5c09959db50b2825f5e0211a1c290dcf7bb4a",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o8=4、o27=2，4+2=6；无关数字未参与计算，证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 18,
+      "sample_id": "s3_77e0c095c001ebb6_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "4a4fb73fdf871342450e430b80ed27034ab5b9b6daa09c9929bd848591ffccdc",
+      "response_sha256": "794c842acad459c7261461bb954016e96af9c6ee36e555d0e3a2e9dd9a6450f0",
+      "error_types": [
+        "relation",
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "33+39+39=111，180−111=69，最终69度正确；漏主线o86。分析先写o4+o7+o34=180，漏了未知角o43，与随后正确计算自相矛盾。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 19,
+      "sample_id": "s3_65dd54af39aa1bf3_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "a5c703e78bcc0163e131bbe057339f1f97353ec5ebdd3de430c8d9a96d75938d",
+      "response_sha256": "d3603b05023289d6a17fbee3cfd39737459c0e2912eff5e6b64902d9fb208726",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o93=18、o47=12，18+12=30；读数及证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 20,
+      "sample_id": "s3_acc21d94bc309f3a_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "e04c019a6f0b49e129b1994041e979317ed706ce8c31be56b461a2e5b56efc26",
+      "response_sha256": "476300a437117537e2ce011eb6344779b5e0f5398dbc6f4acc7185a3b39986bb",
+      "error_types": [
+        "visual_reading",
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "incorrect",
+      "notes": "把绿色圆形o84计入蓝色圆形；左框蓝圆实际6个、绿三角5个，6−5=1，模型答2。证据还漏5个绿三角及左框o8。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 21,
+      "sample_id": "s3_fb4d370f33789167_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "6deb9e5dbadaaa986232547cb5511db8e77b6a92804989f3981400bc58419f8d",
+      "response_sha256": "fa1b1461d90d87997d5714a8b39f99d666adec05aed409e0c0d5e3264209bea2",
+      "error_types": [
+        "relation",
+        "multistep_reasoning",
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "correct",
+      "notes": "最终right碰巧正确，但两次最近邻均选错：o15下方最近是o50而非o65，o89上方最近是o19而非o29。正确比较为o50在o19右侧；证据仅给无关o65。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 22,
+      "sample_id": "s3_35c03f7cea339221_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "66ab9c97dd89e76936cfb5720fdff2c8e0395a116214633e97415034d14f3980",
+      "response_sha256": "a96db94e6c6a0061e1604f1a5787ad7366fcd15037d80cbdd11b2f7e593ba2c5",
+      "error_types": [
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "o56位于o90正下方，below正确；证据漏参照物o90。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 23,
+      "sample_id": "s3_26aa98f64b78f253_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "0266e11102b475da9f8f298bf484f94fe2d599c3d9fe8d7d6ec7e4a2bce676c5",
+      "response_sha256": "60ce3caca2ff161d9df2cc4781c70bc8cf11c0cb75c30ff8add10cef10c465ac",
+      "error_types": [
+        "relation",
+        "evidence_missing",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "58+45+50=153，余角27，最终27 deg正确但被单位解析误判；漏主线o11。文字把已知3角称为共同构成180度平角不准确，需再加未知角；最终运算正确。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 24,
+      "sample_id": "s3_b684c363335e23c4_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "a33d1a9d8e0cc97338cb93346b8254ff252d2b80ab8f3427ee0abe4a47a07b10",
+      "response_sha256": "7e2a4037dfba7452caa80e84f8337af94a9548c566f090dae9868ea2b6bb2c62",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "黄色正方形只有o61、o76，共2个；排除蓝方o93和红圆o25正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 25,
+      "sample_id": "s3_344459057c18e907_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "99916b7346d7d538de4b11082ad5764fdc0e0133a15909847979a9c4d399d248",
+      "response_sha256": "c6f57dc1ee86e232fe23c1dc0593802b1000bc1426d4f24a430fb7ac047f941f",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o94=18、o93=15、o65=15、o35=13；(18+15)×(15−13)=66，四个ID与读数正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 26,
+      "sample_id": "s3_bb955c80ff552870_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "ceed106a6f2a67ddce7bc0168e17896b21138e47e6b74e8efb47b4a9ee65d9a1",
+      "response_sha256": "2a47c9f6f9fc6bc378b6e3334f1271dcd94538818421c2907f0fc8d3eadffefc",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o27=6、o6=8，6+8=14；答案、证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 27,
+      "sample_id": "s3_b1e139f979536077_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "90d3790ec4ecabe641e1874a5344a21d44bc9760ec58b4fc8580ff8950b1a894",
+      "response_sha256": "7657399f372ebcf0d73aaeb6170a2166a985134ca327bd07b05e23c2acf373fe",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o15=8、o2=7、o41=9、o71=2；(8+7)×(9−2)=105，读数与推理正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 28,
+      "sample_id": "s3_fef64e775eb7184f_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "884d862b1aa43539c8b10197ec0da5f78ab9673be75cffa3afeff2259783ccd7",
+      "response_sha256": "0964dc2912fd5dd5fd8839d4a410329dc73e7ca0e62c4a87920a7af2e5d6b41d",
+      "error_types": [
+        "visual_reading",
+        "relation",
+        "multistep_reasoning",
+        "evidence_missing"
+      ],
+      "answer_assessment": "incorrect",
+      "notes": "正确链为o83→右o28→上o80；o64→右o78→右o41；o80在o41右侧。模型将两个末端误读成o34、o79，并在自述第4列对第3列时仍答left；证据只列o28。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 29,
+      "sample_id": "s3_3b0da9d8899c4e00_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "85bb1c518449a085b9b380bf6dd7f998307e7e0c17e0cb9a0d9488ba24ddf31d",
+      "response_sha256": "ad2efa4397b92523906167fd9dd669595a992ae10f7779505e68ae9dcbd32fd7",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o16红方与o3红圆同一行，o16在左；答案与双对象证据完整。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 30,
+      "sample_id": "s3_18eef33f3da27e7a_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "c3367bd415418c42f0f052eef7169894ef078942140cc16ffda52b28c975cda8",
+      "response_sha256": "6db553c5d28e6815178b3f44dbc3803df0ca08edb114e1046ef943f98015843e",
+      "error_types": [
+        "relation",
+        "format",
+        "evidence_missing",
+        "evidence_excess",
+        "truncation"
+      ],
+      "answer_assessment": "truncated",
+      "notes": "应为180−38−44=98；分析已算出98但混淆主线o58与未知角o49，反复改述并截断，没有最终答案标签。证据把o58写成MAIN o58；不能把分析中的98算作有效答案。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 31,
+      "sample_id": "s3_1d90c001f7c87158_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "22962c637c08b47e64d98d5ab292dce010d3ba0d4f153d9c2ac9ff93e19b1c5c",
+      "response_sha256": "7fecbc1fc7c4f82b32f45932e369538a4ca9b259b658b5246b9ea6332298e18d",
+      "error_types": [
+        "relation",
+        "multistep_reasoning",
+        "format",
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "incorrect",
+      "notes": "目标应180−46−37=97。模型先算出97，再把主线o37错当成一个角并无依据地二次取补，最终83 deg确实错误，不能仅靠修复单位评分挽回；MAIN o37不是合法裸ID。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 32,
+      "sample_id": "s3_6bb2f71db2a03211_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "726f12f952c4f91cce33e1d97bc520a1a71c8cd0fc68ddeb3eb03bbc96c5852d",
+      "response_sha256": "7ea5d478b480c278b0ca3200b84aa906f77437ccb00a9e8fb61050a1a9105f1e",
+      "error_types": [
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "左框黄色三角形2个、蓝色圆形2个，2−2=0正确；证据漏左框o91。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 33,
+      "sample_id": "s3_fca9043ae17776fb_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "9d2311183bb8eab6b1e11425e8a15ac8c1f48136387de1f98a81e34cb920ad39",
+      "response_sha256": "cc7ff40b52bcf3db4eb3b3d1eef0e09554dac4fc2608d0e623173abd6f321b1e",
+      "error_types": [
+        "visual_reading",
+        "evidence_missing",
+        "evidence_excess",
+        "format"
+      ],
+      "answer_assessment": "incorrect",
+      "notes": "绿方5个、红圆5个，应为10；将黄色圆形o39误算为红圆得到11。另把可见ID o8写成o08，产生证据遗漏和未知ID。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 34,
+      "sample_id": "s3_8b0a6ed5541a9ce2_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "e5a2bf11bc35f194f1952647fbbf95dba44ccbccefd0f21bbf9e35cbe023741b",
+      "response_sha256": "44f2e79426ee423074ef12a8e28c24591b86bcc31ba8c89a0cb4f1f4dddcbc82",
+      "error_types": [
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "左框黄方5个、绿圆6个，5−6=−1正确；证据仅列黄方，漏6个绿圆及左框o51。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 35,
+      "sample_id": "s3_73e0b6592d3ab05f_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "dc8f64247763c86178e0d04568ed2d690062166025c323e10ef7a7acee7dd648",
+      "response_sha256": "ee1cd43d1c447fe933c7ab7f4a6e0d1197260930876a43281e8dc26a7a6745ad",
+      "error_types": [
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "第一行o19右侧最近为o27，o27在o35左侧，left正确；证据漏起点o19及参照o35。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 36,
+      "sample_id": "s3_4ca550cd82fc8fa3_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "7e753484626849c2c275b3826c73d99b203e7dec37b183c2d989203d28fb9cc4",
+      "response_sha256": "6cd949674edcbf294e0d5183df9dca743e7a0133c2a73cb0365d03266c802766",
+      "error_types": [
+        "relation",
+        "format",
+        "evidence_missing",
+        "evidence_excess",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "180−51−48=81，最终81 deg正确但被单位解析误判。分析把主线o91当角，并称与未知o94为对顶角或邻补角，关系不准确；证据MAIN o91应为o91。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 37,
+      "sample_id": "s3_ffb5856491d0c646_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "a6d6947c9b23662df2c2be1a031a2bd32dd8337e87e1ad1aa9b8e24b0b17178d",
+      "response_sha256": "a8510a2628d6d532c062fae9d056b2b18c0c26f2c1528d529a1c8eac2b8c917e",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o33=7、o4=9，7+9=16；其他数字未被误用，证据完整。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 38,
+      "sample_id": "s3_c573eabaed927fb8_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "bfb23524cdc7bf6ca685d74226f0387dc80f84580673f17e7985626a59b32329",
+      "response_sha256": "fa4e0cd240d2fb8a83542bedf71101526e2bea6a04a9d31ed96b8b0632763578",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o55蓝圆在o88绿三角左侧；答案left和证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 39,
+      "sample_id": "s3_3cfd61958f432915_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "286992afd3c213b95fff826752cac1048e99ce08ae114ef42de98001f59d7534",
+      "response_sha256": "3b40f35fcdd725efef6b792437db145f2a343ec33e38ea57576ec450122f34dc",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o44=11、o8=19，11+19=30；读数、答案、证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 40,
+      "sample_id": "s3_404ff6c52a279c45_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "f07ffbfde6a6c7d79969d18e26e7969a153ba40eae9f8e4d1b250d6392537e0e",
+      "response_sha256": "8f190545cc8fe3053563800476d9529f0e8ae7dd70a58799d3e7d746a718141d",
+      "error_types": [
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "左框2个绿三角+2个绿圆，右框3个绿三角+1个绿圆，4−4=0正确；证据漏区域框o52、o2。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 41,
+      "sample_id": "s3_8cf6bf21e3622522_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "1d5753cc2b817b2df8a51a768d6614fdac75b32888850c5c8a5de596d9c52a5e",
+      "response_sha256": "e51d4e7e5301d3a3a3c6a648ee0b4c7ae0e2fb4173612559d4f1dd049d9dd6cc",
+      "error_types": [
+        "relation",
+        "evidence_missing",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "35+41+31=107，余角73，最终73 deg正确但被单位解析误判；漏主线o9。分析先称3个已知角之和应为180，与随后107矛盾，需包括未知角o54才为180。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 42,
+      "sample_id": "s3_e3a060ae4037137a_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "c9de7462acd9b765799b4b0595e3245f34247d41d9710370206a794303800848",
+      "response_sha256": "5e36a5ce99021d8cf27b9c0d322b1485a997114fcc34d8d6744e55cd0662bcc4",
+      "error_types": [
+        "relation",
+        "format",
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "correct",
+      "notes": "180−139=41，最终答案41正确；分析前段把主线o27当作41度角，后段正确求o46。证据MAIN o27应只写o27。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 43,
+      "sample_id": "s3_82687b9102be0936_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "f3e8ad5f987cc1dce2b7b90830ae6b342acd56288e0ed625e697991d1f3f7a1f",
+      "response_sha256": "73f2bb5adcfdd0f00e0b6b2e9f5febf01375e13f8029aca3e40c9eaa54fff1d6",
+      "error_types": [
+        "visual_reading",
+        "relation",
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "correct",
+      "notes": "right虽正确，但o24左侧最近是o73，模型错选o31并将其放到第3列；应比较o73与o65。证据只给无关o31。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 44,
+      "sample_id": "s3_45beeaed9a72678d_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "24a1f9a9d1a8de27216f2370af585ff983a061851433d909f10cb6de894b9eda",
+      "response_sha256": "efe8cd31f5537c8825187039e60756f3d038174ca46ece52aaadebdc26d6e389",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o67=9、o41=6，9+6=15；读数和证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 45,
+      "sample_id": "s3_1ec86f96e835be4f_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "73cafe512b1d73c839d35934b08128605e7309e8d7b4c76a28376721c2050af0",
+      "response_sha256": "faebb9d72ebdebd70cead38a441f13b1cb8302fcaa46c1127b34e79bd0d383a8",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o16黄方在o79红三角正上方；above与证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 46,
+      "sample_id": "s3_ff107f3f3033d9d7_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "0b9e273519f36e8a7e0eba91050f453d26feba1606dd387681c6a65fca8c2606",
+      "response_sha256": "9bf9fa4c5ed5c55e01d96be588dc89839dc6eafbb0ba86143be6b9dd168f37be",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o38与o66同列且位于其下方；below与证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 47,
+      "sample_id": "s3_a4448ac8c783e559_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "b35efa8b6c2614635c57aac7af1e689bc052cd2e1246c0733f0569cb8126bdf6",
+      "response_sha256": "14aed102bab863dfb72b68c6769ecb9194b6b52ce06f9f7f3e210edb96390fa3",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o65=9、o88=1，9+1=10；相同数值的无关框o1未混入证据。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 48,
+      "sample_id": "s3_01deed543a8e0136_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "216c813a2fa33f616c449d56446b048cee3b7d67df83bb7fc6627624105fc4fe",
+      "response_sha256": "7d7a8562e69a8a1f6a3903be92b9d7fb3c49bf98459063681a34d7ab4d48f2ae",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o2=3、o23=1、o69=9、o14=2；(3+1)×(9−2)=28，读数、运算与证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 49,
+      "sample_id": "s3_58d9a704ca1fdeb8_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "84addf08ef75635b30b764c5b85e470b33d4980ee676017f4ecfffc30be914bc",
+      "response_sha256": "100ea792c65ff8d35aa75eb63677576b4c307f37d711270fb9a0efeb3385e140",
+      "error_types": [
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "o1红方在o84红圆右侧；right正确，漏参照物o84证据。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 50,
+      "sample_id": "s3_4feedc515d808fad_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "058ac34e286fe15ba16bd8f55fb98cfe449254aea51ec99c6ab36c8f88846e01",
+      "response_sha256": "eba25f6b4f474f1ff3cfcb2e78e65c1fbe5ecf46a43da334c24f35323a1db3f1",
+      "error_types": [
+        "relation",
+        "evidence_missing",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "180−81−76=23，最终23 deg正确但被单位解析误判；漏主线o40。分析因两个已知角和不足180而否定其为直线上相邻角，概念不准确；三角合计才是平角。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 51,
+      "sample_id": "s3_eaca8ebe9c89655f_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "218b935214652426204dd25fd23f7b8cd5f4169605c39a3ba8cad3e72fb922a2",
+      "response_sha256": "432b35e8c7b3f3abc1677212e1b81e90ad101188eff1fed394f6fafae6308464",
+      "error_types": [
+        "visual_reading",
+        "relation",
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "correct",
+      "notes": "right碰巧正确：o8下方最近实际是o79，模型把该位置写成o82；o82实在第4行第2列。应比较o79与o39，证据给错对象并漏全部标准证据。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 52,
+      "sample_id": "s3_531bcc9f4e93f7fe_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "b995d4acb6fdda063ef9489681e093bcfd6e3ca416d634897516fbb204cae88a",
+      "response_sha256": "a90d9e6441bfa2770434c85791e7c1e5d928d5852d7b545573a7e01504ec65cf",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o89=2、o93=3、o20=4；(2+3)−4=1，证据正确且未混入同值框o99。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 53,
+      "sample_id": "s3_d1b73644052494e3_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "b29b0873a21d3204021c545e9e079d5af5b7f6c318328551aa0ec6525c51e40f",
+      "response_sha256": "a855dd58e22e7a6d1ce0bead194f0283cd13cc88d059bb6bdf51d399da431d88",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "图中6个绿三角和1个红三角；模型排除红三角o86，答案6及证据均正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 54,
+      "sample_id": "s3_0b82676e3de360d8_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "5dada0cd79630a109b9bc7b07dd4333fd4707deef56e4ccb03c19bf7d62bb73e",
+      "response_sha256": "7c192816d95591c917c7484c31143d1fa03a6cb45880abbf335e5a198b1f654f",
+      "error_types": [
+        "relation",
+        "evidence_missing",
+        "format",
+        "truncation"
+      ],
+      "answer_assessment": "truncated",
+      "notes": "38+37+35=110，目标70；模型虽在分析中算出70，却先误称已知三角应合计180，随后反复解释至256 token截断，无最终答案；漏主线o4。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 55,
+      "sample_id": "s3_b1806015043f29a0_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "2b0868d14f93c8919a28abcda7432486512126be26be4e66316ee4a4ed740910",
+      "response_sha256": "aef9f756c5750a51a391932f708c9f02b88f66fdc68873c7527a7be0142d0e07",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o66与o8同列且在下方，答案below、对象ID证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 56,
+      "sample_id": "s3_a0a95a7005fa5939_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "bec16255c6b09e4d89d1976fcb8bcfcb303be9b6c1afe6d96cb2f2f92f6ad573",
+      "response_sha256": "8e2b3df3166950421120ed0cb09d5986f67958e5b8dd8b3ef7d41a3b1179f251",
+      "error_types": [
+        "evidence_missing",
+        "evidence_excess",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "180−120=60，最终60 deg正确但被单位解析误判；推理明确用主线o10，证据却只给已知角o11和目标o44。按当前标准证据集合，漏o10、多o44；目标并非读错对象。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 57,
+      "sample_id": "s3_6f48301921a9467f_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "eedabf126836713e01b743367c9c8ba2b8dd57b57aafe7ed11b69cbcae1f91a1",
+      "response_sha256": "52a01f88b2c369d01d8202401a4177ed088f69ceaae0e8bcf447a129e25f875d",
+      "error_types": [
+        "relation",
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "26+30+18+22=96，180−96=84，答案84正确；漏主线o1。分析称四个已知角之和应为180，与随后96矛盾，应加未知角o54才为180。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 58,
+      "sample_id": "s3_c1b336e095d90160_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "7c6039a48557415b66a3e0732c0e79fda93942cb75fa8ade17a1c455332478e8",
+      "response_sha256": "0ba268f0ff180fd392cddb5b02cb47b1d2f6a8b28734bf734473766e4a86d880",
+      "error_types": [
+        "relation",
+        "evidence_missing",
+        "format",
+        "truncation"
+      ],
+      "answer_assessment": "truncated",
+      "notes": "180−49−53=78。分析先把两个已知角误说成合计180，随后算出78但反复质疑关系，256 token截断，无最终答案；漏主线o47。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 59,
+      "sample_id": "s3_90e14e56971fc588_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "1879c0c50c19e6e5e189bb5a62b76c1f2b1bd8a3fa17ecfc6e7f2494468fc4b4",
+      "response_sha256": "75c1007571b7d7f9ffc51865c7f383998e6e4f2c0691a3e1df481b386b35d9dd",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o6=9、o53=2、o88=2；(9+2)−2=9，读数、运算与证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 60,
+      "sample_id": "s3_40076e4200cdce28_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "cff8dc68dc5b1a17ef989d9d4b343c9498430badc365821810321068ba3aab4d",
+      "response_sha256": "c157b55e048a001e1b9ddbd2c807ff9a3bd866846a974cd4010f3987f521a181",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o42=5、o94=2、o59=4；(5+2)−4=3，读数、运算与证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 61,
+      "sample_id": "s3_ce58631ca31e8374_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "1f1cde5decd7c76a080f7c0df2248e3f760981f64a44f5fb3af1cc4f1884990e",
+      "response_sha256": "5f3f52bdd10da81184ea731a2a42530e3001bd6f39bc0c3e05ca41cb9a1bb408",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o19=3、o46=1，3+1=4；读数、答案和证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 62,
+      "sample_id": "s3_9ea525cdfb30acc9_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "a4c1dcf7369c5567d8cd3db1f278a7d605139a88b4decfe64861549cbd678b2a",
+      "response_sha256": "37bc43cd0dfc985efa1766cc58661bcadb90e980fe5c60dc6f87b08ef84fc956",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "红三角o66、o94、o8、o53共4个；答案和证据一致。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 63,
+      "sample_id": "s3_f8cf2b96996127d0_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "4d6ad1d66a862ccac7bf3370175211467d30f2c1f9a95892a27fea5955d8f997",
+      "response_sha256": "71be1bd20bcffce6ede05bb90aa4f05906b38e4018a9a64386c54c52b9f73c96",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "蓝方o50、o8、o37共3个，红圆与绿方正确排除。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 64,
+      "sample_id": "s3_b226fb798788b28a_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "22dc96841b1232b651275190fe9a7c7316a8d5821737798677265783fe260ce6",
+      "response_sha256": "614a2baf9f722b73d6f82801673382e746fc98ee7d51ca7ba497e9c86278b9e0",
+      "error_types": [
+        "format",
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "correct",
+      "notes": "蓝三角确为2个，数量正确；证据把o90、o75写成090、075（字母o变数字0），无法匹配可见对象ID。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 65,
+      "sample_id": "s3_d01b7173b1de3641_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "067019dc29c4cdee8f97942b6d71e06b1e57b9a0030c326e1a74ffc840c4f45a",
+      "response_sha256": "d0966fd4d6bd033e3bb53809c8726043a9997ecda398256d9d3d2a71951e35ef",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o83绿三角在o19黄圆右侧；答案和两对象证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 66,
+      "sample_id": "s3_f09b1b01af083c6c_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "8b98b2304a26aae61ef4b6ef9ba482f641442e9d3d7e68116818709f7931d484",
+      "response_sha256": "327c3bd9d8bf6cf2442f2e58b603234d6e10a0380da7eeed4767e99cc0e4bd63",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "4个红圆o33、o92、o86、o27加1个黄方o6=5；证据完整。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 67,
+      "sample_id": "s3_40224ae9b6f56607_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "93d55f7d3581efa0b2cfc6534d681f5eb575d9722764acd368379771bf68548d",
+      "response_sha256": "950114fc134635e5c4ce452bd4dd989a690606be5aaf148b4c71d7339608b295",
+      "error_types": [
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "correct",
+      "notes": "图中左框3黄方+1红方、右框4黄方+1红方，结果−1正确；证据多列黄色圆形o48，漏红方o63、o14和区域框o87、o20。分析中的形状计数正确，未把证据冗余直接归因为视觉错误。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 68,
+      "sample_id": "s3_d032456dfa6fb2f5_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "d94714206cf55e03102b79e7771eeed3875a2eaa7d9065f6c5bd1dae6e50d169",
+      "response_sha256": "998470d5ac6fff4fe680b206b102a346bec7dbc19a8eb16b38bfcfe9369c8507",
+      "error_types": [
+        "relation",
+        "evidence_missing"
+      ],
+      "answer_assessment": "incorrect",
+      "notes": "两条查找链和坐标均读对：o97下方o40、o16左侧o92。o40在o92正上方，却答right；属于最后关系判断错误，证据漏o16、o92、o97。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 69,
+      "sample_id": "s3_c57b17a0cbfa1830_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "97d3b65a53bfe87a1adebbde890e2f2946cac3db5771e563aaba5c02fadd8a36",
+      "response_sha256": "05f34d7b9cd101e07d773cf6bb4b5b9fcf852baba89fc0e78d982b4689a6827a",
+      "error_types": [
+        "visual_reading",
+        "arithmetic",
+        "evidence_missing"
+      ],
+      "answer_assessment": "incorrect",
+      "notes": "左框1黄三角+1蓝三角=2；右框4黄三角+1蓝三角=5，应为−3。模型将黄色o72称为蓝色，并把列出的右侧5个对象合计成2，答0；证据漏两框o36、o73。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 70,
+      "sample_id": "s3_0b82676e3de360d8_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "244e45480b4ac2a1a9c56edefd3e998b83ac911f2e7613abc46c6cc849c16ed8",
+      "response_sha256": "a3decf74a138eff18214e51bc07b6152e3afce9cc8e7a39de17a74ec0c3e0dba",
+      "error_types": [
+        "relation",
+        "evidence_missing",
+        "format",
+        "truncation"
+      ],
+      "answer_assessment": "truncated",
+      "notes": "180−38−37−35=70；与同组original一样，分析已算出70却误称已知三角应构成平角，反复展开后截断，无最终答案；漏主线o4。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 71,
+      "sample_id": "s3_dba52bff0565c5dc_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "591175e5d81692aa98ea0db51918bba5a0d774e022e7d01fb007a807e6a33b60",
+      "response_sha256": "13c217dfbf5b95bc338b85cad2c7c5d084653fa198a63f06b4b0db0c8aa87ede",
+      "error_types": [
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "o29左邻是o27，o27在o57正下方，below正确；证据漏o29、o57。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 72,
+      "sample_id": "s3_663c37b02858d77f_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "da780f7207a598e1e76c2e09d834f2a87a206f9609607ac2ec2de736cfb24748",
+      "response_sha256": "34a324cacae814dc0c0544437d12a1df5623d8e0f78afc3a9a6a1c019c2da84d",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "绿方o99、o25、o95共3个，答案和证据完整。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 73,
+      "sample_id": "s3_76b22f46287d497d_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "b7a9f24dec625de979a38a3f1b32a0ecd788098953e24b7b94e7a4a23355e8ac",
+      "response_sha256": "d811be12a743da144a5b8282829d602e3c1321c77111b68d1d7b01a3b8f24235",
+      "error_types": [
+        "evidence_missing",
+        "evidence_excess",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "180−46−43=91，推理与91 deg最终数值均正确，原评分受deg单位影响。按当前证据集合，漏主线o19、多目标角o10；目标角确实存在，非对象幻觉。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 74,
+      "sample_id": "s3_f730970cdb2ddbc8_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "29828660a88172ffdf69a3e5564bdd63bf0aed7bfc1f41e36e17fc5bdd5d7c9b",
+      "response_sha256": "16dd5560e666fc1a72c4ce4941627a70a2885a96cf773a8dc5988660a2b7a6e3",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o95红方在o72红圆左侧；答案和证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 75,
+      "sample_id": "s3_d0c6dbdc22914858_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "bad0f02d09212328689a5fa133bf23cb16b1918cd14885aaced9767a0cfb4111",
+      "response_sha256": "426653c49facf70643b4893304750218f0255824b23a304cb7620b075d535497",
+      "error_types": [
+        "relation",
+        "multistep_reasoning",
+        "evidence_missing"
+      ],
+      "answer_assessment": "incorrect",
+      "notes": "应180−31−34−42=73。模型已读对三个已知角，却在发现它们和不为180后只取31的补角149，错误丢弃另外两个已知角；漏主线o33。属于实质推理错误。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 76,
+      "sample_id": "s3_a4a20bdb7aef3759_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "d779934c61ca0b1dcc1909235530a653e2d7eae7b251d3545d8ed058394022c9",
+      "response_sha256": "790706b4a0893acef026471ec59b568dbddaf1576f7bf987f8604921efbaddaf",
+      "error_types": [
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "左框2蓝三角−1蓝方=1正确；证据漏蓝方o65及左框o96。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 77,
+      "sample_id": "s3_195cabbdc0d430f7_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "ddfb6ac77818ff1b0778df4f577b92ca42d7e543996a941e2584c5de60b18583",
+      "response_sha256": "f7065895cb9ff1b28741930196e5cbb327ffb9249312de5fb04bc76111258f1f",
+      "error_types": [
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "左框黄三角o32与蓝圆o25各1个，差0正确；漏左框o56。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 78,
+      "sample_id": "s3_c1a0f90652108eea_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "c7d5dae879990debacfa06bf6ea30c043cffbe9c40593c6480bd0e92cc1b983a",
+      "response_sha256": "c1098ece46fd85ca331d864620e5fe19fd67e456aea598d630f0534d46405003",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o13=2、o55=1，2+1=3；读数、答案和证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 79,
+      "sample_id": "s3_ed381f451753eb48_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "ea9e2c1d0089aff6a3520797b2732a0af78e5b268d0e41d9acc2ca00f5fc14ae",
+      "response_sha256": "6dda4d218e35d03a6aaf2e0eff5b79fc17c1fc99cd23a0fd08fa2512575a5c01",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "绿三角o11、o69共2个；答案和证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 80,
+      "sample_id": "s3_1522596bf9abf071_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "6646acc7a6f51384e288b7bf16c863c848d38b94a5bcbfaae77b5b01a303135d",
+      "response_sha256": "7f331d387f7956afecdd8fb3f8899f046ff3d279956e63cfeec33fb1cbd0e6cf",
+      "error_types": [
+        "relation",
+        "multistep_reasoning",
+        "format",
+        "evidence_missing",
+        "evidence_excess",
+        "truncation"
+      ],
+      "answer_assessment": "truncated",
+      "notes": "应180−109=71。模型混淆主线o51与未知角o68，先得71又二次取补得109，再回到71，最后256 token截断无最终答案；MAIN o51应为o51。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 81,
+      "sample_id": "s3_0ebc46cd9398a045_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "7309efc9b7388b0f79d42cb6e4bc9cec264f266a65f4c8c2dea516fca75e6a86",
+      "response_sha256": "3b4fea2a0a62e6e9fb1504aef83ff4f4708503f48a6dbd43c1844bf517355adf",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o15=14、o60=12、o19=17、o1=15；(14+12)×(17−15)=52，四个ID与读数正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 82,
+      "sample_id": "s3_b522cb00379b04a4_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "cb4a04ec8009853b57967092cf4d47dd5a89d528691ca04a0129fdae440fcdf2",
+      "response_sha256": "770421e329f2df8194f792a61e975353cff950cab014bd11f688050094f8b1f9",
+      "error_types": [
+        "relation",
+        "multistep_reasoning",
+        "evidence_missing",
+        "format",
+        "truncation"
+      ],
+      "answer_assessment": "truncated",
+      "notes": "o73左侧最近为o14，o14右侧最近为o73，故left。模型跳过o14选o3，又声称o14右侧无图形，反复展开至256 token截断，无完整答案；漏o14证据。不能把反复出现的left当作有效最终答案。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 83,
+      "sample_id": "s3_4b8922c845abab37_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "00c648f4ed3f213bc49c104b2e702443393aef3c887b96ca60b49acc59800cbd",
+      "response_sha256": "8b52a743b34386f34ce5cb86d2dfdb259e2734b950bc9b50c9ea4eb1a0ecc7e2",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o84=3、o18=4、o94=8；(3+4)−8=−1，负数结果和证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 84,
+      "sample_id": "s3_e763c20118f666cf_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "ce715adcc31ec130d8d2c1c2cbb5600fde19c51205b4336e8c71c2391fd879c4",
+      "response_sha256": "f3d91318258ebc0672f0ae98d84dc7ecc739edfbce8d2f2e0f980712808b7af4",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o90=14、o64=16、o23=11；(14+16)−11=19，证据正确，未混入其他值为11的框。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 85,
+      "sample_id": "s3_84fdb9dfd47a0169_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "d350f169552369bcd1254ab1743816f64142108fcb6e4ccfc67f6111001a350c",
+      "response_sha256": "e301defce7bd1e69be99b912560ad39030b78bc768b9085b3801c729981b023e",
+      "error_types": [
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "correct",
+      "notes": "180−90=90，答案与推理正确。按当前证据集合漏主线o95、多目标角o85；目标角并非读错，属于证据选择与标准不一致。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 86,
+      "sample_id": "s3_c894bd5e6f100350_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "0dc12c5a55e30ef00cda97857c786dc94441654e372bf96c37ce3b4f3ef673ae",
+      "response_sha256": "8b81ee5870ce865ec718774f6f0898681963d48ec2f29d12af19ac73f2721129",
+      "error_types": [
+        "evidence_missing"
+      ],
+      "answer_assessment": "correct",
+      "notes": "o95左邻是o60，o60位于o29正上方，above正确；证据漏o95、o29。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 87,
+      "sample_id": "s3_df06320ae864086f_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "6807c103e3029745d1e55b314e5cc6e015b05952af78ce8ec20ad441d1026d4d",
+      "response_sha256": "8f6a0a12f5d2e7d4936085f2185cbbb7baec1cef2142beab3b935bb2560d4fad",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "唯一蓝圆为o51，答案1和证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 88,
+      "sample_id": "s3_51571655c0866cbe_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "60fb5caf3b046d2c730f09edf8fffbbde0895782d97d58c4e7d77ee142028068",
+      "response_sha256": "10e4ac6f43700f483f3b69d0c576dc05707809c89afecdb9608f599bb4446d30",
+      "error_types": [
+        "visual_reading",
+        "relation",
+        "evidence_missing",
+        "format",
+        "truncation"
+      ],
+      "answer_assessment": "truncated",
+      "notes": "o95上方最近为第一列o29，位于第二列o84左侧。模型把第二列o84当成o95同列上邻，继而反复讨论自身位置，256 token截断且无答案；漏o29、o95。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 89,
+      "sample_id": "s3_f31d92e16c2818f9_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "38ff12cf0e1d59163ea145893f9d69c834d672bbbbfa6dac62bb7c4e84c78726",
+      "response_sha256": "b13e48b4154d1cdcaf38d3eddb55f7bde34675047416af8f74085b9e436af856",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o37=4、o96=1，4+1=5；读数、答案和证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 90,
+      "sample_id": "s3_e3a060ae4037137a_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "91865eb0820d8bcf207c4a2ff65bd32a21760bae81bcf0b931b1d9c00fd898f7",
+      "response_sha256": "e49bfd90b9f5362d378f3cd1ef9549907894d65e057b00a2851591de2370aac8",
+      "error_types": [
+        "relation",
+        "format",
+        "evidence_missing",
+        "evidence_excess",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "180−140=40，最终40 deg正确但被单位解析误判；相较同组原题已知角139→140，结果41→40符合干预。分析仍把主线o27误当成未知角o46；MAIN前缀导致证据不匹配。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 91,
+      "sample_id": "s3_abfe97b0925fb116_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "8ee0ea05705f2dc3b568c6bd7975f95473f14b0eafc148d080361d7b908d2ee8",
+      "response_sha256": "4ac6ce76ab2c767ef9d6faa243f71f124b7b84807e149e8c01653ab4003921ba",
+      "error_types": [
+        "arithmetic",
+        "format",
+        "evidence_missing",
+        "evidence_excess"
+      ],
+      "answer_assessment": "incorrect",
+      "notes": "红三角4个、黄三角4个，应为8；模型已列出4个黄三角ID却称3个，得到7，属于计数汇总不一致。证据漏全部黄三角，且o7写成o07。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 92,
+      "sample_id": "s3_81ae6be5fdd663e3_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "2c59d1e13223fe3c423ba958836e0edc3be48a2dba8b65ec5fc3c19dfb557b01",
+      "response_sha256": "025338f3564f57c32840a5ccdceddbee4e0cc51f2b77515c5f60e9cb08dee7d3",
+      "error_types": [
+        "visual_reading",
+        "relation",
+        "multistep_reasoning",
+        "evidence_missing",
+        "evidence_excess",
+        "format",
+        "truncation"
+      ],
+      "answer_assessment": "truncated",
+      "notes": "正确链o7→左o92→上o27；o92→上o27→上o13，所以below。模型错认邻居及行列，最终转而比较o81与o92并写left；答案闭合标签被截断。证据漏o13、o27，多o81。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 93,
+      "sample_id": "s3_a26e874fa6a9ebf3_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "cb2ade37e482706025d153fb4e4bb8c4cdb4debc3614abadf3e846371a0c78f2",
+      "response_sha256": "bad8e0e4adc9eec4c42c62528eceb1772dff4c19d8a615c79c3cefcd18cf0b06",
+      "error_types": [
+        "evidence_missing",
+        "other"
+      ],
+      "answer_assessment": "scorer_unit_mismatch",
+      "notes": "180−51−52=77，角度读取、推理和77 deg数值正确；原评分受单位解析影响，证据漏主线o63。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 94,
+      "sample_id": "s3_a4adce7dde6df790_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "81f4bbfbeeb0892fcfa3daf33ba4c390ddd74fd9d9a89995593172026c1c2388",
+      "response_sha256": "fd3b5664a635b7fd24747fee02b9820acabd1cec1acf05a350457ef82233dd32",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o15=18、o60=16，18+16=34；证据未混入另一个值为18的框o80。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 95,
+      "sample_id": "s3_3d28bb7f817cc554_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "7f9b94ae4838131a35d016feb62343dcb8e83fb0cabf807fcaa5b73827331413",
+      "response_sha256": "d82d0a14f4b6c0e1c0be599abe78b081ad451a75e5c49bd363a8913f8d8b8d06",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o28绿方与o34绿圆同列且在上方；above及证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 96,
+      "sample_id": "s3_d1ed6f5ac200e8a2_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "bcff0f12748cbfc119b855411f96f9a651c6f74e29aa89a8b62e45b087be1e46",
+      "response_sha256": "97084851eeb7632d26f3a7aaf74b933f72c8be2353cd67f70a2cf647f0d58842",
+      "error_types": [
+        "relation",
+        "multistep_reasoning",
+        "format",
+        "evidence_missing",
+        "evidence_excess",
+        "truncation"
+      ],
+      "answer_assessment": "truncated",
+      "notes": "应180−109=71。模型把主线o54错当角，先得71再二次取补得109，并提出无依据的对顶角/同位角关系；256 token截断无最终答案，证据MAIN o54应为o54。",
+      "original_exact_match": false,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 97,
+      "sample_id": "s3_97f7a2712e9ac521_original",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "6dd2615de8a143e45089b748e4764c977c82a54a759a9948809928f2dbcfc4a6",
+      "response_sha256": "8984eb91baea39624b3c8c6958029459376a3a40002b58fa2a871672db5d04b3",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "o60=3、o16=4、o19=2；(3+4)−2=5，读数、运算与证据正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 98,
+      "sample_id": "s3_0a7b70d7902029a6_irrelevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "2e1eca39029c01e4e659666f61a0df2d8909600056766c917347141400bf9423",
+      "response_sha256": "b6ae6fc39fada45bc78f5fae75be4a3b5f032145d7963602417b14f1364b1a43",
+      "error_types": [
+        "evidence_excess"
+      ],
+      "answer_assessment": "correct",
+      "notes": "蓝方3个加蓝三角2个=5，分析正确；证据多列无关蓝圆o79。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": false
+    },
+    {
+      "row_number": 99,
+      "sample_id": "s3_d1b73644052494e3_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "46ad783562649b1ebae3e79daa10ff392c0bf83a57e44d15b8456036b8b66f39",
+      "response_sha256": "2cf92db3972942879379166a1984839b134b5036c3191acd1ad08ebc4136691d",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "5个绿三角，红三角o86和绿圆o53均正确排除；与同组irrelevant样本相比少o21，模型答案相应由6变5。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    },
+    {
+      "row_number": 100,
+      "sample_id": "s3_d4e1d25fdd15dac7_relevant",
+      "reviewer_type": "ai",
+      "image_inspected": true,
+      "image_sha256": "09f6fd8459e2aa5dc329aa0a0bcd5c9362d7289d91574b4b0b98536d36aba2be",
+      "response_sha256": "b91a4392e45be0fdce528ed5f96548cf6f2406f453acde95db50d8e817c9f5d0",
+      "error_types": [],
+      "answer_assessment": "correct",
+      "notes": "黄三角o13、o83、o62、o80共4个；其他形状排除正确。",
+      "original_exact_match": true,
+      "original_evidence_exact_match": true
+    }
+  ]
+}

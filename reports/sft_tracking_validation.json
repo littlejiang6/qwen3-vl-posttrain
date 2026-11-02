@@ -1,0 +1,21 @@
+{
+  "kind": "sft_swanlab_local_validation",
+  "date": "2026-10-30",
+  "tests_run": 116,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "wall_seconds": 93.924,
+  "packages": {
+    "torch": "2.10.0+cu126",
+    "transformers": "5.3.0",
+    "accelerate": "1.13.0",
+    "peft": "0.18.1",
+    "swanlab": "0.8.0"
+  },
+  "online_upload_tested": false,
+  "pretrained_4b_training_run": false,
+  "offline_swanlab_sdk_tested": true,
+  "test_log": "outputs/sft_tracking_tests.log"
+}

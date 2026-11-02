@@ -1,0 +1,120 @@
+{
+  "run_id": "d176bd6f722d47dcb5e2ade5cf11d735",
+  "status": "completed",
+  "started_at": "2026-10-30T10:42:40.877707+00:00",
+  "finished_at": "2026-10-30T12:16:06.899630+00:00",
+  "config_path": "/root/qwen3-vl-posttrain/results/stage4_protocol_v001/text_only.config.json",
+  "config_digest": "d3e2d373226217ee7c7dfd62c6f11583c7d37df7bb589e962379748fc58bdb1d",
+  "effective_config": {
+    "model": {
+      "name_or_path": "Qwen/Qwen3-VL-4B-Instruct",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "dtype": "bfloat16",
+      "device_map": "auto",
+      "attn_implementation": "sdpa",
+      "trust_remote_code": false,
+      "local_files_only": false,
+      "cache_dir": null,
+      "max_memory": null,
+      "offload_folder": null
+    },
+    "processor": {
+      "min_pixels": 262144,
+      "max_pixels": 1048576
+    },
+    "generation": {
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "num_beams": 1,
+      "repetition_penalty": 1.0,
+      "use_cache": true,
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 50
+    },
+    "prompt": {
+      "system": "你是一个严谨的多模态推理助手。只根据给定图像和问题作答。",
+      "template": "请观察图像并回答问题。\n\n问题：{question}\n\n请严格使用以下格式：\n证据仅填写图中可见且与答案直接相关的对象 ID，多个 ID 用英文逗号分隔。\n\n<evidence>\n对象 ID 列表\n</evidence>\n\n<analysis>\n简短且必要的推理\n</analysis>\n\n<answer>\n最终答案\n</answer>"
+    },
+    "runtime": {
+      "seed": 42,
+      "deterministic": false,
+      "log_level": "INFO",
+      "input_mode": "text_only",
+      "evaluation_condition": "text_only"
+    }
+  },
+  "environment": {
+    "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+    "platform": "Linux-5.15.0-94-generic-x86_64-with-glibc2.35",
+    "packages": {
+      "torch": "2.10.0",
+      "torchvision": "0.25.0",
+      "transformers": "5.3.0",
+      "accelerate": "1.13.0",
+      "Pillow": "12.0.0",
+      "PyYAML": "6.0.3"
+    },
+    "git_commit": null,
+    "cuda": {
+      "available": true,
+      "torch_cuda": "12.8",
+      "cudnn": 91002,
+      "device_count": 1,
+      "devices": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 4090",
+          "total_memory_mib": 24082.88,
+          "compute_capability": "8.9"
+        }
+      ]
+    }
+  },
+  "input": {
+    "mode": "jsonl",
+    "path": "/root/qwen3-vl-posttrain/results/stage4_protocol_v001/text_only.jsonl",
+    "sample_count": 1800,
+    "sha256": "9d2f41469dca6e49a514abaf131baa1a3cb05bae96f9a417a3f800e3f145ccaf"
+  },
+  "output_jsonl": "/root/qwen3-vl-posttrain/results/b0_base_model/text_only/predictions.jsonl",
+  "counts": {
+    "ok": 1800,
+    "error": 0,
+    "skipped": 0,
+    "parse_failed": 516
+  },
+  "model": {
+    "name_or_path": "Qwen/Qwen3-VL-4B-Instruct",
+    "requested_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "resolved_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "dtype": "bfloat16",
+    "input_device": "cuda:0",
+    "device_map": null,
+    "architecture": "Qwen3VLForConditionalGeneration",
+    "generation_defaults": {
+      "eos_token_id": [
+        151645,
+        151643
+      ],
+      "pad_token_id": 151643,
+      "bos_token_id": 151643,
+      "forced_eos_token_id": null
+    },
+    "processor": {
+      "class": "Qwen3VLProcessor",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "tokenizer_class": "Qwen2Tokenizer",
+      "image_processor_class": "Qwen2VLImageProcessorFast",
+      "size": {
+        "shortest_edge": 262144,
+        "longest_edge": 1048576
+      },
+      "patch_size": 16,
+      "merge_size": 2,
+      "chat_template_sha256": "03f40b433e3c55503d6ce2ec4678e01dcd2c67fb958d9df0b4deb636a8da20a1"
+    }
+  },
+  "attempt_history": [],
+  "wall_seconds": 5606.546004611999
+}

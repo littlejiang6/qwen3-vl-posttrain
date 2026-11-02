@@ -26,7 +26,9 @@ reports/        阶段总结、数据报告与实验分析
 
 ## 当前状态
 
-阶段 5 的 SFT 代码已实现：程序验证轨迹、assistant-only 图文监督、LLM-only LoRA、梯度/长度审计、训练日志、保存重载与续训，以及同一协议的 B0/B1 适配器评测和成对验收。正式训练在 Linux CUDA 云服务器执行；本地随机小模型检查不代表 4B 效果。完整命令见 [阶段五 SFT 操作说明](docs/stage5_sft.md)，本地记录见 [阶段五总结](reports/stage5_summary.md)。
+阶段 5 的 SFT 代码已实现：程序验证轨迹、assistant-only 图文监督、LLM-only LoRA、梯度/长度审计、JSONL 原始指标与 SwanLab 实时曲线、保存重载与续训，以及同一协议的 B0/B1 适配器评测和成对验收。正式配置每 10 步验证，训练前后另行验证；云端安装 SFT 依赖后执行 `swanlab login` 即可启用默认在线实验。正式训练在 Linux CUDA 云服务器执行；本地随机小模型检查不代表 4B 效果。完整命令见 [阶段五 SFT 操作说明](docs/stage5_sft.md)，本地记录见 [阶段五总结](reports/stage5_summary.md)。
+
+当前 SFT 数据为 `datasets/generated/stage5_sft_v002`：训练轨迹已从 3,600 条扩到 **7,200 条（2,400 个反事实组）**，验证集仍为 600 条，五个测试集合计仍为 1,800 条。旧题目与图片保留，只追加训练组；生成配置见 [stage3_train7200.yaml](configs/data/stage3_train7200.yaml)，复核记录见 [训练集扩容报告](reports/training_expansion_v002.md)。新轨迹引用 `datasets/generated/stage3_train7200_v002` 中的图片，上传云端时需要一并保留。
 
 阶段 4 的评测代码已实现：冻结测试协议、正常图/无图/随机图对照、准确率/证据/反事实指标、组级置信区间和分层报告、效率/截断统计、人工核验入口。真实 B0 与至少 100 条人工核验待云端执行，操作命令及指标口径见 [阶段四评测说明](docs/stage4_evaluation.md)，本地实现记录见 [阶段四总结](reports/stage4_summary.md)。
 

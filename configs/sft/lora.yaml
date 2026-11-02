@@ -10,6 +10,11 @@ lora:
   r: 16
   alpha: 32
   dropout: 0.05
+tracking:
+  mode: online  # SWANLAB_MODE=offline/local/disabled overrides monitoring only.
+  project: evigrpo-vl
+  workspace: null
+  experiment_name: null  # Defaults to the output directory name.
 training:
   seed: 42
   learning_rate: 0.00005
@@ -24,7 +29,7 @@ training:
   warmup_ratio: 0.03
   weight_decay: 0.0
   logging_steps: 1
-  eval_steps: 100
+  eval_steps: 10
   save_steps: 100
   save_total_limit: 3
   max_steps: -1

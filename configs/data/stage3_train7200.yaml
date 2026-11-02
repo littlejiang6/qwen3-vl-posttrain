@@ -1,0 +1,5 @@
+# Preserve the seed-42 base release (2,000 groups) and append 1,200 train groups.
+# Train: 2,400 groups / 7,200 records; validation: 600; tests: 1,800 records.
+seed: 42
+num_base_samples: 2000
+extra_train_groups: 1200

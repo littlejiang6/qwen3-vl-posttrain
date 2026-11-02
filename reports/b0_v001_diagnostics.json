@@ -1,0 +1,1940 @@
+{
+  "kind": "diagnostic_only_not_a_replacement_for_frozen_report",
+  "policy": "Only recognize a single numeric value followed by deg/degree/degrees in valid supplementary_angle answers. Preserve format/evidence scoring and all raw files.",
+  "date": "2026-10-30",
+  "source_metrics_sha256": "9ad64b47bbb11598365164892c3848ba65992c4d210e155ce78a48d59cc26685",
+  "acceptance_from_original_report": {
+    "inference_complete": true,
+    "manual_review_complete": false,
+    "stage4_complete": false
+  },
+  "conditions": {
+    "image": {
+      "record_count": 1800,
+      "recognized_unit_records": 299,
+      "recovered_originals": 92,
+      "recovered_all_variants": 270,
+      "corrected_original_em_ci95": {
+        "estimate": 0.8033333333333333,
+        "low": 0.77,
+        "high": 0.8333333333333334,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "seed": 42,
+        "independent_groups": 600
+      },
+      "corrected_all_variant_em": 0.8083333333333333,
+      "corrected_counterfactual": {
+        "group_count": 600,
+        "relevant_sensitivity": 0.8383333333333334,
+        "irrelevant_invariance": 0.845,
+        "relevant_pair_accuracy": 0.7116666666666667,
+        "irrelevant_pair_accuracy": 0.7616666666666667,
+        "triplet_accuracy": 0.6883333333333334,
+        "both_pairs_available": 0.88
+      },
+      "recovered_records": [
+        {
+          "sample_id": "s3_f3d04a9a6c78a2c5_original",
+          "variant": "original",
+          "gold_answer": "91",
+          "answer_raw": "91 deg"
+        },
+        {
+          "sample_id": "s3_f3d04a9a6c78a2c5_relevant",
+          "variant": "relevant",
+          "gold_answer": "92",
+          "answer_raw": "92 deg"
+        },
+        {
+          "sample_id": "s3_f3d04a9a6c78a2c5_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "91",
+          "answer_raw": "91 deg"
+        },
+        {
+          "sample_id": "s3_de6a8d1d5fbb14c0_relevant",
+          "variant": "relevant",
+          "gold_answer": "59",
+          "answer_raw": "59 deg"
+        },
+        {
+          "sample_id": "s3_7b406e2f8178affe_original",
+          "variant": "original",
+          "gold_answer": "83",
+          "answer_raw": "83 deg"
+        },
+        {
+          "sample_id": "s3_7b406e2f8178affe_relevant",
+          "variant": "relevant",
+          "gold_answer": "82",
+          "answer_raw": "82 deg"
+        },
+        {
+          "sample_id": "s3_7b406e2f8178affe_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "83",
+          "answer_raw": "83 deg"
+        },
+        {
+          "sample_id": "s3_711dc640657e11e9_original",
+          "variant": "original",
+          "gold_answer": "53",
+          "answer_raw": "53 deg"
+        },
+        {
+          "sample_id": "s3_711dc640657e11e9_relevant",
+          "variant": "relevant",
+          "gold_answer": "54",
+          "answer_raw": "54 deg"
+        },
+        {
+          "sample_id": "s3_711dc640657e11e9_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "53",
+          "answer_raw": "53 deg"
+        },
+        {
+          "sample_id": "s3_87dab2179fc69ba5_original",
+          "variant": "original",
+          "gold_answer": "53",
+          "answer_raw": "53 deg"
+        },
+        {
+          "sample_id": "s3_87dab2179fc69ba5_relevant",
+          "variant": "relevant",
+          "gold_answer": "54",
+          "answer_raw": "54 deg"
+        },
+        {
+          "sample_id": "s3_87dab2179fc69ba5_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "53",
+          "answer_raw": "53 deg"
+        },
+        {
+          "sample_id": "s3_d2fff67bcbe25e8e_original",
+          "variant": "original",
+          "gold_answer": "77",
+          "answer_raw": "77 deg"
+        },
+        {
+          "sample_id": "s3_d2fff67bcbe25e8e_relevant",
+          "variant": "relevant",
+          "gold_answer": "76",
+          "answer_raw": "76 deg"
+        },
+        {
+          "sample_id": "s3_d2fff67bcbe25e8e_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "77",
+          "answer_raw": "77 deg"
+        },
+        {
+          "sample_id": "s3_142e5c376e467621_original",
+          "variant": "original",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_142e5c376e467621_relevant",
+          "variant": "relevant",
+          "gold_answer": "70",
+          "answer_raw": "70 deg"
+        },
+        {
+          "sample_id": "s3_142e5c376e467621_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_3762dca41e1b9b32_original",
+          "variant": "original",
+          "gold_answer": "93",
+          "answer_raw": "93 deg"
+        },
+        {
+          "sample_id": "s3_3762dca41e1b9b32_relevant",
+          "variant": "relevant",
+          "gold_answer": "94",
+          "answer_raw": "94 deg"
+        },
+        {
+          "sample_id": "s3_3762dca41e1b9b32_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "93",
+          "answer_raw": "93 deg"
+        },
+        {
+          "sample_id": "s3_dee77f748cec0b9b_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "77",
+          "answer_raw": "77 deg"
+        },
+        {
+          "sample_id": "s3_cb8ff7b6e92ec98e_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "77",
+          "answer_raw": "77 deg"
+        },
+        {
+          "sample_id": "s3_efd6784a45adff34_original",
+          "variant": "original",
+          "gold_answer": "50",
+          "answer_raw": "50 deg"
+        },
+        {
+          "sample_id": "s3_efd6784a45adff34_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "50",
+          "answer_raw": "50 deg"
+        },
+        {
+          "sample_id": "s3_a56ad02c28afa9e0_original",
+          "variant": "original",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_a56ad02c28afa9e0_relevant",
+          "variant": "relevant",
+          "gold_answer": "61",
+          "answer_raw": "61 deg"
+        },
+        {
+          "sample_id": "s3_a56ad02c28afa9e0_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_79a415691cc7154f_original",
+          "variant": "original",
+          "gold_answer": "94",
+          "answer_raw": "94 deg"
+        },
+        {
+          "sample_id": "s3_79a415691cc7154f_relevant",
+          "variant": "relevant",
+          "gold_answer": "95",
+          "answer_raw": "95 deg"
+        },
+        {
+          "sample_id": "s3_b133b649ea4fd1ad_original",
+          "variant": "original",
+          "gold_answer": "46",
+          "answer_raw": "46 deg"
+        },
+        {
+          "sample_id": "s3_b133b649ea4fd1ad_relevant",
+          "variant": "relevant",
+          "gold_answer": "47",
+          "answer_raw": "47 deg"
+        },
+        {
+          "sample_id": "s3_b133b649ea4fd1ad_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "46",
+          "answer_raw": "46 deg"
+        },
+        {
+          "sample_id": "s3_11394ec7f8613a08_original",
+          "variant": "original",
+          "gold_answer": "74",
+          "answer_raw": "74 deg"
+        },
+        {
+          "sample_id": "s3_11394ec7f8613a08_relevant",
+          "variant": "relevant",
+          "gold_answer": "73",
+          "answer_raw": "73 deg"
+        },
+        {
+          "sample_id": "s3_11394ec7f8613a08_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "74",
+          "answer_raw": "74 deg"
+        },
+        {
+          "sample_id": "s3_9b4de5813ff5861a_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "59",
+          "answer_raw": "59 deg"
+        },
+        {
+          "sample_id": "s3_d07b94d6b3858a3d_original",
+          "variant": "original",
+          "gold_answer": "53",
+          "answer_raw": "53 deg"
+        },
+        {
+          "sample_id": "s3_d07b94d6b3858a3d_relevant",
+          "variant": "relevant",
+          "gold_answer": "54",
+          "answer_raw": "54 deg"
+        },
+        {
+          "sample_id": "s3_d07b94d6b3858a3d_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "53",
+          "answer_raw": "53 deg"
+        },
+        {
+          "sample_id": "s3_a26e874fa6a9ebf3_relevant",
+          "variant": "relevant",
+          "gold_answer": "77",
+          "answer_raw": "77 deg"
+        },
+        {
+          "sample_id": "s3_44761bc4ec6a9233_original",
+          "variant": "original",
+          "gold_answer": "40",
+          "answer_raw": "40 deg"
+        },
+        {
+          "sample_id": "s3_44761bc4ec6a9233_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "40",
+          "answer_raw": "40 deg"
+        },
+        {
+          "sample_id": "s3_488130580268f96a_original",
+          "variant": "original",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_488130580268f96a_relevant",
+          "variant": "relevant",
+          "gold_answer": "100",
+          "answer_raw": "100 deg"
+        },
+        {
+          "sample_id": "s3_73759cf5e49f8eab_original",
+          "variant": "original",
+          "gold_answer": "77",
+          "answer_raw": "77 deg"
+        },
+        {
+          "sample_id": "s3_73759cf5e49f8eab_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "77",
+          "answer_raw": "77 deg"
+        },
+        {
+          "sample_id": "s3_effd9e9b850c5ed7_original",
+          "variant": "original",
+          "gold_answer": "100",
+          "answer_raw": "100 deg"
+        },
+        {
+          "sample_id": "s3_effd9e9b850c5ed7_relevant",
+          "variant": "relevant",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_16c1c574bfa136d7_original",
+          "variant": "original",
+          "gold_answer": "96",
+          "answer_raw": "96 deg"
+        },
+        {
+          "sample_id": "s3_16c1c574bfa136d7_relevant",
+          "variant": "relevant",
+          "gold_answer": "95",
+          "answer_raw": "95 deg"
+        },
+        {
+          "sample_id": "s3_16c1c574bfa136d7_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "96",
+          "answer_raw": "96 deg"
+        },
+        {
+          "sample_id": "s3_54525385f4338cbf_original",
+          "variant": "original",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_54525385f4338cbf_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_068f91a4d109c368_original",
+          "variant": "original",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_068f91a4d109c368_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_899f2bb32113ec72_relevant",
+          "variant": "relevant",
+          "gold_answer": "83",
+          "answer_raw": "83 deg"
+        },
+        {
+          "sample_id": "s3_899f2bb32113ec72_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "84",
+          "answer_raw": "84 deg"
+        },
+        {
+          "sample_id": "s3_a91568dc59421e4a_relevant",
+          "variant": "relevant",
+          "gold_answer": "44",
+          "answer_raw": "44 deg"
+        },
+        {
+          "sample_id": "s3_a02479607a254e32_original",
+          "variant": "original",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_a02479607a254e32_relevant",
+          "variant": "relevant",
+          "gold_answer": "70",
+          "answer_raw": "70 deg"
+        },
+        {
+          "sample_id": "s3_a02479607a254e32_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_e3313d47ea19fb13_original",
+          "variant": "original",
+          "gold_answer": "71",
+          "answer_raw": "71 deg"
+        },
+        {
+          "sample_id": "s3_e3313d47ea19fb13_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "71",
+          "answer_raw": "71 deg"
+        },
+        {
+          "sample_id": "s3_0667e45ae35a18ad_original",
+          "variant": "original",
+          "gold_answer": "45",
+          "answer_raw": "45 deg"
+        },
+        {
+          "sample_id": "s3_0667e45ae35a18ad_relevant",
+          "variant": "relevant",
+          "gold_answer": "44",
+          "answer_raw": "44 deg"
+        },
+        {
+          "sample_id": "s3_333e34aa0bcd9fdd_original",
+          "variant": "original",
+          "gold_answer": "76",
+          "answer_raw": "76 deg"
+        },
+        {
+          "sample_id": "s3_333e34aa0bcd9fdd_relevant",
+          "variant": "relevant",
+          "gold_answer": "75",
+          "answer_raw": "75 deg"
+        },
+        {
+          "sample_id": "s3_333e34aa0bcd9fdd_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "76",
+          "answer_raw": "76 deg"
+        },
+        {
+          "sample_id": "s3_254adb05a1d4b421_original",
+          "variant": "original",
+          "gold_answer": "74",
+          "answer_raw": "74 deg"
+        },
+        {
+          "sample_id": "s3_ab64fcea25ef21a0_original",
+          "variant": "original",
+          "gold_answer": "56",
+          "answer_raw": "56 deg"
+        },
+        {
+          "sample_id": "s3_ab64fcea25ef21a0_relevant",
+          "variant": "relevant",
+          "gold_answer": "55",
+          "answer_raw": "55 deg"
+        },
+        {
+          "sample_id": "s3_ab64fcea25ef21a0_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "56",
+          "answer_raw": "56 deg"
+        },
+        {
+          "sample_id": "s3_a0f491f09c5b55c6_original",
+          "variant": "original",
+          "gold_answer": "52",
+          "answer_raw": "52 deg"
+        },
+        {
+          "sample_id": "s3_a0f491f09c5b55c6_relevant",
+          "variant": "relevant",
+          "gold_answer": "53",
+          "answer_raw": "53 deg"
+        },
+        {
+          "sample_id": "s3_93291828aa14cefa_relevant",
+          "variant": "relevant",
+          "gold_answer": "85",
+          "answer_raw": "85 deg"
+        },
+        {
+          "sample_id": "s3_93291828aa14cefa_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "84",
+          "answer_raw": "84 deg"
+        },
+        {
+          "sample_id": "s3_114493b24fac9a3e_relevant",
+          "variant": "relevant",
+          "gold_answer": "55",
+          "answer_raw": "55 deg"
+        },
+        {
+          "sample_id": "s3_114493b24fac9a3e_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "54",
+          "answer_raw": "54 deg"
+        },
+        {
+          "sample_id": "s3_d52d88349c204643_original",
+          "variant": "original",
+          "gold_answer": "92",
+          "answer_raw": "92 deg"
+        },
+        {
+          "sample_id": "s3_d52d88349c204643_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "92",
+          "answer_raw": "92 deg"
+        },
+        {
+          "sample_id": "s3_34da455a04852386_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "62",
+          "answer_raw": "62 deg"
+        },
+        {
+          "sample_id": "s3_19f84cabd66d0175_original",
+          "variant": "original",
+          "gold_answer": "87",
+          "answer_raw": "87 deg"
+        },
+        {
+          "sample_id": "s3_19f84cabd66d0175_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "87",
+          "answer_raw": "87 deg"
+        },
+        {
+          "sample_id": "s3_77e0c095c001ebb6_original",
+          "variant": "original",
+          "gold_answer": "69",
+          "answer_raw": "69 deg"
+        },
+        {
+          "sample_id": "s3_77e0c095c001ebb6_relevant",
+          "variant": "relevant",
+          "gold_answer": "70",
+          "answer_raw": "70 deg"
+        },
+        {
+          "sample_id": "s3_ddbc473fecad0ab6_relevant",
+          "variant": "relevant",
+          "gold_answer": "77",
+          "answer_raw": "77 deg"
+        },
+        {
+          "sample_id": "s3_ddbc473fecad0ab6_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "78",
+          "answer_raw": "78 deg"
+        },
+        {
+          "sample_id": "s3_8cf6bf21e3622522_original",
+          "variant": "original",
+          "gold_answer": "73",
+          "answer_raw": "73 deg"
+        },
+        {
+          "sample_id": "s3_8cf6bf21e3622522_relevant",
+          "variant": "relevant",
+          "gold_answer": "74",
+          "answer_raw": "74 deg"
+        },
+        {
+          "sample_id": "s3_8cf6bf21e3622522_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "73",
+          "answer_raw": "73 deg"
+        },
+        {
+          "sample_id": "s3_2bfcbf1739a2e35a_original",
+          "variant": "original",
+          "gold_answer": "69",
+          "answer_raw": "69 deg"
+        },
+        {
+          "sample_id": "s3_2bfcbf1739a2e35a_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "69",
+          "answer_raw": "69 deg"
+        },
+        {
+          "sample_id": "s3_44597c6b0182951b_original",
+          "variant": "original",
+          "gold_answer": "84",
+          "answer_raw": "84 deg"
+        },
+        {
+          "sample_id": "s3_44597c6b0182951b_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "84",
+          "answer_raw": "84 deg"
+        },
+        {
+          "sample_id": "s3_1bc8565dd53f0d65_original",
+          "variant": "original",
+          "gold_answer": "72",
+          "answer_raw": "72 deg"
+        },
+        {
+          "sample_id": "s3_1bc8565dd53f0d65_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "72",
+          "answer_raw": "72 deg"
+        },
+        {
+          "sample_id": "s3_91533d41cb4eaa27_original",
+          "variant": "original",
+          "gold_answer": "78",
+          "answer_raw": "78 deg"
+        },
+        {
+          "sample_id": "s3_91533d41cb4eaa27_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "78",
+          "answer_raw": "78 deg"
+        },
+        {
+          "sample_id": "s3_4ca550cd82fc8fa3_original",
+          "variant": "original",
+          "gold_answer": "81",
+          "answer_raw": "81 deg"
+        },
+        {
+          "sample_id": "s3_4ca550cd82fc8fa3_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "81",
+          "answer_raw": "81 deg"
+        },
+        {
+          "sample_id": "s3_e9597e3388c45969_original",
+          "variant": "original",
+          "gold_answer": "77",
+          "answer_raw": "77 deg"
+        },
+        {
+          "sample_id": "s3_e9597e3388c45969_relevant",
+          "variant": "relevant",
+          "gold_answer": "78",
+          "answer_raw": "78 deg"
+        },
+        {
+          "sample_id": "s3_5f3d5041ba3ffc91_original",
+          "variant": "original",
+          "gold_answer": "61",
+          "answer_raw": "61 deg"
+        },
+        {
+          "sample_id": "s3_5f3d5041ba3ffc91_relevant",
+          "variant": "relevant",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_5f3d5041ba3ffc91_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "61",
+          "answer_raw": "61 deg"
+        },
+        {
+          "sample_id": "s3_fbfb8ad4e331717c_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "78",
+          "answer_raw": "78 deg"
+        },
+        {
+          "sample_id": "s3_41b7c7c9265bfca8_relevant",
+          "variant": "relevant",
+          "gold_answer": "97",
+          "answer_raw": "97 deg"
+        },
+        {
+          "sample_id": "s3_a0a95a7005fa5939_relevant",
+          "variant": "relevant",
+          "gold_answer": "50",
+          "answer_raw": "50 deg"
+        },
+        {
+          "sample_id": "s3_a0a95a7005fa5939_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_f86f1cec6ceef247_original",
+          "variant": "original",
+          "gold_answer": "72",
+          "answer_raw": "72 deg"
+        },
+        {
+          "sample_id": "s3_f86f1cec6ceef247_relevant",
+          "variant": "relevant",
+          "gold_answer": "73",
+          "answer_raw": "73 deg"
+        },
+        {
+          "sample_id": "s3_f86f1cec6ceef247_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "72",
+          "answer_raw": "72 deg"
+        },
+        {
+          "sample_id": "s3_c42ebede1df415b8_original",
+          "variant": "original",
+          "gold_answer": "40",
+          "answer_raw": "40 deg"
+        },
+        {
+          "sample_id": "s3_c42ebede1df415b8_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "40",
+          "answer_raw": "40 deg"
+        },
+        {
+          "sample_id": "s3_16310287a0f588b8_original",
+          "variant": "original",
+          "gold_answer": "45",
+          "answer_raw": "45 deg"
+        },
+        {
+          "sample_id": "s3_16310287a0f588b8_relevant",
+          "variant": "relevant",
+          "gold_answer": "46",
+          "answer_raw": "46 deg"
+        },
+        {
+          "sample_id": "s3_16310287a0f588b8_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "45",
+          "answer_raw": "45 deg"
+        },
+        {
+          "sample_id": "s3_01762b7e1096957c_original",
+          "variant": "original",
+          "gold_answer": "97",
+          "answer_raw": "97 deg"
+        },
+        {
+          "sample_id": "s3_01762b7e1096957c_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "97",
+          "answer_raw": "97 deg"
+        },
+        {
+          "sample_id": "s3_09e3e706389d1a94_original",
+          "variant": "original",
+          "gold_answer": "89",
+          "answer_raw": "89 deg"
+        },
+        {
+          "sample_id": "s3_09e3e706389d1a94_relevant",
+          "variant": "relevant",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_09e3e706389d1a94_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "89",
+          "answer_raw": "89 deg"
+        },
+        {
+          "sample_id": "s3_441ac88a562031f2_original",
+          "variant": "original",
+          "gold_answer": "70",
+          "answer_raw": "70 deg"
+        },
+        {
+          "sample_id": "s3_441ac88a562031f2_relevant",
+          "variant": "relevant",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_441ac88a562031f2_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "70",
+          "answer_raw": "70 deg"
+        },
+        {
+          "sample_id": "s3_6d440bb17d5aa64f_original",
+          "variant": "original",
+          "gold_answer": "50",
+          "answer_raw": "50 deg"
+        },
+        {
+          "sample_id": "s3_6d440bb17d5aa64f_relevant",
+          "variant": "relevant",
+          "gold_answer": "40",
+          "answer_raw": "40 deg"
+        },
+        {
+          "sample_id": "s3_6d440bb17d5aa64f_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "50",
+          "answer_raw": "50 deg"
+        },
+        {
+          "sample_id": "s3_94fbe2485a575eb8_original",
+          "variant": "original",
+          "gold_answer": "70",
+          "answer_raw": "70 deg"
+        },
+        {
+          "sample_id": "s3_0bc97b6322f96237_original",
+          "variant": "original",
+          "gold_answer": "75",
+          "answer_raw": "75 deg"
+        },
+        {
+          "sample_id": "s3_d4e0cdeae1614da8_original",
+          "variant": "original",
+          "gold_answer": "69",
+          "answer_raw": "69 deg"
+        },
+        {
+          "sample_id": "s3_d4e0cdeae1614da8_relevant",
+          "variant": "relevant",
+          "gold_answer": "68",
+          "answer_raw": "68 deg"
+        },
+        {
+          "sample_id": "s3_a8e2ded145cd06e9_original",
+          "variant": "original",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_a8e2ded145cd06e9_relevant",
+          "variant": "relevant",
+          "gold_answer": "80",
+          "answer_raw": "80 deg"
+        },
+        {
+          "sample_id": "s3_a8e2ded145cd06e9_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_562e38e870045a7a_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "63",
+          "answer_raw": "63 deg"
+        },
+        {
+          "sample_id": "s3_557b33100bda9e18_original",
+          "variant": "original",
+          "gold_answer": "70",
+          "answer_raw": "70 deg"
+        },
+        {
+          "sample_id": "s3_557b33100bda9e18_relevant",
+          "variant": "relevant",
+          "gold_answer": "80",
+          "answer_raw": "80 deg"
+        },
+        {
+          "sample_id": "s3_557b33100bda9e18_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "70",
+          "answer_raw": "70 deg"
+        },
+        {
+          "sample_id": "s3_76b22f46287d497d_original",
+          "variant": "original",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_76b22f46287d497d_relevant",
+          "variant": "relevant",
+          "gold_answer": "91",
+          "answer_raw": "91 deg"
+        },
+        {
+          "sample_id": "s3_76b22f46287d497d_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "90",
+          "answer_raw": "90 deg"
+        },
+        {
+          "sample_id": "s3_9cf91c72d4d6feaf_original",
+          "variant": "original",
+          "gold_answer": "45",
+          "answer_raw": "45 deg"
+        },
+        {
+          "sample_id": "s3_1f469b9da5d3a8c1_original",
+          "variant": "original",
+          "gold_answer": "48",
+          "answer_raw": "48 deg"
+        },
+        {
+          "sample_id": "s3_1f469b9da5d3a8c1_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "48",
+          "answer_raw": "48 deg"
+        },
+        {
+          "sample_id": "s3_e3a060ae4037137a_relevant",
+          "variant": "relevant",
+          "gold_answer": "40",
+          "answer_raw": "40 deg"
+        },
+        {
+          "sample_id": "s3_e3a060ae4037137a_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "41",
+          "answer_raw": "41 deg"
+        },
+        {
+          "sample_id": "s3_2b0c69de43b797fb_relevant",
+          "variant": "relevant",
+          "gold_answer": "99",
+          "answer_raw": "99 deg"
+        },
+        {
+          "sample_id": "s3_2b0c69de43b797fb_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "98",
+          "answer_raw": "98 deg"
+        },
+        {
+          "sample_id": "s3_ead1b5045221212d_original",
+          "variant": "original",
+          "gold_answer": "70",
+          "answer_raw": "70 deg"
+        },
+        {
+          "sample_id": "s3_65f48f9da730de4c_original",
+          "variant": "original",
+          "gold_answer": "62",
+          "answer_raw": "62 deg"
+        },
+        {
+          "sample_id": "s3_65f48f9da730de4c_relevant",
+          "variant": "relevant",
+          "gold_answer": "63",
+          "answer_raw": "63 deg"
+        },
+        {
+          "sample_id": "s3_65f48f9da730de4c_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "62",
+          "answer_raw": "62 deg"
+        },
+        {
+          "sample_id": "s3_9aaddfb9f65acd04_original",
+          "variant": "original",
+          "gold_answer": "66",
+          "answer_raw": "66 deg"
+        },
+        {
+          "sample_id": "s3_9aaddfb9f65acd04_relevant",
+          "variant": "relevant",
+          "gold_answer": "65",
+          "answer_raw": "65 deg"
+        },
+        {
+          "sample_id": "s3_9aaddfb9f65acd04_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "66",
+          "answer_raw": "66 deg"
+        },
+        {
+          "sample_id": "s3_4c8f75b1a38b1d99_original",
+          "variant": "original",
+          "gold_answer": "64",
+          "answer_raw": "64 deg"
+        },
+        {
+          "sample_id": "s3_4c8f75b1a38b1d99_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "64",
+          "answer_raw": "64 deg"
+        },
+        {
+          "sample_id": "s3_66e7f8a9076fdc77_original",
+          "variant": "original",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_66e7f8a9076fdc77_relevant",
+          "variant": "relevant",
+          "gold_answer": "50",
+          "answer_raw": "50 deg"
+        },
+        {
+          "sample_id": "s3_66e7f8a9076fdc77_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_0e502e501676b0ac_original",
+          "variant": "original",
+          "gold_answer": "50",
+          "answer_raw": "50 deg"
+        },
+        {
+          "sample_id": "s3_0e502e501676b0ac_relevant",
+          "variant": "relevant",
+          "gold_answer": "49",
+          "answer_raw": "49 deg"
+        },
+        {
+          "sample_id": "s3_0e502e501676b0ac_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "50",
+          "answer_raw": "50 deg"
+        },
+        {
+          "sample_id": "s3_63d3de307b6dd4b3_relevant",
+          "variant": "relevant",
+          "gold_answer": "63",
+          "answer_raw": "63 deg"
+        },
+        {
+          "sample_id": "s3_431cd0a037c5dfff_relevant",
+          "variant": "relevant",
+          "gold_answer": "21",
+          "answer_raw": "21 deg"
+        },
+        {
+          "sample_id": "s3_130158fab5474537_original",
+          "variant": "original",
+          "gold_answer": "21",
+          "answer_raw": "21 deg"
+        },
+        {
+          "sample_id": "s3_130158fab5474537_relevant",
+          "variant": "relevant",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_130158fab5474537_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "21",
+          "answer_raw": "21 deg"
+        },
+        {
+          "sample_id": "s3_22cd4fde5ed09ce7_original",
+          "variant": "original",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_22cd4fde5ed09ce7_relevant",
+          "variant": "relevant",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_22cd4fde5ed09ce7_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_55089be3b8fa51de_original",
+          "variant": "original",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_55089be3b8fa51de_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_50fc315caf8a748c_original",
+          "variant": "original",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_50fc315caf8a748c_relevant",
+          "variant": "relevant",
+          "gold_answer": "29",
+          "answer_raw": "29 deg"
+        },
+        {
+          "sample_id": "s3_50fc315caf8a748c_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_0de55d0e7076c23a_relevant",
+          "variant": "relevant",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_0de55d0e7076c23a_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_c0727b3c974c7952_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "22",
+          "answer_raw": "22 deg"
+        },
+        {
+          "sample_id": "s3_e2823d6f57afe107_relevant",
+          "variant": "relevant",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_aa9be04a476b3345_original",
+          "variant": "original",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_aa9be04a476b3345_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_d6a64322bb5c4459_relevant",
+          "variant": "relevant",
+          "gold_answer": "25",
+          "answer_raw": "25 deg"
+        },
+        {
+          "sample_id": "s3_80e87b659afcf784_original",
+          "variant": "original",
+          "gold_answer": "28",
+          "answer_raw": "28 deg"
+        },
+        {
+          "sample_id": "s3_80e87b659afcf784_relevant",
+          "variant": "relevant",
+          "gold_answer": "27",
+          "answer_raw": "27 deg"
+        },
+        {
+          "sample_id": "s3_b1fe751823c2aa9f_original",
+          "variant": "original",
+          "gold_answer": "27",
+          "answer_raw": "27 deg"
+        },
+        {
+          "sample_id": "s3_b1fe751823c2aa9f_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "27",
+          "answer_raw": "27 deg"
+        },
+        {
+          "sample_id": "s3_d840a0b0d2c5ea96_original",
+          "variant": "original",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_d840a0b0d2c5ea96_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_199373b961d75ae7_original",
+          "variant": "original",
+          "gold_answer": "26",
+          "answer_raw": "26 deg"
+        },
+        {
+          "sample_id": "s3_199373b961d75ae7_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "26",
+          "answer_raw": "26 deg"
+        },
+        {
+          "sample_id": "s3_76ec8202ebec8348_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_551b5a1958eae10a_original",
+          "variant": "original",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_551b5a1958eae10a_relevant",
+          "variant": "relevant",
+          "gold_answer": "29",
+          "answer_raw": "29 deg"
+        },
+        {
+          "sample_id": "s3_551b5a1958eae10a_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_26aa98f64b78f253_original",
+          "variant": "original",
+          "gold_answer": "28",
+          "answer_raw": "28 deg"
+        },
+        {
+          "sample_id": "s3_26aa98f64b78f253_relevant",
+          "variant": "relevant",
+          "gold_answer": "27",
+          "answer_raw": "27 deg"
+        },
+        {
+          "sample_id": "s3_26aa98f64b78f253_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "28",
+          "answer_raw": "28 deg"
+        },
+        {
+          "sample_id": "s3_a63bd8349be03734_original",
+          "variant": "original",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_a63bd8349be03734_relevant",
+          "variant": "relevant",
+          "gold_answer": "29",
+          "answer_raw": "29 deg"
+        },
+        {
+          "sample_id": "s3_a63bd8349be03734_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_c80d7dc0e2d3d514_original",
+          "variant": "original",
+          "gold_answer": "25",
+          "answer_raw": "25 deg"
+        },
+        {
+          "sample_id": "s3_c80d7dc0e2d3d514_relevant",
+          "variant": "relevant",
+          "gold_answer": "26",
+          "answer_raw": "26 deg"
+        },
+        {
+          "sample_id": "s3_c80d7dc0e2d3d514_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "25",
+          "answer_raw": "25 deg"
+        },
+        {
+          "sample_id": "s3_7e0009788318d9f0_original",
+          "variant": "original",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_7e0009788318d9f0_relevant",
+          "variant": "relevant",
+          "gold_answer": "20",
+          "answer_raw": "20 deg"
+        },
+        {
+          "sample_id": "s3_7e0009788318d9f0_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "30",
+          "answer_raw": "30 deg"
+        },
+        {
+          "sample_id": "s3_252fac9381acdad4_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "21",
+          "answer_raw": "21 deg"
+        },
+        {
+          "sample_id": "s3_4feedc515d808fad_original",
+          "variant": "original",
+          "gold_answer": "23",
+          "answer_raw": "23 deg"
+        },
+        {
+          "sample_id": "s3_4feedc515d808fad_relevant",
+          "variant": "relevant",
+          "gold_answer": "24",
+          "answer_raw": "24 deg"
+        },
+        {
+          "sample_id": "s3_4feedc515d808fad_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "23",
+          "answer_raw": "23 deg"
+        },
+        {
+          "sample_id": "s3_773738f3d3afbea4_original",
+          "variant": "original",
+          "gold_answer": "71",
+          "answer_raw": "71 deg"
+        },
+        {
+          "sample_id": "s3_773738f3d3afbea4_relevant",
+          "variant": "relevant",
+          "gold_answer": "70",
+          "answer_raw": "70 deg"
+        },
+        {
+          "sample_id": "s3_773738f3d3afbea4_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "71",
+          "answer_raw": "71 deg"
+        },
+        {
+          "sample_id": "s3_6f48301921a9467f_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "84",
+          "answer_raw": "84 deg"
+        },
+        {
+          "sample_id": "s3_af1dbc5211859b6b_original",
+          "variant": "original",
+          "gold_answer": "51",
+          "answer_raw": "51 deg"
+        },
+        {
+          "sample_id": "s3_af1dbc5211859b6b_relevant",
+          "variant": "relevant",
+          "gold_answer": "52",
+          "answer_raw": "52 deg"
+        },
+        {
+          "sample_id": "s3_af1dbc5211859b6b_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "51",
+          "answer_raw": "51 deg"
+        },
+        {
+          "sample_id": "s3_9cdd5d15e84861cb_relevant",
+          "variant": "relevant",
+          "gold_answer": "96",
+          "answer_raw": "96 deg"
+        },
+        {
+          "sample_id": "s3_9cdd5d15e84861cb_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "97",
+          "answer_raw": "97 deg"
+        },
+        {
+          "sample_id": "s3_025e68b9ce32d1f9_original",
+          "variant": "original",
+          "gold_answer": "87",
+          "answer_raw": "87 deg"
+        },
+        {
+          "sample_id": "s3_025e68b9ce32d1f9_relevant",
+          "variant": "relevant",
+          "gold_answer": "88",
+          "answer_raw": "88 deg"
+        },
+        {
+          "sample_id": "s3_025e68b9ce32d1f9_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "87",
+          "answer_raw": "87 deg"
+        },
+        {
+          "sample_id": "s3_29e55ccd7405b0ac_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "99",
+          "answer_raw": "99 deg"
+        },
+        {
+          "sample_id": "s3_a73fdabf581a8d6c_original",
+          "variant": "original",
+          "gold_answer": "91",
+          "answer_raw": "91 deg"
+        },
+        {
+          "sample_id": "s3_a73fdabf581a8d6c_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "91",
+          "answer_raw": "91 deg"
+        },
+        {
+          "sample_id": "s3_b639490c726f6870_original",
+          "variant": "original",
+          "gold_answer": "88",
+          "answer_raw": "88 deg"
+        },
+        {
+          "sample_id": "s3_b639490c726f6870_relevant",
+          "variant": "relevant",
+          "gold_answer": "89",
+          "answer_raw": "89 deg"
+        },
+        {
+          "sample_id": "s3_b639490c726f6870_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "88",
+          "answer_raw": "88 deg"
+        },
+        {
+          "sample_id": "s3_1f3f20badf38543c_original",
+          "variant": "original",
+          "gold_answer": "41",
+          "answer_raw": "41 deg"
+        },
+        {
+          "sample_id": "s3_1f3f20badf38543c_relevant",
+          "variant": "relevant",
+          "gold_answer": "42",
+          "answer_raw": "42 deg"
+        },
+        {
+          "sample_id": "s3_1f3f20badf38543c_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "41",
+          "answer_raw": "41 deg"
+        },
+        {
+          "sample_id": "s3_1e562aa8125d6e50_original",
+          "variant": "original",
+          "gold_answer": "67",
+          "answer_raw": "67 deg"
+        },
+        {
+          "sample_id": "s3_1e562aa8125d6e50_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "67",
+          "answer_raw": "67 deg"
+        },
+        {
+          "sample_id": "s3_a1bcc178e65a8dc7_original",
+          "variant": "original",
+          "gold_answer": "53",
+          "answer_raw": "53 deg"
+        },
+        {
+          "sample_id": "s3_a1bcc178e65a8dc7_relevant",
+          "variant": "relevant",
+          "gold_answer": "54",
+          "answer_raw": "54 deg"
+        },
+        {
+          "sample_id": "s3_a1bcc178e65a8dc7_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "53",
+          "answer_raw": "53 deg"
+        },
+        {
+          "sample_id": "s3_fbb13b70e393ffb4_relevant",
+          "variant": "relevant",
+          "gold_answer": "96",
+          "answer_raw": "96 deg"
+        },
+        {
+          "sample_id": "s3_fbb13b70e393ffb4_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "95",
+          "answer_raw": "95 deg"
+        },
+        {
+          "sample_id": "s3_190ff12eb1761840_original",
+          "variant": "original",
+          "gold_answer": "80",
+          "answer_raw": "80 deg"
+        },
+        {
+          "sample_id": "s3_c4f716b1a53ca72b_relevant",
+          "variant": "relevant",
+          "gold_answer": "88",
+          "answer_raw": "88 deg"
+        },
+        {
+          "sample_id": "s3_c4f716b1a53ca72b_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "87",
+          "answer_raw": "87 deg"
+        },
+        {
+          "sample_id": "s3_aa7a5a5e3cee37af_original",
+          "variant": "original",
+          "gold_answer": "61",
+          "answer_raw": "61 deg"
+        },
+        {
+          "sample_id": "s3_aa7a5a5e3cee37af_relevant",
+          "variant": "relevant",
+          "gold_answer": "62",
+          "answer_raw": "62 deg"
+        },
+        {
+          "sample_id": "s3_aa7a5a5e3cee37af_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "61",
+          "answer_raw": "61 deg"
+        },
+        {
+          "sample_id": "s3_a58e119d8605eb5c_original",
+          "variant": "original",
+          "gold_answer": "52",
+          "answer_raw": "52 deg"
+        },
+        {
+          "sample_id": "s3_a58e119d8605eb5c_relevant",
+          "variant": "relevant",
+          "gold_answer": "53",
+          "answer_raw": "53 deg"
+        },
+        {
+          "sample_id": "s3_a58e119d8605eb5c_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "52",
+          "answer_raw": "52 deg"
+        },
+        {
+          "sample_id": "s3_051fa155d25e3755_original",
+          "variant": "original",
+          "gold_answer": "83",
+          "answer_raw": "83 deg"
+        },
+        {
+          "sample_id": "s3_051fa155d25e3755_relevant",
+          "variant": "relevant",
+          "gold_answer": "82",
+          "answer_raw": "82 deg"
+        },
+        {
+          "sample_id": "s3_051fa155d25e3755_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "83",
+          "answer_raw": "83 deg"
+        },
+        {
+          "sample_id": "s3_03eef74d13795877_original",
+          "variant": "original",
+          "gold_answer": "62",
+          "answer_raw": "62 deg"
+        },
+        {
+          "sample_id": "s3_03eef74d13795877_relevant",
+          "variant": "relevant",
+          "gold_answer": "61",
+          "answer_raw": "61 deg"
+        },
+        {
+          "sample_id": "s3_03eef74d13795877_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "62",
+          "answer_raw": "62 deg"
+        },
+        {
+          "sample_id": "s3_ce05706a4482a4fd_original",
+          "variant": "original",
+          "gold_answer": "49",
+          "answer_raw": "49 deg"
+        },
+        {
+          "sample_id": "s3_ce05706a4482a4fd_relevant",
+          "variant": "relevant",
+          "gold_answer": "48",
+          "answer_raw": "48 deg"
+        },
+        {
+          "sample_id": "s3_ce05706a4482a4fd_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "49",
+          "answer_raw": "49 deg"
+        },
+        {
+          "sample_id": "s3_11e87f543fd489df_original",
+          "variant": "original",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_11e87f543fd489df_relevant",
+          "variant": "relevant",
+          "gold_answer": "59",
+          "answer_raw": "59 deg"
+        },
+        {
+          "sample_id": "s3_11e87f543fd489df_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "60",
+          "answer_raw": "60 deg"
+        },
+        {
+          "sample_id": "s3_bee52b605fba8830_original",
+          "variant": "original",
+          "gold_answer": "93",
+          "answer_raw": "93 deg"
+        },
+        {
+          "sample_id": "s3_d693311758b9d86a_original",
+          "variant": "original",
+          "gold_answer": "83",
+          "answer_raw": "83 deg"
+        },
+        {
+          "sample_id": "s3_d693311758b9d86a_relevant",
+          "variant": "relevant",
+          "gold_answer": "84",
+          "answer_raw": "84 deg"
+        },
+        {
+          "sample_id": "s3_c6ba5343f21071bc_relevant",
+          "variant": "relevant",
+          "gold_answer": "68",
+          "answer_raw": "68 deg"
+        },
+        {
+          "sample_id": "s3_a33f1b3fbf0514bc_original",
+          "variant": "original",
+          "gold_answer": "82",
+          "answer_raw": "82 deg"
+        },
+        {
+          "sample_id": "s3_a33f1b3fbf0514bc_relevant",
+          "variant": "relevant",
+          "gold_answer": "81",
+          "answer_raw": "81 deg"
+        },
+        {
+          "sample_id": "s3_a33f1b3fbf0514bc_irrelevant",
+          "variant": "irrelevant",
+          "gold_answer": "82",
+          "answer_raw": "82 deg"
+        }
+      ],
+      "corrected_strata": {
+        "split": {
+          "test_difficulty": {
+            "correct": 63,
+            "count": 100
+          },
+          "test_iid": {
+            "correct": 174,
+            "count": 200
+          },
+          "test_parameter": {
+            "correct": 74,
+            "count": 100
+          },
+          "test_style": {
+            "correct": 87,
+            "count": 100
+          },
+          "test_template": {
+            "correct": 84,
+            "count": 100
+          }
+        },
+        "task_family": {
+          "count_by_color_shape": {
+            "correct": 114,
+            "count": 150
+          },
+          "spatial_relation": {
+            "correct": 100,
+            "count": 150
+          },
+          "supplementary_angle": {
+            "correct": 118,
+            "count": 150
+          },
+          "visual_arithmetic": {
+            "correct": 150,
+            "count": 150
+          }
+        },
+        "difficulty": {
+          "1": {
+            "correct": 78,
+            "count": 80
+          },
+          "2": {
+            "correct": 115,
+            "count": 126
+          },
+          "3": {
+            "correct": 137,
+            "count": 181
+          },
+          "4": {
+            "correct": 89,
+            "count": 113
+          },
+          "5": {
+            "correct": 63,
+            "count": 100
+          }
+        }
+      }
+    },
+    "text_only": {
+      "record_count": 1800,
+      "recognized_unit_records": 0,
+      "recovered_originals": 0,
+      "recovered_all_variants": 0,
+      "corrected_original_em_ci95": {
+        "estimate": 0.11666666666666667,
+        "low": 0.09166666666666666,
+        "high": 0.14333333333333334,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "seed": 42,
+        "independent_groups": 600
+      },
+      "corrected_all_variant_em": 0.11444444444444445,
+      "corrected_counterfactual": {
+        "group_count": 600,
+        "relevant_sensitivity": 0.0,
+        "irrelevant_invariance": 0.7316666666666667,
+        "relevant_pair_accuracy": 0.0,
+        "irrelevant_pair_accuracy": 0.11666666666666667,
+        "triplet_accuracy": 0.0,
+        "both_pairs_available": 0.7316666666666667
+      },
+      "recovered_records": [],
+      "corrected_strata": {
+        "split": {
+          "test_difficulty": {
+            "correct": 11,
+            "count": 100
+          },
+          "test_iid": {
+            "correct": 24,
+            "count": 200
+          },
+          "test_parameter": {
+            "correct": 9,
+            "count": 100
+          },
+          "test_style": {
+            "correct": 15,
+            "count": 100
+          },
+          "test_template": {
+            "correct": 11,
+            "count": 100
+          }
+        },
+        "task_family": {
+          "count_by_color_shape": {
+            "correct": 28,
+            "count": 150
+          },
+          "spatial_relation": {
+            "correct": 35,
+            "count": 150
+          },
+          "supplementary_angle": {
+            "correct": 0,
+            "count": 150
+          },
+          "visual_arithmetic": {
+            "correct": 7,
+            "count": 150
+          }
+        },
+        "difficulty": {
+          "1": {
+            "correct": 12,
+            "count": 80
+          },
+          "2": {
+            "correct": 19,
+            "count": 126
+          },
+          "3": {
+            "correct": 13,
+            "count": 181
+          },
+          "4": {
+            "correct": 15,
+            "count": 113
+          },
+          "5": {
+            "correct": 11,
+            "count": 100
+          }
+        }
+      }
+    },
+    "random_image": {
+      "record_count": 1800,
+      "recognized_unit_records": 73,
+      "recovered_originals": 0,
+      "recovered_all_variants": 1,
+      "corrected_original_em_ci95": {
+        "estimate": 0.05333333333333334,
+        "low": 0.03666666666666667,
+        "high": 0.07166666666666667,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "seed": 42,
+        "independent_groups": 600
+      },
+      "corrected_all_variant_em": 0.04722222222222222,
+      "corrected_counterfactual": {
+        "group_count": 600,
+        "relevant_sensitivity": 0.13833333333333334,
+        "irrelevant_invariance": 0.79,
+        "relevant_pair_accuracy": 0.0016666666666666668,
+        "irrelevant_pair_accuracy": 0.03833333333333333,
+        "triplet_accuracy": 0.0,
+        "both_pairs_available": 0.8416666666666667
+      },
+      "recovered_records": [
+        {
+          "sample_id": "s3_d840a0b0d2c5ea96_relevant",
+          "variant": "relevant",
+          "gold_answer": "21",
+          "answer_raw": "21 deg"
+        }
+      ],
+      "corrected_strata": {
+        "split": {
+          "test_difficulty": {
+            "correct": 9,
+            "count": 100
+          },
+          "test_iid": {
+            "correct": 7,
+            "count": 200
+          },
+          "test_parameter": {
+            "correct": 7,
+            "count": 100
+          },
+          "test_style": {
+            "correct": 6,
+            "count": 100
+          },
+          "test_template": {
+            "correct": 3,
+            "count": 100
+          }
+        },
+        "task_family": {
+          "count_by_color_shape": {
+            "correct": 21,
+            "count": 150
+          },
+          "spatial_relation": {
+            "correct": 11,
+            "count": 150
+          },
+          "supplementary_angle": {
+            "correct": 0,
+            "count": 150
+          },
+          "visual_arithmetic": {
+            "correct": 0,
+            "count": 150
+          }
+        },
+        "difficulty": {
+          "1": {
+            "correct": 1,
+            "count": 80
+          },
+          "2": {
+            "correct": 2,
+            "count": 126
+          },
+          "3": {
+            "correct": 8,
+            "count": 181
+          },
+          "4": {
+            "correct": 12,
+            "count": 113
+          },
+          "5": {
+            "correct": 9,
+            "count": 100
+          }
+        }
+      }
+    }
+  },
+  "checksum_audit": {
+    "results/b0_base_model/image/predictions.jsonl": true,
+    "results/b0_base_model/image/predictions.run.json": true,
+    "results/b0_base_model/text_only/predictions.jsonl": true,
+    "results/b0_base_model/text_only/predictions.run.json": true,
+    "results/b0_base_model/random_image/predictions.jsonl": true,
+    "results/b0_base_model/random_image/predictions.run.json": true,
+    "results/stage4_protocol_v001/protocol.json": true
+  },
+  "corrected_visual_gaps": {
+    "text_only": {
+      "estimate": 0.6866666666666666,
+      "low": 0.6466666666666666,
+      "high": 0.7266666666666667,
+      "confidence": 0.95,
+      "resamples": 2000,
+      "seed": 42,
+      "independent_groups": 600
+    },
+    "random_image": {
+      "estimate": 0.75,
+      "low": 0.7116666666666667,
+      "high": 0.785,
+      "confidence": 0.95,
+      "resamples": 2000,
+      "seed": 42,
+      "independent_groups": 600
+    }
+  }
+}

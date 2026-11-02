@@ -17,6 +17,7 @@ from evaluation.stage4_protocol import write_json
 from training.sft_data import SFTCollator, SFTEncoder, audit_lengths, load_sft, select_groups
 from training.sft_runtime import (gradient_audit, load_processor, load_sft_config, lora_targets,
                                   parameter_scope, require_revision, run_binding, trainable_digest)
+from training.sft_logging import SFTMetricsLogger
 
 
 def train(data_root, output_dir, config, *, dry_run=False, preflight_only=False, resume=None):
@@ -32,6 +33,7 @@ def train(data_root, output_dir, config, *, dry_run=False, preflight_only=False,
         raise ValueError("Stage 5 initial training supports one CUDA GPU; launch with python, without torchrun")
     root = Path(output_dir).resolve()
     resume_path = Path(resume).resolve() if resume else None
+    resume_step = 0
     if resume_path:
         if resume_path.parent != root or not (resume_path / "trainer_state.json").is_file():
             raise ValueError("Resume must name a complete Trainer checkpoint within this output directory")
@@ -39,12 +41,15 @@ def train(data_root, output_dir, config, *, dry_run=False, preflight_only=False,
             if not (resume_path / filename).is_file():
                 raise ValueError(f"Resume checkpoint is incomplete: {filename}")
         state = json.loads((resume_path / "trainer_state.json").read_text(encoding="utf-8"))
+        resume_step = state["global_step"]
         if t["max_steps"] > 0 and state["global_step"] >= t["max_steps"]:
             raise ValueError("Checkpoint already reached max_steps; use an earlier checkpoint for the resume check")
     elif root.exists():
         raise FileExistsError(f"Output already exists; use a new directory or --resume-from-checkpoint: {root}")
     root.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
+    metrics = SFTMetricsLogger(root, started, initial_step=resume_step)
+    trainer = None
     run = {"schema": "stage5-training-v1", "status": "starting", "started_at": datetime.now(timezone.utc).isoformat(),
            "effective_config": config, "resume_from_checkpoint": str(resume_path) if resume_path else None,
            "acceptance": info["acceptance"], "model_effectiveness_verified": False}
@@ -87,6 +92,10 @@ def train(data_root, output_dir, config, *, dry_run=False, preflight_only=False,
         set_seed(t["seed"])
         run["environment"] = environment_snapshot()
         run["environment"]["packages"]["peft"] = importlib.metadata.version("peft")
+        metrics.start(config, resumed=bool(resume_path))
+        run["swanlab"] = metrics.metadata
+        if metrics.run is not None:
+            run["environment"]["packages"]["swanlab"] = importlib.metadata.version("swanlab")
         run["git_status"] = subprocess.run(["git", "status", "--short"], cwd=PROJECT_ROOT, capture_output=True, text=True, check=False).stdout
         (root / "requirements-lock.txt").write_text(subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True, check=True).stdout, encoding="utf-8")
         m = config["model"]
@@ -127,7 +136,9 @@ def train(data_root, output_dir, config, *, dry_run=False, preflight_only=False,
         def save_provenance(destination):
             write_json(Path(destination) / "model_provenance.json", provenance)
 
-        trainer = make_trainer(model, processor, data, collator, config, root, save_provenance=save_provenance, started=started)
+        trainer = make_trainer(model, processor, data, collator, config, root, save_provenance=save_provenance,
+                               started=started, metrics_logger=metrics)
+        trainer.state.global_step = resume_step
         run["status"] = "training"
         write_json(root / "run.json", run)
         run["initial_validation"] = trainer.evaluate()
@@ -169,6 +180,11 @@ def train(data_root, output_dir, config, *, dry_run=False, preflight_only=False,
         run["failure"] = {"type": type(exc).__name__, "message": str(exc), "oom": "out of memory" in str(exc).lower()}
         raise
     finally:
+        if record_attempt and not preflight_only:
+            if trainer is not None:
+                metrics.step = trainer.state.global_step
+            metrics.finish(run["status"], run.get("failure"))
+            run["swanlab"] = metrics.metadata
         run["ended_at"] = datetime.now(timezone.utc).isoformat()
         run["wall_seconds"] = time.perf_counter() - started
         run["allocated_gpu_hours"] = run["wall_seconds"] / 3600 if "environment" in run else None

@@ -1,12 +1,17 @@
 """发布配额、四种保留域、反事实作用范围、磁盘损坏及重建回归。"""
 
 import copy
+import hashlib
+import io
 import json
 import random
 import tempfile
 import unittest
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
+
+from PIL import Image
 
 from data_engine.stage3.audit import audit_rows, text_priors
 from data_engine.stage3.config import FAMILIES, Stage3Config, generation_plan
@@ -15,6 +20,24 @@ from evaluation.run_inference import load_manifest
 
 
 class Stage3PlanTests(unittest.TestCase):
+    def test_training_extension_keeps_base_plan_and_training_distribution(self):
+        base = generation_plan(Stage3Config())
+        extended = generation_plan(Stage3Config(extra_train_groups=1200))
+        self.assertEqual(extended[:len(base)], base)
+        added = extended[len(base):]
+        self.assertEqual(len(added), 1200)
+        self.assertTrue(all(row["split"] == "train" for row in added))
+        self.assertEqual(Counter((row["task_family"], row["difficulty"]) for row in added),
+                         Counter((row["task_family"], row["difficulty"]) for row in base if row["split"] == "train"))
+        self.assertEqual(len({row["seed"] for row in extended}), len(extended))
+        self.assertEqual(len({row["group_id"] for row in extended}), len(extended))
+        self.assertTrue(all(row["difficulty"] < 5 and row["parameter_regime"] == "id"
+                            and row["style_id"] != "heldout_serif"
+                            and row["template_id"] not in ("heldout_a", "heldout_b") for row in added))
+        for extra in (-4, True, 1, 50000):
+            with self.assertRaises(ValueError):
+                Stage3Config(extra_train_groups=extra)
+
     def test_exact_2000_quota_and_heldout_domains(self):
         state = random.getstate()
         plan = generation_plan(Stage3Config())
@@ -56,6 +79,22 @@ class Stage3DatasetTests(unittest.TestCase):
         self.assertTrue(all(set(row) == {"sample_id", "question"} for row in text))
         self.assertTrue(all(sample.image_path is None for sample in load_manifest(self.root / "text_only/train.jsonl", text_only=True)))
 
+    def test_training_extension_preserves_all_heldout_bytes_and_rebuilds(self):
+        target = Path(self.temp.name) / "extended"
+        report = generate_dataset(Stage3Config(num_base_samples=80, extra_train_groups=48), target)
+        self.assertEqual(report["splits"]["train"]["sample_count"], 288)
+        self.assertEqual(report["cross_split_group_scene_image_leaks"], 0)
+        self.assertEqual(read_rows(target / "samples.jsonl")[:len(self.rows)], self.rows)
+        for folder in ("splits", "text_only"):
+            for path in (self.root / folder).glob("*.jsonl"):
+                if path.stem != "train":
+                    self.assertEqual(path.read_bytes(), (target / folder / path.name).read_bytes())
+        for row in self.rows:
+            self.assertEqual((self.root / row["image_path"]).read_bytes(), (target / row["image_path"]).read_bytes())
+        rebuilt = Path(self.temp.name) / "extended_rebuilt"
+        rebuild_dataset(target, rebuilt)
+        self.assertEqual((target / "samples.jsonl").read_bytes(), (rebuilt / "samples.jsonl").read_bytes())
+
     def test_related_and_unrelated_interventions(self):
         for i in range(0, len(self.rows), 3):
             original, relevant, irrelevant = self.rows[i:i + 3]
@@ -65,6 +104,65 @@ class Stage3DatasetTests(unittest.TestCase):
             restored = copy.deepcopy(irrelevant["scene_graph"])
             restored["style"]["background"] = original["scene_graph"]["style"]["background"]
             self.assertEqual(restored, original["scene_graph"])
+
+    @contextmanager
+    def reencoded_first_image(self, *, change_pixel=False, sync_hash=True):
+        row = self.rows[0]
+        image_path = self.root / row["image_path"]
+        manifest_paths = [self.root / "samples.jsonl", self.root / "splits" / f"{row['split']}.jsonl"]
+        originals = {path: path.read_bytes() for path in [image_path, *manifest_paths]}
+        try:
+            with Image.open(io.BytesIO(originals[image_path])) as image:
+                if change_pixel:
+                    image.putpixel((0, 0), (0, 0, 0))
+                image.save(image_path, format="PNG", compress_level=0)
+            self.assertNotEqual(image_path.read_bytes(), originals[image_path])
+            if sync_hash:
+                digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
+                for path in manifest_paths:
+                    rows = read_rows(path)
+                    for item in rows:
+                        if item["sample_id"] == row["sample_id"]:
+                            item["image_sha256"] = digest
+                    write_rows(path, rows)
+            yield
+        finally:
+            for path, data in originals.items():
+                path.write_bytes(data)
+
+    def test_pixel_validation_accepts_only_encoding_changes_and_keeps_manifests(self):
+        with self.reencoded_first_image():
+            manifest = (self.root / "samples.jsonl").read_bytes()
+            with self.assertRaisesRegex(ValueError, "Record/group differs"):
+                validate_dataset(self.root)
+            report = validate_dataset(self.root, image_comparison="pixels")
+            self.assertEqual(report["sample_count"], 240)
+            self.assertEqual(report["image_validation"]["comparison"], "pixels")
+            self.assertTrue(report["image_validation"]["saved_sha256_checked"])
+            self.assertEqual((self.root / "samples.jsonl").read_bytes(), manifest)
+
+    def test_pixel_validation_rejects_changed_pixels_even_with_updated_hash(self):
+        with self.reencoded_first_image(change_pixel=True):
+            with self.assertRaisesRegex(ValueError, "Image pixels differ"):
+                validate_dataset(self.root, image_comparison="pixels")
+
+    def test_pixel_validation_still_requires_original_file_checksum(self):
+        with self.reencoded_first_image(sync_hash=False):
+            with self.assertRaisesRegex(ValueError, "Image checksum differs from saved manifest"):
+                validate_dataset(self.root, image_comparison="pixels")
+
+    def test_pixel_validation_rejects_changed_object_regions(self):
+        path = self.root / "samples.jsonl"
+        original = path.read_bytes()
+        try:
+            rows = copy.deepcopy(self.rows)
+            region = next(iter(rows[0]["object_regions"].values()))
+            region["label_bbox"][0] += 1
+            write_rows(path, rows)
+            with self.assertRaisesRegex(ValueError, "Record/group differs"):
+                validate_dataset(self.root, image_comparison="pixels")
+        finally:
+            path.write_bytes(original)
 
     def test_reject_corrupt_record_and_image(self):
         path = self.root / "samples.jsonl"

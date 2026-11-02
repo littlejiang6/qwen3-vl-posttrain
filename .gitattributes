@@ -8,3 +8,6 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Preserve experiment artifacts byte-for-byte, including their recorded hashes.
+results/** -text

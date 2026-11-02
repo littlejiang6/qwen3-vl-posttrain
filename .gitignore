@@ -42,6 +42,8 @@ runs/
 logs/
 wandb/
 tensorboard/
+swanlog/
+.swanlab/
 mlruns/
 ray_results/
 lightning_logs/

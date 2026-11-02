@@ -59,7 +59,9 @@ def validate_scene(scene):
 
 @lru_cache(maxsize=32)
 def font(name, size):
-    return ImageFont.truetype(str(FONT_DIR / name), size)
+    # The original Windows release used BASIC. Do not switch to RAQM merely
+    # because a Linux Pillow wheel happens to include it.
+    return ImageFont.truetype(str(FONT_DIR / name), size, layout_engine=ImageFont.Layout.BASIC)
 
 
 def render_scene(scene):

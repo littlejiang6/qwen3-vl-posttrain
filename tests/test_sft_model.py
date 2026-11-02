@@ -135,6 +135,15 @@ class SFTModelTests(unittest.TestCase):
             save_provenance=lambda path: None, started=time.perf_counter(), use_cpu=True)
         initial_loss = trainer.evaluate()["eval_loss"]
         trainer.train()
+        log_rows = [json.loads(line) for line in (self.root / "metrics.jsonl").read_text(encoding="utf-8").splitlines()]
+        steps = [row for row in log_rows if row["event"] == "optimizer_step"]
+        self.assertEqual([row["step"] for row in steps], [1, 2])
+        self.assertEqual([row["step_samples"] for row in steps], [2, 2])
+        self.assertTrue(all(row["total_tokens_mean"] > row["supervised_tokens_mean"] > 0 for row in steps))
+        self.assertTrue(all(row["visual_tokens_mean"] == 4 for row in steps))
+        self.assertTrue(all(row["optimizer_step_seconds"] > 0 for row in steps))
+        self.assertTrue(any("learning_rate" in row and "grad_norm" in row for row in log_rows))
+        self.assertTrue(all("optimizer_step_seconds" not in row for row in log_rows if "eval_loss" in row))
         self.assertTrue(torch.isfinite(torch.tensor(initial_loss)))
         self.assertNotEqual(trainable_digest(model), before)
         final_digest = trainable_digest(model)

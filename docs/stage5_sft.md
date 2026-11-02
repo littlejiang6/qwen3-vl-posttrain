@@ -12,7 +12,7 @@ export CUDA_VISIBLE_DEVICES=0
 export TOKENIZERS_PARALLELISM=false
 ```
 
-固定候选环境为 Torch 2.10.0、Transformers 5.3.0、Accelerate 1.13.0、PEFT 0.18.1。代码使用 Transformers Trainer；本阶段不依赖 TRL、vLLM 或 DeepSpeed。首次训练限定**一张可见 CUDA GPU**，不使用 `torchrun` 或 `device_map=auto`。BF16 支持、显存预算和完整权重兼容性需在目标 GPU 验证。
+固定候选环境为 Torch 2.10.0、Transformers 5.3.0、Accelerate 1.13.0、PEFT 0.18.1、SwanLab 0.8.0。代码使用 Transformers Trainer；本阶段不依赖 TRL、vLLM 或 DeepSpeed。首次训练限定**一张可见 CUDA GPU**，不使用 `torchrun` 或 `device_map=auto`。BF16 支持、显存预算和完整权重兼容性需在目标 GPU 验证。
 
 - `configs/sft/lora.yaml`：1 epoch、学习率 5e-5、micro batch 1、有效 batch 64、r=16/alpha=32/dropout=0.05。
 - `configs/sft/lora_smoke.yaml`：3 个 optimizer step，有效 batch 1，最多 8 个训练组与 4 个验证组，轮询覆盖四个任务族。
@@ -29,21 +29,26 @@ export REVISION="替换为已验收的完整40位模型commit"
 
 ## 1. 准备可验证轨迹
 
-已有阶段三发布时直接使用；没有数据时先运行 `python scripts/generate_stage3.py --output-dir datasets/generated/stage3_2000`。
+当前使用只扩充训练集的新发布；如本机已存在以下目录，无需重复生成。云端可使用同一配置重建：
+
+```bash
+python scripts/generate_stage3.py --config configs/data/stage3_train7200.yaml \
+  --output-dir datasets/generated/stage3_train7200_v002
+```
 
 ```bash
 python scripts/stage5.py prepare \
-  --dataset datasets/generated/stage3_2000 \
-  --output-dir datasets/generated/stage5_sft_v001 \
+  --dataset datasets/generated/stage3_train7200_v002 \
+  --output-dir datasets/generated/stage5_sft_v002 \
   --max-accuracy-drop 0.01 --min-format-rate 0.95 \
   --min-evidence-f1 0.90 --min-image-drop 0.05 --max-truncation-rate 0.01
 ```
 
-准备时完整复核阶段三 PNG、场景图、答案程序、证据、反事实组和全部切分；只输出 `train.jsonl`、`validation.jsonl` 及 `sft_data.json`。标准 2,000 组发布得到 **3,600 条训练轨迹（1,200 组）和 600 条验证轨迹（200 组）**，各含三种变体。其余 1,800 条测试记录不会进入训练或 validation loss。
+准备时完整复核阶段三 PNG、场景图、答案程序、证据、反事实组和全部切分；只输出 `train.jsonl`、`validation.jsonl` 及 `sft_data.json`。当前 3,200 组发布得到 **7,200 条训练轨迹（2,400 组）和 600 条验证轨迹（200 组）**，各含三种变体。其余 1,800 条测试记录不会进入训练或 validation loss。
 
 目标由受限程序按后序生成简短解题说明，再重新执行程序、校验答案与证据，并通过三段解析器。无需教师模型。模型的 system/user 输入只有图像和固定问题；答案、程序与场景图不会作为输入提示。规则推理是监督目标，可包含读取结果、对象依赖和运算。
 
-默认训练量小于计划建议的 5,000–10,000 条。先用当前发布跑通；需要扩大时另建阶段三发布，例如 4,000 组可产生 7,200 条训练轨迹，并为新发布重新建立 B0/评测协议。不要从测试集补训练量。验收阈值在准备时保存，随后绑定到训练记录，不能看测试结果后改动。
+当前训练量已达到计划建议的 5,000–10,000 条：保留旧发布的 3,600 条训练轨迹，再追加 3,600 条新轨迹。原有验证集和五个测试集的题目、图片及规模保持不变；新发布须绑定新的 B0/评测协议。旧 `stage3_2000` 和 `stage5_sft_v001` 目录保留。验收阈值在准备时保存，随后绑定到训练记录，不能看测试结果后改动。
 
 已有输出目录均拒绝覆盖。数据和轨迹通过相对路径引用图片，上传时保留仓库目录结构，或直接在云端生成。不要只搬运轨迹 JSONL。
 
@@ -52,15 +57,15 @@ python scripts/stage5.py prepare \
 ```bash
 # 不加载 processor 或模型，不下载权重；不能检查实际 token 长度。
 python scripts/stage5.py train \
-  --data datasets/generated/stage5_sft_v001 \
+  --data datasets/generated/stage5_sft_v002 \
   --config configs/sft/lora_smoke.yaml \
-  --output-dir outputs/stage5_data_check --dry-run
+  --output-dir outputs/stage5_data_check_v002 --dry-run
 
 # 只加载 processor，检查实际图片展开后的长度和 loss mask，不加载模型权重。
 python scripts/stage5.py train \
-  --data datasets/generated/stage5_sft_v001 \
+  --data datasets/generated/stage5_sft_v002 \
   --config configs/sft/lora_smoke.yaml --revision "$REVISION" \
-  --output-dir outputs/stage5_processor_smoke --preflight-only
+  --output-dir outputs/stage5_processor_smoke_v002 --preflight-only
 ```
 
 `train_batch_preview.json` / `validation_batch_preview.json` 保存输入消息、目标、token IDs、labels、实际图片尺寸、视觉 token 和 `image_grid_thw`。system/user、assistant 头、padding 及视觉特殊 token 的 label 为 `-100`；assistant 内容及结尾 EOS 接受监督。即使 PAD 与 EOS 共用 ID，也只按 attention mask 屏蔽 padding。
@@ -71,17 +76,17 @@ python scripts/stage5.py train \
 
 ```bash
 python scripts/stage5.py train \
-  --data datasets/generated/stage5_sft_v001 \
+  --data datasets/generated/stage5_sft_v002 \
   --config configs/sft/lora_smoke.yaml --revision "$REVISION" \
-  --output-dir outputs/qwen3vl4b_sft_smoke
+  --output-dir outputs/qwen3vl4b_sft_smoke_v002
 
 # 从第 1 步恢复到原定第 3 步，确认优化器、调度器和 RNG 恢复。
 # 保持配置、代码、数据及输出目录一致；该命令重放后两步。
 python scripts/stage5.py train \
-  --data datasets/generated/stage5_sft_v001 \
+  --data datasets/generated/stage5_sft_v002 \
   --config configs/sft/lora_smoke.yaml --revision "$REVISION" \
-  --output-dir outputs/qwen3vl4b_sft_smoke \
-  --resume-from-checkpoint outputs/qwen3vl4b_sft_smoke/checkpoint-1
+  --output-dir outputs/qwen3vl4b_sft_smoke_v002 \
+  --resume-from-checkpoint outputs/qwen3vl4b_sft_smoke_v002/checkpoint-1
 ```
 
 短跑先做一次真实 batch 反向，确认 LoRA 梯度非零且冻结权重没有梯度；LoRA A 初始梯度为零可能正常，不要求所有单个梯度非零。训练后验证 LoRA 参数发生变化，保存适配器，再在同一 base 上卸载并重载适配器，比较 logits。无需额外持有第二份 4B 权重。
@@ -90,19 +95,20 @@ python scripts/stage5.py train \
 
 ```bash
 python scripts/stage5.py train \
-  --data datasets/generated/stage5_sft_v001 \
+  --data datasets/generated/stage5_sft_v002 \
   --config configs/sft/lora.yaml --revision "$REVISION" \
-  --output-dir outputs/qwen3vl4b_sft_lora_v001
+  --output-dir outputs/qwen3vl4b_sft_lora_v002
 ```
 
-正式训练先对全部 3,600/600 条实际编码预检，再加载权重。默认预先规定选择 1 epoch 的 final adapter；每 100 步和训练结束保存完整 Trainer checkpoint，最后单独评估 validation loss。默认约 57 个 optimizer step，因此 validation loss 会在训练前后测量；扩大数据后定期验证也生效。需要调整 epoch、学习率或选择其他 checkpoint 时使用 validation，重新建立独立实验配置；不要按测试成绩选 checkpoint。`compare` 默认绑定该次训练的 `final_adapter`。
+正式训练先对全部 7,200/600 条实际编码预检，再加载权重。默认预先规定选择 1 epoch 的 final adapter；每 100 步和训练结束保存完整 Trainer checkpoint。**每 10 个 optimizer step 评估一次 validation loss**，另外在训练前后评估；约 113 步的一轮训练会在第 0、10、20、…、110、113 步产生验证点。旧版 3,600 条训练数据约 57 步，也会保留 0、10、20、…、50、57 的验证点。smoke 仍每步验证。这里 step 指完成梯度累积后的一次参数更新。需要调整 epoch、学习率或选择其他 checkpoint 时使用 validation，重新建立独立实验配置；不要按测试成绩选 checkpoint。`compare` 默认绑定该次训练的 `final_adapter`。
 
 产物包括：
 
 ```text
-outputs/qwen3vl4b_sft_lora_v001/
+outputs/qwen3vl4b_sft_lora_v002/
   config.json, training_binding.json, requirements-lock.txt
   run.json, metrics.jsonl, trainer_state.json
+  swanlab.json, swanlab_runs.jsonl, swanlog/
   train_lengths.jsonl, validation_lengths.jsonl, length_audit.json
   train_batch_preview.json, validation_batch_preview.json
   parameter_scope.json, gradient_audit.json, reload_check.json
@@ -110,40 +116,79 @@ outputs/qwen3vl4b_sft_lora_v001/
   final_adapter/       用于 B1 推理；不含优化器，不能作为 --resume-from-checkpoint
 ```
 
-日志包含 train/eval loss、学习率、梯度范数、每个 optimizer step 耗时、GPU 峰值显存；`run.json` 保存环境、Git 状态、输入/源码/模板摘要、开始结束时间、耗时与失败原因。NaN/Inf 立即报错；OOM 记录失败。续训必须指定完整 checkpoint，配置/数据/源码/模板漂移会拒绝；历史尝试保留。GPU 小时按本次一张 GPU 分配时长估算，各次历史成本需一并计入。
+日志包含 train/eval loss、学习率、梯度范数、每个 optimizer step 耗时、图文/视觉/监督 token 长度、GPU 当前占用/每步峰值/全程峰值；`run.json` 保存环境、Git 状态、输入/源码/模板摘要、开始结束时间、耗时与失败原因。NaN/Inf 立即报错；OOM 记录失败。续训必须指定完整 checkpoint，配置/数据/源码/模板漂移会拒绝；历史尝试保留。GPU 小时按本次一张 GPU 分配时长估算，各次历史成本需一并计入。
+
+### SwanLab 实时曲线与原始日志
+
+云服务器首次使用时登录 SwanLab，然后运行上面的训练命令即可。默认项目为 `evigrpo-vl`，实验名使用输出目录名：
+
+```bash
+swanlab login
+export SWANLAB_MODE=online
+```
+
+无人值守服务器可由运行环境设置 `SWANLAB_API_KEY` 完成认证，不需要把密钥写进 YAML。`tracking.workspace` 可指定团队空间，`tracking.experiment_name` 可自定义实验名。启动后终端给出实验链接，`swanlab.json` 和 `run.json` 也保留链接与 run ID。`--dry-run`、`--preflight-only` 不会初始化 SwanLab 或上传指标。
+
+| SwanLab 指标组 | 内容 |
+|---|---|
+| `loss` | `train`、`validation`；可在看板把两项选入同一折线图对比 |
+| `train` | 学习率、梯度范数、epoch |
+| `performance` | optimizer step 耗时、验证耗时；验证和保存不计入 step 计时 |
+| `memory` | 当前 allocated/reserved、每步峰值、全程峰值，单位 MiB |
+| `tokens` | 每步实际样本数、图文总长度/视觉长度/监督长度的均值和最大值 |
+| `length_distribution` | 实际保留的 train/validation 样本总长度、目标长度、视觉长度直方图 |
+| `events` | 非有限数值、OOM 异常事件 |
+
+横轴统一使用真实 optimizer step。每步的显存峰值会重置后重新测量，全程峰值另行累计。token 统计累计该步全部梯度累积 micro batch，最后一个不足有效 batch 的 step 按实际样本数统计。
+
+`metrics.jsonl` 总是先追加写入本地，再将相同数值交给 SwanLab；不额外平滑、插值或覆盖旧日志。训练 loss 保留 Trainer 的日志口径，即 `logging_steps` 区间内聚合的 loss，默认每步记录。每条 JSONL 带 `step`、`event`、`attempt_id`、UTC 时间和本次尝试耗时；`optimizer_step` 记录长度/耗时/显存，`trainer_log` 记录 loss/学习率/梯度等，`failure` 记录异常。NaN/Inf 以明确字符串保存，异常标志以 0/1 画图，不产生非法 JSON 数字。`train_lengths.jsonl`、`validation_lengths.jsonl` 继续保留逐样本长度供复核。
+
+初始化认证错误会在加载模型权重前报错；运行中指标同步抛异常时，记录 `tracking_errors.jsonl` 并继续保留本地指标、训练与 checkpoint。可按需使用以下模式：
+
+```bash
+export SWANLAB_MODE=offline   # 保存 SwanLab 本地日志，不连接云端
+# 稍后上传某次实验（具体目录见启动信息）：
+swanlab sync outputs/实验目录/swanlog/run-实际目录名
+
+export SWANLAB_MODE=disabled  # 只保留项目 JSONL，不初始化 SwanLab
+```
+
+正常在线续训在 checkpoint step 不早于看板已记录 step 时，继续原 SwanLab run；回退较早 checkpoint 重放时新建实验，实验名带 `resume-步数`，避免覆盖已有曲线。offline/local 模式的续训也建立新实验。JSONL 始终追加，并通过 `attempt_id` 区分各次尝试；`swanlab_runs.jsonl` 保留实验历史。SDK 自带的终端日志采集和后台系统监控关闭，曲线由本项目明确记录的指标生成。
+
+接口依据：[SwanLab init](https://docs.swanlab.cn/api/py-init.html)、[SwanLab log](https://docs.swanlab.cn/api/py-log.html)。本地使用固定 0.8.0 SDK 验证离线标量、直方图和结束流程，在线认证及实际 GPU 曲线在云服务器运行时完成。
 
 ## 4. 同一协议运行 B0 / B1
 
 先按 [阶段四说明](stage4_evaluation.md) 冻结协议并跑完 B0。该协议须来自相同阶段三发布、相同模型 commit。评测源码随本次适配器支持发生变化；如果之前已冻结旧协议，旧协议会按设计拒绝运行。请在当前代码上建立新协议并重跑 B0，保留旧结果。
 
 ```bash
-python scripts/stage4.py prepare --dataset datasets/generated/stage3_2000 \
-  --revision "$REVISION" --output-dir results/stage4_protocol_v002
-python scripts/stage4.py run --protocol results/stage4_protocol_v002/protocol.json \
-  --output-dir results/b0_stage5
-python scripts/stage4.py score --protocol results/stage4_protocol_v002/protocol.json \
-  --predictions-dir results/b0_stage5 --output-dir results/b0_stage5/report
+python scripts/stage4.py prepare --dataset datasets/generated/stage3_train7200_v002 \
+  --revision "$REVISION" --output-dir results/stage4_protocol_v003
+python scripts/stage4.py run --protocol results/stage4_protocol_v003/protocol.json \
+  --output-dir results/b0_stage5_v002
+python scripts/stage4.py score --protocol results/stage4_protocol_v003/protocol.json \
+  --predictions-dir results/b0_stage5_v002 --output-dir results/b0_stage5_v002/report
 
-python scripts/stage4.py run --protocol results/stage4_protocol_v002/protocol.json \
-  --adapter outputs/qwen3vl4b_sft_lora_v001/final_adapter \
-  --output-dir results/b1_sft --dry-run
-python scripts/stage4.py run --protocol results/stage4_protocol_v002/protocol.json \
-  --adapter outputs/qwen3vl4b_sft_lora_v001/final_adapter \
-  --output-dir results/b1_sft
-python scripts/stage4.py score --protocol results/stage4_protocol_v002/protocol.json \
-  --predictions-dir results/b1_sft --output-dir results/b1_sft/report
+python scripts/stage4.py run --protocol results/stage4_protocol_v003/protocol.json \
+  --adapter outputs/qwen3vl4b_sft_lora_v002/final_adapter \
+  --output-dir results/b1_sft_v002 --dry-run
+python scripts/stage4.py run --protocol results/stage4_protocol_v003/protocol.json \
+  --adapter outputs/qwen3vl4b_sft_lora_v002/final_adapter \
+  --output-dir results/b1_sft_v002
+python scripts/stage4.py score --protocol results/stage4_protocol_v003/protocol.json \
+  --predictions-dir results/b1_sft_v002 --output-dir results/b1_sft_v002/report
 ```
 
 B0 可在 SFT 开始前完成；上面集中展示评测命令。B1 继承全部固定测试、无图和随机图对照，只增加 adapter 身份。推理与评分均绑定 adapter 字节摘要、base commit、训练模板、提示词与图片预算，拒绝混用 B0/B1 结果目录或修改后的适配器。独立推理入口也支持 `scripts/run_inference.py --adapter ...`。
 
 ```bash
 python scripts/stage5.py compare \
-  --protocol results/stage4_protocol_v002/protocol.json \
-  --b0-report results/b0_stage5/report --b1-report results/b1_sft/report \
-  --training-dir outputs/qwen3vl4b_sft_lora_v001 \
-  --smoke-dir outputs/qwen3vl4b_sft_smoke \
-  --data datasets/generated/stage5_sft_v001 \
-  --output-dir results/stage5_comparison_v001
+  --protocol results/stage4_protocol_v003/protocol.json \
+  --b0-report results/b0_stage5_v002/report --b1-report results/b1_sft_v002/report \
+  --training-dir outputs/qwen3vl4b_sft_lora_v002 \
+  --smoke-dir outputs/qwen3vl4b_sft_smoke_v002 \
+  --data datasets/generated/stage5_sft_v002 \
+  --output-dir results/stage5_comparison_v002
 ```
 
 比较输出 `comparison.json` 和 `summary.md`，包含五种测试的 B1−B0 原题准确率成对区间。验收要求完整对照、真实参数更新、重载与续训、验证 loss 改善、格式率 >95%、证据 F1 达标、正常图相对无图差值达标、截断率达标。总体、IID 和模板源外的准确率差区间下界均需不低于预定退化容限的负值；区间跨越容限表示证据不足，不自动判为通过。默认 image-drop 需至少 5 个百分点且差值区间下界 >0。门槛可在准备阶段按研究方案预定。

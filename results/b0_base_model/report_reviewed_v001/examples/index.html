@@ -1,0 +1,961 @@
+<!doctype html><meta charset="utf-8"><title>Stage 4 review</title><style>body{max-width:1000px;margin:24px auto;font-family:sans-serif}img{max-width:100%}pre{white-space:pre-wrap}article{border-bottom:1px solid #ccc;padding:24px}</style><article><h2>s3_551b5a1958eae10a_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_551b5a1958eae10a_original.png"><p>根据图中可见信息，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图），结果是什么？</p><p>Gold: 30; evidence: [&#x27;o31&#x27;, &#x27;o91&#x27;]</p><pre>&lt;evidence&gt;
+o31, MAIN o91
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中显示，o31 和 MAIN o91 是直线上的相邻角，它们共同构成一个平角，即180度。已知 o31 = 150 deg，因此 MAIN o91 = 180 - 150 = 30 deg。但问题要求的是标有问号的角 o32，它与 MAIN o91 是同一个角（因为它们共享相同的顶点和边），所以 o32 = MAIN o91 = 30 deg。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+30 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_61631d6ce96d7a8d_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_61631d6ce96d7a8d_relevant.png"><p>计算图中黄色正方形的数量。</p><p>Gold: 5; evidence: [&#x27;o22&#x27;, &#x27;o55&#x27;, &#x27;o90&#x27;, &#x27;o96&#x27;, &#x27;o99&#x27;]</p><pre>&lt;evidence&gt;
+o99, o90, o22, o55, o96
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中包含五个黄色正方形，每个正方形下方都有一个唯一的标识符。通过直接计数，可以确认共有五个黄色正方形。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+5
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_aa7a5a5e3cee37af_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_aa7a5a5e3cee37af_relevant.png"><p>根据图中可见信息，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图），结果是什么？</p><p>Gold: 62; evidence: [&#x27;o22&#x27;, &#x27;o37&#x27;, &#x27;o57&#x27;, &#x27;o83&#x27;, &#x27;o99&#x27;]</p><pre>&lt;evidence&gt;
+o37, o83, o57, o22
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度。已知 o37 = 29 deg, o83 = 30 deg, o57 = 25 deg, o22 = 34 deg。这些角从左到右依次排列，它们的和为 29 + 30 + 25 + 34 = 118 deg。因此，标有问号的角 o88 的度数为 180 - 118 = 62 deg。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+62 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;]</p></article><article><h2>s3_206e9261aef359fb_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_206e9261aef359fb_relevant.png"><p>这张图给出了所需条件。你的任务是：判断（o63）位于（o48）的哪一侧。请给出结果。只回答 left、right、above 或 below。</p><p>Gold: left; evidence: [&#x27;o48&#x27;, &#x27;o63&#x27;]</p><pre>&lt;evidence&gt;
+o63, o48
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o63（红色圆形）位于左上角，而o48（蓝色三角形）位于右上角。因此，o63在o48的左侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+left
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_c543638f397da628_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_c543638f397da628_relevant.png"><p>根据图中可见信息，计算（（o71标出的数 + o85标出的数） × （o10标出的数 − o20标出的数）），结果是什么？</p><p>Gold: 30; evidence: [&#x27;o10&#x27;, &#x27;o20&#x27;, &#x27;o71&#x27;, &#x27;o85&#x27;]</p><pre>&lt;evidence&gt;
+o71, o85, o10, o20
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o71标出的数是8，o85标出的数是7，o10标出的数是4，o20标出的数是2。计算表达式：(8 + 7) × (4 - 2) = 15 × 2 = 30。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+30
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_eb052445a7d98a97_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_eb052445a7d98a97_relevant.png"><p>请观察图片，计算图中红色三角形的数量。</p><p>Gold: 3; evidence: [&#x27;o35&#x27;, &#x27;o57&#x27;, &#x27;o65&#x27;]</p><pre>&lt;evidence&gt;
+o65,o35,o57
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中可见三个红色三角形，分别标记为 o65、o35 和 o57。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+3
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_66e7f8a9076fdc77_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_66e7f8a9076fdc77_original.png"><p>请观察图片，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。</p><p>Gold: 60; evidence: [&#x27;o18&#x27;, &#x27;o5&#x27;]</p><pre>&lt;evidence&gt;
+o18, MAIN o5
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+根据图像，o18 和 MAIN o5 是直线上的相邻角，它们的和为180度（平角）。已知 o18 = 120 deg，因此 MAIN o5 = 180 - 120 = 60 deg。但问题中问号标记的角位于 o48 位置，而 o48 与 o18 和 MAIN o5 的关系未直接给出。然而，从图中可见，o48 与 o18 位于同一条直线上，且 o48 与 o18 似乎是相邻角，因此 o48 + o18 = 180 deg。所以 o48 = 180 - 120 = 60 deg。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+60 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_a02479607a254e32_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_a02479607a254e32_original.png"><p>请观察图片，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。</p><p>Gold: 60; evidence: [&#x27;o55&#x27;, &#x27;o7&#x27;]</p><pre>&lt;evidence&gt;
+o55, MAIN o7
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中显示，o55 和 MAIN o7 是一条直线上的相邻角，它们共同构成一个平角，即180度。已知 o55 = 120 deg，因此 MAIN o7 = 180 - 120 = 60 deg。标有问号的角 o82 与 MAIN o7 是对顶角，对顶角相等，所以 o82 = 60 deg。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+60 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_c30b3f2ee8c2c755_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_c30b3f2ee8c2c755_original.png"><p>仅依据图片完成下面的问题：计算（（o17标出的数 + o88标出的数） × （o42标出的数 − o96标出的数））；写出最终结果。</p><p>Gold: 21; evidence: [&#x27;o17&#x27;, &#x27;o42&#x27;, &#x27;o88&#x27;, &#x27;o96&#x27;]</p><pre>&lt;evidence&gt;
+o17, o88, o42, o96
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+根据图像，o17标出的数是2，o88标出的数是5，o42标出的数是6，o96标出的数是3。计算表达式为：(2 + 5) × (6 - 3) = 7 × 3 = 21。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+21
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_03437fd9f95d001c_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_03437fd9f95d001c_original.png"><p>根据图中可见信息，计算（（o43标出的数 + o94标出的数） × （o28标出的数 − o95标出的数）），结果是什么？</p><p>Gold: 65; evidence: [&#x27;o28&#x27;, &#x27;o43&#x27;, &#x27;o94&#x27;, &#x27;o95&#x27;]</p><pre>&lt;evidence&gt;
+o43, o94, o28, o95
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o43标出的数是7，o94标出的数是6，o28标出的数是8，o95标出的数是3。计算表达式：(7 + 6) × (8 - 3) = 13 × 5 = 65。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+65
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_29869f50ee758a78_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_29869f50ee758a78_relevant.png"><p>仅依据图片完成下面的问题：计算（o74标出的数 + o49标出的数）；写出最终结果。</p><p>Gold: 16; evidence: [&#x27;o49&#x27;, &#x27;o74&#x27;]</p><pre>&lt;evidence&gt;
+o74, o49
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中显示两个标有“8”的方块，分别标记为o74和o49。因此，需要计算的是8 + 8。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+16
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_9b524a55dd9b3dd1_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_9b524a55dd9b3dd1_relevant.png"><p>请观察图片，判断（o5）位于（o1）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: left; evidence: [&#x27;o1&#x27;, &#x27;o5&#x27;]</p><pre>&lt;evidence&gt;
+o5, o1
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o5位于左下方，o1位于右下方，因此o5在o1的左侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+left
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_3d6fc5d8a52fda0d_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_3d6fc5d8a52fda0d_original.png"><p>请观察图片，计算（o92标出的数 + o87标出的数）。</p><p>Gold: 14; evidence: [&#x27;o87&#x27;, &#x27;o92&#x27;]</p><pre>&lt;evidence&gt;
+o92, o87
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o92标出的数是6，o87标出的数是8。将这两个数相加：6 + 8 = 14。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+14
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_c1547f78765296e7_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_c1547f78765296e7_original.png"><p>仅依据图片完成下面的问题：计算（（o18标出的数 + o12标出的数） − o65标出的数）；写出最终结果。</p><p>Gold: 3; evidence: [&#x27;o12&#x27;, &#x27;o18&#x27;, &#x27;o65&#x27;]</p><pre>&lt;evidence&gt;
+o18, o12, o65
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o18标出的数是2，o12标出的数是9，o65标出的数是8。计算表达式为 (2 + 9) - 8 = 11 - 8 = 3。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+3
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_2f7281f2c8fbf137_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_2f7281f2c8fbf137_irrelevant.png"><p>判断（与（o6）在同一列、位于其上方且最近的图形）位于（与（o37）在同一列、位于其上方且最近的图形）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: right; evidence: [&#x27;o37&#x27;, &#x27;o56&#x27;, &#x27;o6&#x27;, &#x27;o82&#x27;]</p><pre>&lt;evidence&gt;
+o22
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o6位于第4列，其上方最近的图形是o22。o37位于第3列，其上方最近的图形是o56。o22在o56的左侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+left
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_d266d450ee896420_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_d266d450ee896420_irrelevant.png"><p>根据图中可见信息，判断（与（o95）在同一列、位于其下方且最近的图形）位于（o19）的哪一侧，结果是什么？只回答 left、right、above 或 below。</p><p>Gold: below; evidence: [&#x27;o19&#x27;, &#x27;o89&#x27;, &#x27;o95&#x27;]</p><pre>&lt;evidence&gt;
+o95
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o95位于第三列，其正下方是o89。o19位于第三列，其正下方是o19的下方图形，但o89在o19的右侧，因为o19在第三列，o89在第四列。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+right
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;]</p></article><article><h2>s3_b9acda6e335a103d_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_b9acda6e335a103d_irrelevant.png"><p>根据图中可见信息，计算（o8标出的数 + o27标出的数），结果是什么？</p><p>Gold: 6; evidence: [&#x27;o27&#x27;, &#x27;o8&#x27;]</p><pre>&lt;evidence&gt;
+o8, o27
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o8标出的数是4，o27标出的数是2。将它们相加：4 + 2 = 6。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+6
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_77e0c095c001ebb6_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_77e0c095c001ebb6_irrelevant.png"><p>请观察图片，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。</p><p>Gold: 69; evidence: [&#x27;o34&#x27;, &#x27;o4&#x27;, &#x27;o7&#x27;, &#x27;o86&#x27;]</p><pre>&lt;evidence&gt;
+o4, o7, o34
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度，即 o4 + o7 + o34 = 180度。已知 o4 = 33度，o7 = 39度，o34 = 39度。因此，o43 = 180 - (33 + 39 + 39) = 180 - 111 = 69度。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+69度
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_65dd54af39aa1bf3_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_65dd54af39aa1bf3_relevant.png"><p>请观察图片，计算（o93标出的数 + o47标出的数）。</p><p>Gold: 30; evidence: [&#x27;o47&#x27;, &#x27;o93&#x27;]</p><pre>&lt;evidence&gt;
+o93, o47
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o93标出的数是18，o47标出的数是12。将它们相加：18 + 12 = 30。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+30
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_acc21d94bc309f3a_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_acc21d94bc309f3a_relevant.png"><p>计算（左框内蓝色圆形的数量 − 左框内绿色三角形的数量）。</p><p>Gold: 1; evidence: [&#x27;o1&#x27;, &#x27;o13&#x27;, &#x27;o23&#x27;, &#x27;o31&#x27;, &#x27;o48&#x27;, &#x27;o58&#x27;, &#x27;o6&#x27;, &#x27;o62&#x27;, &#x27;o71&#x27;, &#x27;o8&#x27;, &#x27;o9&#x27;, &#x27;o93&#x27;]</p><pre>&lt;evidence&gt;
+o9, o6, o62, o93, o58, o23, o84
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+左框内共有7个蓝色圆形，其对象 ID 为 o9, o6, o62, o93, o58, o23, o84。左框内共有5个绿色三角形，其对象 ID 为 o31, o71, o13, o1, o48。因此，蓝色圆形数量减去绿色三角形数量为 7 - 5 = 2。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+2
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_fb4d370f33789167_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_fb4d370f33789167_irrelevant.png"><p>这张图给出了所需条件。你的任务是：判断（与（o15）在同一列、位于其下方且最近的图形）位于（与（o89）在同一列、位于其上方且最近的图形）的哪一侧。请给出结果。只回答 left、right、above 或 below。</p><p>Gold: right; evidence: [&#x27;o15&#x27;, &#x27;o19&#x27;, &#x27;o50&#x27;, &#x27;o89&#x27;]</p><pre>&lt;evidence&gt;
+o65
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+首先，找到与 o15 在同一列、位于其下方且最近的图形。o15 是绿色正方形，其正下方是 o65（绿色圆形），因此 o65 是目标图形。其次，找到与 o89 在同一列、位于其上方且最近的图形。o89 是红色三角形，其正上方是 o29（黄色三角形），因此 o29 是目标图形。最后，比较 o65 和 o29 的位置关系：o65 在 o29 的右侧。因此，o65 位于 o29 的右侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+right
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_35c03f7cea339221_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_35c03f7cea339221_irrelevant.png"><p>根据图中可见信息，判断（o56）位于（o90）的哪一侧，结果是什么？只回答 left、right、above 或 below。</p><p>Gold: below; evidence: [&#x27;o56&#x27;, &#x27;o90&#x27;]</p><pre>&lt;evidence&gt;
+o56
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o56位于o90的正下方。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+below&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_26aa98f64b78f253_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_26aa98f64b78f253_relevant.png"><p>主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。</p><p>Gold: 27; evidence: [&#x27;o11&#x27;, &#x27;o39&#x27;, &#x27;o40&#x27;, &#x27;o81&#x27;]</p><pre>&lt;evidence&gt;
+o81, o40, o39
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度。已知 o81 = 58 deg，o40 = 45 deg，o39 = 50 deg。这些角共同构成一个平角（180度）。因此，标有问号的角 o90 的度数为 180 - (58 + 45 + 50) = 180 - 153 = 27 度。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+27 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;]</p></article><article><h2>s3_b684c363335e23c4_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_b684c363335e23c4_original.png"><p>计算图中黄色正方形的数量。</p><p>Gold: 2; evidence: [&#x27;o61&#x27;, &#x27;o76&#x27;]</p><pre>&lt;evidence&gt;
+o61, o76
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中包含两个黄色正方形，分别标记为 o61 和 o76。o61 位于左上角，o76 位于右下角。其他对象（o93 为蓝色正方形，o25 为红色圆形）不符合黄色正方形的条件。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+2
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_344459057c18e907_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_344459057c18e907_original.png"><p>请观察图片，计算（（o94标出的数 + o93标出的数） × （o65标出的数 − o35标出的数））。</p><p>Gold: 66; evidence: [&#x27;o35&#x27;, &#x27;o65&#x27;, &#x27;o93&#x27;, &#x27;o94&#x27;]</p><pre>&lt;evidence&gt;
+o94, o93, o65, o35
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+根据图像，o94标出的数是18，o93标出的数是15，o65标出的数是15，o35标出的数是13。计算表达式为：(18 + 15) × (15 - 13) = 33 × 2 = 66。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+66
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_bb955c80ff552870_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_bb955c80ff552870_irrelevant.png"><p>请观察图片，计算（o27标出的数 + o6标出的数）。</p><p>Gold: 14; evidence: [&#x27;o27&#x27;, &#x27;o6&#x27;]</p><pre>&lt;evidence&gt;
+o27, o6
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o27标出的数是6，o6标出的数是8。将这两个数相加：6 + 8 = 14。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+14
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_b1e139f979536077_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_b1e139f979536077_relevant.png"><p>仅依据图片完成下面的问题：计算（（o15标出的数 + o2标出的数） × （o41标出的数 − o71标出的数））；写出最终结果。</p><p>Gold: 105; evidence: [&#x27;o15&#x27;, &#x27;o2&#x27;, &#x27;o41&#x27;, &#x27;o71&#x27;]</p><pre>&lt;evidence&gt;
+o15, o2, o41, o71
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o15标出的数是8，o2标出的数是7，o41标出的数是9，o71标出的数是2。计算表达式为：(8 + 7) × (9 - 2) = 15 × 7 = 105。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+105
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_fef64e775eb7184f_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_fef64e775eb7184f_relevant.png"><p>请观察图片，判断（与（与（o83）在同一行、位于其右侧且最近的图形）在同一列、位于其上方且最近的图形）位于（与（与（o64）在同一行、位于其右侧且最近的图形）在同一行、位于其右侧且最近的图形）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: right; evidence: [&#x27;o28&#x27;, &#x27;o41&#x27;, &#x27;o64&#x27;, &#x27;o78&#x27;, &#x27;o80&#x27;, &#x27;o83&#x27;]</p><pre>&lt;evidence&gt;
+o28
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+首先，o83位于第4行、第3列。其右侧最近的图形是o28（第4行、第4列）。然后，o28上方最近的图形是o34（第3行、第4列）。接着，o64位于第3行、第1列，其右侧最近的图形是o78（第3行、第2列）。o78右侧最近的图形是o79（第3行、第3列）。最后，比较o34和o79的位置，o34在o79的左侧。因此，o34位于o79的左侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+left
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;]</p></article><article><h2>s3_3b0da9d8899c4e00_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_3b0da9d8899c4e00_original.png"><p>这张图给出了所需条件。你的任务是：判断（o16）位于（o3）的哪一侧。请给出结果。只回答 left、right、above 或 below。</p><p>Gold: left; evidence: [&#x27;o16&#x27;, &#x27;o3&#x27;]</p><pre>&lt;evidence&gt;
+o16, o3
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o16是一个红色的正方形，位于左上角；o3是一个红色的圆形，位于中间偏上位置。o16在o3的左侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+left
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_18eef33f3da27e7a_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_18eef33f3da27e7a_original.png"><p>主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。</p><p>Gold: 98; evidence: [&#x27;o3&#x27;, &#x27;o58&#x27;, &#x27;o75&#x27;]</p><pre>&lt;evidence&gt;
+o3, o75, MAIN o58
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中，直线上的相邻角合计为180度。已知 o3 = 38°，o75 = 44°，它们与 MAIN o58 共同构成一个平角。因此，o3 + o75 + MAIN o58 = 180°。代入数值：38° + 44° + MAIN o58 = 180°，解得 MAIN o58 = 98°。但问题所求的是标有问号的角 o49，它与 MAIN o58 位于同一直线上，且与 o3 和 o75 共同构成一个平角。因此，o49 = 180° - (o3 + o75) = 180° - (38° + 44°) = 98°。但根据图中显示，o49 位于 o3 和 o75 之间，且与它们共同构成一个平角，因此 o49 = 180° - o3 -</pre><p>Observed: [&#x27;format&#x27;, &#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;, &#x27;truncation&#x27;]</p></article><article><h2>s3_1d90c001f7c87158_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_1d90c001f7c87158_original.png"><p>根据图中可见信息，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图），结果是什么？</p><p>Gold: 97; evidence: [&#x27;o37&#x27;, &#x27;o52&#x27;, &#x27;o99&#x27;]</p><pre>&lt;evidence&gt;
+o52, o99, MAIN o37
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中，直线上的相邻角合计为180度。已知 o52 = 46 deg，o99 = 37 deg，它们与 MAIN o37 共同构成一个平角。因此，MAIN o37 的度数为 180 - 46 - 37 = 97 deg。标有问号的角 o81 与 MAIN o37 是相邻角，它们共同构成一个平角，因此 o81 = 180 - 97 = 83 deg。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+83 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_6bb2f71db2a03211_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_6bb2f71db2a03211_original.png"><p>计算（左框内黄色三角形的数量 − 左框内蓝色圆形的数量）。</p><p>Gold: 0; evidence: [&#x27;o20&#x27;, &#x27;o42&#x27;, &#x27;o46&#x27;, &#x27;o73&#x27;, &#x27;o91&#x27;]</p><pre>&lt;evidence&gt;
+o20, o73, o46, o42
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+左框内有2个黄色三角形（o20和o73），有2个蓝色圆形（o46和o42）。因此，差值为2 - 2 = 0。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+0
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_fca9043ae17776fb_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_fca9043ae17776fb_relevant.png"><p>请观察图片，计算（图中绿色正方形的数量 + 图中红色圆形的数量）。</p><p>Gold: 10; evidence: [&#x27;o25&#x27;, &#x27;o42&#x27;, &#x27;o52&#x27;, &#x27;o63&#x27;, &#x27;o69&#x27;, &#x27;o74&#x27;, &#x27;o8&#x27;, &#x27;o88&#x27;, &#x27;o89&#x27;, &#x27;o91&#x27;]</p><pre>&lt;evidence&gt;
+o91, o08, o88, o25, o42
+o89, o63, o69, o74, o52, o39
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中绿色正方形有5个，ID为 o91, o08, o88, o25, o42。  
+图中红色圆形有6个，ID为 o89, o63, o69, o74, o52, o39。  
+总数为 5 + 6 = 11。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+11
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_8b0a6ed5541a9ce2_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_8b0a6ed5541a9ce2_irrelevant.png"><p>根据图中可见信息，计算（左框内黄色正方形的数量 − 左框内绿色圆形的数量），结果是什么？</p><p>Gold: -1; evidence: [&#x27;o14&#x27;, &#x27;o24&#x27;, &#x27;o25&#x27;, &#x27;o28&#x27;, &#x27;o32&#x27;, &#x27;o39&#x27;, &#x27;o51&#x27;, &#x27;o57&#x27;, &#x27;o60&#x27;, &#x27;o80&#x27;, &#x27;o87&#x27;, &#x27;o9&#x27;]</p><pre>&lt;evidence&gt;
+o80, o32, o28, o25, o39
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+左框内共有5个黄色正方形（ID: o80, o32, o28, o25, o39），共有6个绿色圆形（ID: o60, o9, o57, o24, o14, o87）。因此，差值为5 - 6 = -1。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+-1
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_73e0b6592d3ab05f_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_73e0b6592d3ab05f_irrelevant.png"><p>仅依据图片完成下面的问题：判断（与（o19）在同一行、位于其右侧且最近的图形）位于（o35）的哪一侧；写出最终结果。只回答 left、right、above 或 below。</p><p>Gold: left; evidence: [&#x27;o19&#x27;, &#x27;o27&#x27;, &#x27;o35&#x27;]</p><pre>&lt;evidence&gt;
+o27
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o19 位于第一行第一个位置，其右侧最近的图形是 o27。o35 位于第一行最后一个位置，因此 o27 位于 o35 的左侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+left
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_4ca550cd82fc8fa3_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_4ca550cd82fc8fa3_original.png"><p>仅依据图片完成下面的问题：主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）；写出最终结果。</p><p>Gold: 81; evidence: [&#x27;o33&#x27;, &#x27;o55&#x27;, &#x27;o91&#x27;]</p><pre>&lt;evidence&gt;
+o55, o33, MAIN o91
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中，直线上的相邻角 o55 和 o33 与 MAIN o91 构成一个平角，即它们的和为180度。已知 o55 = 51 deg，o33 = 48 deg，因此 MAIN o91 = 180 - 51 - 48 = 81 deg。但问题要求的是标有问号的角 o94，它与 MAIN o91 是对顶角或邻补角关系。从图中可见，o94 与 o55 和 o33 共同构成一个平角，因此 o94 = 180 - o55 - o33 = 180 - 51 - 48 = 81 deg。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+81 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_ffb5856491d0c646_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_ffb5856491d0c646_relevant.png"><p>仅依据图片完成下面的问题：计算（o33标出的数 + o4标出的数）；写出最终结果。</p><p>Gold: 16; evidence: [&#x27;o33&#x27;, &#x27;o4&#x27;]</p><pre>&lt;evidence&gt;
+o33, o4
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o33标出的数是7，o4标出的数是9。将它们相加：7 + 9 = 16。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+16
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_c573eabaed927fb8_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_c573eabaed927fb8_original.png"><p>根据图中可见信息，判断（o55）位于（o88）的哪一侧，结果是什么？只回答 left、right、above 或 below。</p><p>Gold: left; evidence: [&#x27;o55&#x27;, &#x27;o88&#x27;]</p><pre>&lt;evidence&gt;
+o55, o88
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o55（蓝色圆形）位于左侧，o88（绿色三角形）位于右侧，因此o55位于o88的左侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+left
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_3cfd61958f432915_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_3cfd61958f432915_relevant.png"><p>计算（o44标出的数 + o8标出的数）。</p><p>Gold: 30; evidence: [&#x27;o44&#x27;, &#x27;o8&#x27;]</p><pre>&lt;evidence&gt;
+o44, o8
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o44标出的数是11，o8标出的数是19。将它们相加：11 + 19 = 30。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+30
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_404ff6c52a279c45_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_404ff6c52a279c45_original.png"><p>请观察图片，计算（（左框内绿色三角形的数量 + 左框内绿色圆形的数量） − （右框内绿色三角形的数量 + 右框内绿色圆形的数量））。</p><p>Gold: 0; evidence: [&#x27;o2&#x27;, &#x27;o30&#x27;, &#x27;o45&#x27;, &#x27;o52&#x27;, &#x27;o57&#x27;, &#x27;o59&#x27;, &#x27;o75&#x27;, &#x27;o8&#x27;, &#x27;o87&#x27;, &#x27;o95&#x27;]</p><pre>&lt;evidence&gt;
+o95, o59, o8, o57, o87, o45, o75, o30
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+左框内绿色三角形有：o95, o57（共2个），绿色圆形有：o59, o8（共2个），合计4个。右框内绿色三角形有：o87, o75, o30（共3个），绿色圆形有：o45（共1个），合计4个。计算：4 - 4 = 0。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+0
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_8cf6bf21e3622522_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_8cf6bf21e3622522_irrelevant.png"><p>仅依据图片完成下面的问题：主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）；写出最终结果。</p><p>Gold: 73; evidence: [&#x27;o11&#x27;, &#x27;o40&#x27;, &#x27;o59&#x27;, &#x27;o9&#x27;]</p><pre>&lt;evidence&gt;
+o59, o11, o40
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度。已知 o59 = 35 deg, o11 = 41 deg, o40 = 31 deg。这些角共同构成一个平角，因此它们的和应为180度。计算：35 + 41 + 31 = 107度。因此，标有问号的角 o54 的度数为 180 - 107 = 73度。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+73 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;]</p></article><article><h2>s3_e3a060ae4037137a_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_e3a060ae4037137a_original.png"><p>主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。</p><p>Gold: 41; evidence: [&#x27;o27&#x27;, &#x27;o68&#x27;]</p><pre>&lt;evidence&gt;
+o68, MAIN o27
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度，已知o68 = 139度，因此与o68相邻的角（即MAIN o27）应为180 - 139 = 41度。但图中问号标记的角o46与o68和MAIN o27的位置关系需进一步分析。从图中可见，o46与o68是相邻角，且它们共同构成一个平角（180度），因此o46 = 180 - o68 = 180 - 139 = 41度。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+41
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_82687b9102be0936_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_82687b9102be0936_original.png"><p>请观察图片，判断（与（o24）在同一行、位于其左侧且最近的图形）位于（o65）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: right; evidence: [&#x27;o24&#x27;, &#x27;o65&#x27;, &#x27;o73&#x27;]</p><pre>&lt;evidence&gt;
+o31
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o24位于第1行第4列，其左侧最近的图形是o31，位于第1行第3列。o65位于第1行第1列，因此o31位于o65的右侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+right
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_45beeaed9a72678d_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_45beeaed9a72678d_irrelevant.png"><p>计算（o67标出的数 + o41标出的数）。</p><p>Gold: 15; evidence: [&#x27;o41&#x27;, &#x27;o67&#x27;]</p><pre>&lt;evidence&gt;
+o67, o41
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o67标出的数是9，o41标出的数是6。将这两个数相加：9 + 6 = 15。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+15
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_1ec86f96e835be4f_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_1ec86f96e835be4f_relevant.png"><p>请观察图片，判断（o16）位于（o79）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: above; evidence: [&#x27;o16&#x27;, &#x27;o79&#x27;]</p><pre>&lt;evidence&gt;
+o16, o79
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o16（黄色正方形）位于o79（红色三角形）的正上方。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+above
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_ff107f3f3033d9d7_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_ff107f3f3033d9d7_relevant.png"><p>根据图中可见信息，判断（o38）位于（o66）的哪一侧，结果是什么？只回答 left、right、above 或 below。</p><p>Gold: below; evidence: [&#x27;o38&#x27;, &#x27;o66&#x27;]</p><pre>&lt;evidence&gt;
+o38, o66
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o38位于o66的正下方。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+below
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_a4448ac8c783e559_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_a4448ac8c783e559_original.png"><p>根据图中可见信息，计算（o65标出的数 + o88标出的数），结果是什么？</p><p>Gold: 10; evidence: [&#x27;o65&#x27;, &#x27;o88&#x27;]</p><pre>&lt;evidence&gt;
+o65, o88
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o65标出的数是9，o88标出的数是1。将它们相加：9 + 1 = 10。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+10
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_01deed543a8e0136_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_01deed543a8e0136_irrelevant.png"><p>请观察图片，计算（（o2标出的数 + o23标出的数） × （o69标出的数 − o14标出的数））。</p><p>Gold: 28; evidence: [&#x27;o14&#x27;, &#x27;o2&#x27;, &#x27;o23&#x27;, &#x27;o69&#x27;]</p><pre>&lt;evidence&gt;
+o2, o23, o69, o14
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+根据图像，o2标出的数是3，o23标出的数是1，o69标出的数是9，o14标出的数是2。计算表达式为：(3 + 1) × (9 - 2) = 4 × 7 = 28。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+28
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_58d9a704ca1fdeb8_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_58d9a704ca1fdeb8_relevant.png"><p>根据图中可见信息，判断（o1）位于（o84）的哪一侧，结果是什么？只回答 left、right、above 或 below。</p><p>Gold: right; evidence: [&#x27;o1&#x27;, &#x27;o84&#x27;]</p><pre>&lt;evidence&gt;
+o1
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o1（红色正方形）位于o84（红色圆形）的右侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+right
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_4feedc515d808fad_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_4feedc515d808fad_irrelevant.png"><p>主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。</p><p>Gold: 23; evidence: [&#x27;o40&#x27;, &#x27;o46&#x27;, &#x27;o90&#x27;]</p><pre>&lt;evidence&gt;
+o90, o46
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中，直线上的相邻角合计为180度。图中显示 o90 = 81 deg，o46 = 76 deg。这两个角是相邻角，它们的和为 81 + 76 = 157 deg，小于180度，因此它们不是直线上的相邻角。但根据图示，标有问号的角 o17 与 o90 和 o46 共同构成一个平角（180度）。因此，o17 = 180 - o90 - o46 = 180 - 81 - 76 = 23 deg。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+23 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;]</p></article><article><h2>s3_eaca8ebe9c89655f_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_eaca8ebe9c89655f_relevant.png"><p>请观察图片，判断（与（o8）在同一列、位于其下方且最近的图形）位于（o39）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: right; evidence: [&#x27;o39&#x27;, &#x27;o79&#x27;, &#x27;o8&#x27;]</p><pre>&lt;evidence&gt;
+o82
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o8位于第3行第4列，其正下方是第4行第4列的o82。o39位于第4行第3列，因此o82位于o39的右侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+right
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_531bcc9f4e93f7fe_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_531bcc9f4e93f7fe_relevant.png"><p>请观察图片，计算（（o89标出的数 + o93标出的数） − o20标出的数）。</p><p>Gold: 1; evidence: [&#x27;o20&#x27;, &#x27;o89&#x27;, &#x27;o93&#x27;]</p><pre>&lt;evidence&gt;
+o89, o93, o20
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o89标出的数是2，o93标出的数是3，o20标出的数是4。计算(2 + 3) - 4 = 5 - 4 = 1。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+1
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_d1b73644052494e3_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_d1b73644052494e3_irrelevant.png"><p>根据图中可见信息，计算图中绿色三角形的数量，结果是什么？</p><p>Gold: 6; evidence: [&#x27;o21&#x27;, &#x27;o23&#x27;, &#x27;o82&#x27;, &#x27;o84&#x27;, &#x27;o95&#x27;, &#x27;o98&#x27;]</p><pre>&lt;evidence&gt;
+o82, o98, o84, o95, o21, o23
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中总共有7个三角形，其中1个是红色的（o86），其余6个是绿色的。因此，绿色三角形的数量为6个。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+6
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_0b82676e3de360d8_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_0b82676e3de360d8_original.png"><p>根据图中可见信息，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图），结果是什么？</p><p>Gold: 70; evidence: [&#x27;o4&#x27;, &#x27;o42&#x27;, &#x27;o61&#x27;, &#x27;o81&#x27;]</p><pre>&lt;evidence&gt;
+o42, o61, o81
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度。图中给出的角 o42 = 38 deg，o61 = 37 deg，o81 = 35 deg。这些角是相邻的，它们的和应为180度。计算：38 + 37 + 35 = 110度，小于180度，说明图中可能还有其他角未被列出或存在误解。但根据图中明确标注的相邻角，它们的和为110度，因此标有问号的角 o38 应为 180 - 110 = 70度。然而，图中未直接给出 o38 的值，但根据图中给出的其他角和直线相邻角总和为180度的条件，可以推断 o38 = 180 - (o42 + o61 + o81) = 180 - 110 = 70度。但图中未直接给出 o38</pre><p>Observed: [&#x27;format&#x27;, &#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;truncation&#x27;]</p></article><article><h2>s3_b1806015043f29a0_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_b1806015043f29a0_original.png"><p>判断（o66）位于（o8）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: below; evidence: [&#x27;o66&#x27;, &#x27;o8&#x27;]</p><pre>&lt;evidence&gt;
+o66, o8
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o66位于图像的左下部分，而o8位于图像的上部中央。因此，o66位于o8的下方。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+below
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_a0a95a7005fa5939_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_a0a95a7005fa5939_irrelevant.png"><p>这张图给出了所需条件。你的任务是：主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。请给出结果。</p><p>Gold: 60; evidence: [&#x27;o10&#x27;, &#x27;o11&#x27;]</p><pre>&lt;evidence&gt;
+o11, o44
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中显示，o11 和 o44 是直线 MAIN o10 上的相邻角，它们共同构成一个平角，即180度。已知 o11 = 120 deg，因此 o44 = 180 deg - 120 deg = 60 deg。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+60 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_6f48301921a9467f_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_6f48301921a9467f_original.png"><p>根据图中可见信息，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图），结果是什么？</p><p>Gold: 84; evidence: [&#x27;o1&#x27;, &#x27;o2&#x27;, &#x27;o25&#x27;, &#x27;o45&#x27;, &#x27;o80&#x27;]</p><pre>&lt;evidence&gt;
+o80, o25, o45, o2
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度。已知 o80 = 26°, o25 = 30°, o45 = 18°, o2 = 22°。这些角从左到右依次排列，它们的和应为180°。计算：26° + 30° + 18° + 22° = 96°。因此，标有问号的角 o54 的度数为 180° - 96° = 84°。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+84
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_c1b336e095d90160_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_c1b336e095d90160_irrelevant.png"><p>这张图给出了所需条件。你的任务是：主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。请给出结果。</p><p>Gold: 78; evidence: [&#x27;o32&#x27;, &#x27;o47&#x27;, &#x27;o69&#x27;]</p><pre>&lt;evidence&gt;
+o32, o69
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中，直线上的相邻角 o32 和 o69 合计为 180 度。已知 o32 = 49 度，o69 = 53 度，49 + 53 = 102 度，不等于 180 度。但题目要求求问号角 o41，它与 o32 和 o69 位于同一直线上，构成一个平角。因此，o41 = 180 - (o32 + o69) = 180 - 102 = 78 度。但图中未直接给出 o41 与 o32、o69 的关系，需通过几何关系推断。实际上，o41 与 o32 和 o69 位于同一直线上，构成一个平角，因此 o41 = 180 - o32 - o69 = 180 - 49 - 53 = 78 度。但图中未明确标出 o</pre><p>Observed: [&#x27;format&#x27;, &#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;truncation&#x27;]</p></article><article><h2>s3_90e14e56971fc588_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_90e14e56971fc588_irrelevant.png"><p>请观察图片，计算（（o6标出的数 + o53标出的数） − o88标出的数）。</p><p>Gold: 9; evidence: [&#x27;o53&#x27;, &#x27;o6&#x27;, &#x27;o88&#x27;]</p><pre>&lt;evidence&gt;
+o6, o53, o88
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o6标出的数是9，o53标出的数是2，o88标出的数是2。计算（9 + 2） - 2 = 11 - 2 = 9。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+9
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_40076e4200cdce28_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_40076e4200cdce28_relevant.png"><p>仅依据图片完成下面的问题：计算（（o42标出的数 + o94标出的数） − o59标出的数）；写出最终结果。</p><p>Gold: 3; evidence: [&#x27;o42&#x27;, &#x27;o59&#x27;, &#x27;o94&#x27;]</p><pre>&lt;evidence&gt;
+o42, o94, o59
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o42标出的数是5，o94标出的数是2，o59标出的数是4。计算表达式为 (5 + 2) - 4 = 7 - 4 = 3。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+3
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_ce58631ca31e8374_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_ce58631ca31e8374_relevant.png"><p>计算（o19标出的数 + o46标出的数）。</p><p>Gold: 4; evidence: [&#x27;o19&#x27;, &#x27;o46&#x27;]</p><pre>&lt;evidence&gt;
+o19, o46
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o19标出的数是3，o46标出的数是1。将它们相加：3 + 1 = 4。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+4
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_9ea525cdfb30acc9_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_9ea525cdfb30acc9_original.png"><p>根据图中可见信息，计算图中红色三角形的数量，结果是什么？</p><p>Gold: 4; evidence: [&#x27;o53&#x27;, &#x27;o66&#x27;, &#x27;o8&#x27;, &#x27;o94&#x27;]</p><pre>&lt;evidence&gt;
+o66, o94, o8, o53
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中可见四个红色三角形，每个三角形下方都有一个对象 ID，分别是 o66、o94、o8 和 o53。因此，红色三角形的数量为 4。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+4
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_f8cf2b96996127d0_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_f8cf2b96996127d0_original.png"><p>仅依据图片完成下面的问题：计算图中蓝色正方形的数量；写出最终结果。</p><p>Gold: 3; evidence: [&#x27;o37&#x27;, &#x27;o50&#x27;, &#x27;o8&#x27;]</p><pre>&lt;evidence&gt;
+o50, o8, o37
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中包含三个蓝色正方形，其对应的标签分别为 o50、o8 和 o37。红色圆形和绿色正方形不属于蓝色正方形，因此不计入。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+3
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_b226fb798788b28a_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_b226fb798788b28a_relevant.png"><p>这张图给出了所需条件。你的任务是：计算图中蓝色三角形的数量。请给出结果。</p><p>Gold: 2; evidence: [&#x27;o75&#x27;, &#x27;o90&#x27;]</p><pre>&lt;evidence&gt;
+090, 075
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中清晰可见两个蓝色三角形，分别位于图像的左下和右下位置，每个三角形下方都有对应的编号标签。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+2
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_d01b7173b1de3641_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_d01b7173b1de3641_irrelevant.png"><p>根据图中可见信息，判断（o83）位于（o19）的哪一侧，结果是什么？只回答 left、right、above 或 below。</p><p>Gold: right; evidence: [&#x27;o19&#x27;, &#x27;o83&#x27;]</p><pre>&lt;evidence&gt;
+o83, o19
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o83（绿色三角形）位于o19（黄色圆形）的右侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+right
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_f09b1b01af083c6c_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_f09b1b01af083c6c_original.png"><p>计算（图中红色圆形的数量 + 图中黄色正方形的数量）。</p><p>Gold: 5; evidence: [&#x27;o27&#x27;, &#x27;o33&#x27;, &#x27;o6&#x27;, &#x27;o86&#x27;, &#x27;o92&#x27;]</p><pre>&lt;evidence&gt;
+o33, o92, o86, o27, o6
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中红色圆形有 o33, o92, o86, o27，共4个；黄色正方形有 o6，共1个。两者相加为5。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+5
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_40224ae9b6f56607_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_40224ae9b6f56607_relevant.png"><p>请观察图片，计算（（左框内黄色正方形的数量 + 左框内红色正方形的数量） − （右框内黄色正方形的数量 + 右框内红色正方形的数量））。</p><p>Gold: -1; evidence: [&#x27;o14&#x27;, &#x27;o15&#x27;, &#x27;o20&#x27;, &#x27;o31&#x27;, &#x27;o42&#x27;, &#x27;o53&#x27;, &#x27;o54&#x27;, &#x27;o63&#x27;, &#x27;o67&#x27;, &#x27;o87&#x27;, &#x27;o95&#x27;]</p><pre>&lt;evidence&gt;
+o54,o53,o31,o48,o42,o95,o15,o67
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+左框内黄色正方形有 o54, o53, o31，共3个；红色正方形有 o63，共1个。右框内黄色正方形有 o42, o95, o15, o67，共4个；红色正方形有 o14，共1个。计算：(3+1) - (4+1) = 4 - 5 = -1。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+-1
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_d032456dfa6fb2f5_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_d032456dfa6fb2f5_relevant.png"><p>根据图中可见信息，判断（与（o97）在同一列、位于其下方且最近的图形）位于（与（o16）在同一行、位于其左侧且最近的图形）的哪一侧，结果是什么？只回答 left、right、above 或 below。</p><p>Gold: above; evidence: [&#x27;o16&#x27;, &#x27;o40&#x27;, &#x27;o92&#x27;, &#x27;o97&#x27;]</p><pre>&lt;evidence&gt;
+o40
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+首先，o97位于第一行第一列。与o97在同一列、位于其下方且最近的图形是o40（第二行第一列）。其次，o16位于第三行第二列。与o16在同一行、位于其左侧且最近的图形是o92（第三行第一列）。o40位于o92的右侧。因此，o40位于o92的右侧，即o40位于o16左侧相邻图形的右侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+right
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;]</p></article><article><h2>s3_c57b17a0cbfa1830_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_c57b17a0cbfa1830_irrelevant.png"><p>请观察图片，计算（（左框内黄色三角形的数量 + 左框内蓝色三角形的数量） − （右框内黄色三角形的数量 + 右框内蓝色三角形的数量））。</p><p>Gold: -3; evidence: [&#x27;o25&#x27;, &#x27;o28&#x27;, &#x27;o31&#x27;, &#x27;o36&#x27;, &#x27;o65&#x27;, &#x27;o72&#x27;, &#x27;o73&#x27;, &#x27;o91&#x27;, &#x27;o97&#x27;]</p><pre>&lt;evidence&gt;
+o97, o28, o65, o31, o25, o91, o72
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+左框内黄色三角形有 o97，蓝色三角形有 o28，共 2 个。右框内黄色三角形有 o65, o31, o25，蓝色三角形有 o91, o72，共 2 个。计算 (2 - 2) = 0。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+0
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;]</p></article><article><h2>s3_0b82676e3de360d8_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_0b82676e3de360d8_irrelevant.png"><p>根据图中可见信息，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图），结果是什么？</p><p>Gold: 70; evidence: [&#x27;o4&#x27;, &#x27;o42&#x27;, &#x27;o61&#x27;, &#x27;o81&#x27;]</p><pre>&lt;evidence&gt;
+o42, o61, o81
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中，直线上的相邻角合计为180度。图中给出的角 o42 = 38 deg，o61 = 37 deg，o81 = 35 deg。这些角共同构成一个平角（180度），因此它们的和应为180度。验证：38 + 37 + 35 = 110，不等于180。但图中问号角 o38 与 o42、o61、o81 似乎构成一个平角，因此 o38 = 180 - (o42 + o61 + o81) = 180 - (38 + 37 + 35) = 180 - 110 = 70度。但图中给出 o42 = 38 deg，o61 = 37 deg，o81 = 35 deg，且 o38 位于 o42 的左侧，因此 o38 应该是 o</pre><p>Observed: [&#x27;format&#x27;, &#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;truncation&#x27;]</p></article><article><h2>s3_dba52bff0565c5dc_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_dba52bff0565c5dc_relevant.png"><p>根据图中可见信息，判断（与（o29）在同一行、位于其左侧且最近的图形）位于（o57）的哪一侧，结果是什么？只回答 left、right、above 或 below。</p><p>Gold: below; evidence: [&#x27;o27&#x27;, &#x27;o29&#x27;, &#x27;o57&#x27;]</p><pre>&lt;evidence&gt;
+o27
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o29位于第二行第三列，其左侧最近的图形是o27，位于第二行第二列。o57位于第一行第二列。因此，o27位于o57的正下方。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+below&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_663c37b02858d77f_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_663c37b02858d77f_original.png"><p>这张图给出了所需条件。你的任务是：计算图中绿色正方形的数量。请给出结果。</p><p>Gold: 3; evidence: [&#x27;o25&#x27;, &#x27;o95&#x27;, &#x27;o99&#x27;]</p><pre>&lt;evidence&gt;
+o99, o25, o95
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中包含三个绿色正方形，分别标记为 o99、o25 和 o95。每个正方形都是独立且可见的，因此直接计数即可得出总数。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+3
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_76b22f46287d497d_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_76b22f46287d497d_relevant.png"><p>请观察图片，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。</p><p>Gold: 91; evidence: [&#x27;o19&#x27;, &#x27;o21&#x27;, &#x27;o92&#x27;]</p><pre>&lt;evidence&gt;
+o92, o21, o10
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中，直线上的相邻角 o92 和 o21 与标有问号的角 o10 构成一个平角，即它们的和为180度。因此，o10 = 180 - o92 - o21。代入已知值：o10 = 180 - 46 - 43 = 91度。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+91 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_f730970cdb2ddbc8_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_f730970cdb2ddbc8_original.png"><p>请观察图片，判断（o95）位于（o72）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: left; evidence: [&#x27;o72&#x27;, &#x27;o95&#x27;]</p><pre>&lt;evidence&gt;
+o95, o72
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，标记为“o95”的红色正方形位于左侧，而标记为“o72”的红色圆形位于右侧。因此，o95位于o72的左侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+left
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_d0c6dbdc22914858_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_d0c6dbdc22914858_original.png"><p>仅依据图片完成下面的问题：主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）；写出最终结果。</p><p>Gold: 73; evidence: [&#x27;o27&#x27;, &#x27;o33&#x27;, &#x27;o47&#x27;, &#x27;o78&#x27;]</p><pre>&lt;evidence&gt;
+o27, o47, o78
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度，因此从左到右的三个角 o27、o47、o78 应该构成一个平角，其和为180度。已知 o27 = 31 deg，o47 = 34 deg，o78 = 42 deg。验证：31 + 34 + 42 = 107，不等于180。这表明这些角并非直接相邻构成平角。但图中显示 o36 ? 位于 o27 左侧，且 o27、o47、o78 从左到右排列，因此 o36 ? 应该与 o27 共同构成平角。所以 o36 ? + o27 = 180 deg。因此 o36 ? = 180 - 31 = 149 deg。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+149 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;]</p></article><article><h2>s3_a4a20bdb7aef3759_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_a4a20bdb7aef3759_irrelevant.png"><p>请观察图片，计算（左框内蓝色三角形的数量 − 左框内蓝色正方形的数量）。</p><p>Gold: 1; evidence: [&#x27;o45&#x27;, &#x27;o56&#x27;, &#x27;o65&#x27;, &#x27;o96&#x27;]</p><pre>&lt;evidence&gt;
+o45, o56
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+左框内有2个蓝色三角形（o45和o56），1个蓝色正方形（o65）。计算差值：2 - 1 = 1。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+1
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_195cabbdc0d430f7_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_195cabbdc0d430f7_relevant.png"><p>计算（左框内黄色三角形的数量 − 左框内蓝色圆形的数量）。</p><p>Gold: 0; evidence: [&#x27;o25&#x27;, &#x27;o32&#x27;, &#x27;o56&#x27;]</p><pre>&lt;evidence&gt;
+o32, o25
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+左框内有一个黄色三角形（o32）和一个蓝色圆形（o25）。计算差值：1 - 1 = 0。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+0
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_c1a0f90652108eea_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_c1a0f90652108eea_original.png"><p>计算（o13标出的数 + o55标出的数）。</p><p>Gold: 3; evidence: [&#x27;o13&#x27;, &#x27;o55&#x27;]</p><pre>&lt;evidence&gt;
+o13, o55
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o13标出的数是2，o55标出的数是1。将它们相加：2 + 1 = 3。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+3
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_ed381f451753eb48_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_ed381f451753eb48_irrelevant.png"><p>根据图中可见信息，计算图中绿色三角形的数量，结果是什么？</p><p>Gold: 2; evidence: [&#x27;o11&#x27;, &#x27;o69&#x27;]</p><pre>&lt;evidence&gt;
+o11, o69
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中可见两个绿色三角形，分别位于左下和右上位置，每个三角形下方都有对应的标识符 o11 和 o69。因此，绿色三角形的数量为两个。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+2
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_1522596bf9abf071_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_1522596bf9abf071_original.png"><p>根据图中可见信息，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图），结果是什么？</p><p>Gold: 71; evidence: [&#x27;o24&#x27;, &#x27;o51&#x27;]</p><pre>&lt;evidence&gt;
+o24, MAIN o51
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度，因此 o24 与 MAIN o51 是邻补角。已知 o24 = 109 deg，所以 MAIN o51 = 180 - 109 = 71 deg。但问题要求的是标有问号的角 o68，它与 MAIN o51 位于同一直线上，且由图中可见，o68 与 MAIN o51 是邻角，因此 o68 = 180 - MAIN o51 = 180 - 71 = 109 deg。然而，图中未直接给出 o68 与 o24 的关系，但根据图示，o68 与 o24 位于同一直线上，且由图中可见，o68 与 o24 是邻角，因此 o68 = 180 - o24 = 180 - 109 = 71 deg。但图中未直接给出 o68 与 o24 的</pre><p>Observed: [&#x27;format&#x27;, &#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;, &#x27;truncation&#x27;]</p></article><article><h2>s3_0ebc46cd9398a045_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_0ebc46cd9398a045_relevant.png"><p>请观察图片，计算（（o15标出的数 + o60标出的数） × （o19标出的数 − o1标出的数））。</p><p>Gold: 52; evidence: [&#x27;o1&#x27;, &#x27;o15&#x27;, &#x27;o19&#x27;, &#x27;o60&#x27;]</p><pre>&lt;evidence&gt;
+o15, o60, o19, o1
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+根据图像，o15标出的数是14，o60标出的数是12，o19标出的数是17，o1标出的数是15。计算表达式为：(14 + 12) × (17 - 15) = 26 × 2 = 52。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+52
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_b522cb00379b04a4_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_b522cb00379b04a4_relevant.png"><p>判断（与（o73）在同一行、位于其左侧且最近的图形）位于（与（o14）在同一行、位于其右侧且最近的图形）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: left; evidence: [&#x27;o14&#x27;, &#x27;o73&#x27;]</p><pre>&lt;evidence&gt;
+o73
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o73位于第4行，其左侧最近的图形是o3。o14位于第4行，其右侧最近的图形是o14右侧的空位，但根据图像，o14右侧没有图形，因此“位于其右侧且最近的图形”不存在。但题目要求判断o3相对于“o14右侧最近的图形”的位置，而o14右侧无图形，故无法判断。然而，根据题意，可能意指o14右侧的图形不存在，因此o3在o14的左侧。但根据图像，o14右侧无图形，因此o3在o14的左侧。但题目要求判断o3相对于“o14右侧最近的图形”的位置，而o14右侧无图形，因此o3在o14的左侧。但根据图像，o14右侧无图形，因此o3在o14的左侧。但根据图像，o14右侧无图形，因此o3在o14的左侧。但根据图像，o14右侧无图形，因此o3在o14的左侧。但根据</pre><p>Observed: [&#x27;format&#x27;, &#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;truncation&#x27;]</p></article><article><h2>s3_4b8922c845abab37_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_4b8922c845abab37_original.png"><p>请观察图片，计算（（o84标出的数 + o18标出的数） − o94标出的数）。</p><p>Gold: -1; evidence: [&#x27;o18&#x27;, &#x27;o84&#x27;, &#x27;o94&#x27;]</p><pre>&lt;evidence&gt;
+o84, o18, o94
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o84标出的数是3，o18标出的数是4，o94标出的数是8。计算（3 + 4） - 8 = 7 - 8 = -1。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+-1
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_e763c20118f666cf_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_e763c20118f666cf_original.png"><p>计算（（o90标出的数 + o64标出的数） − o23标出的数）。</p><p>Gold: 19; evidence: [&#x27;o23&#x27;, &#x27;o64&#x27;, &#x27;o90&#x27;]</p><pre>&lt;evidence&gt;
+o90, o64, o23
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o90标出的数是14，o64标出的数是16，o23标出的数是11。计算（14 + 16）− 11 = 30 − 11 = 19。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+19
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_84fdb9dfd47a0169_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_84fdb9dfd47a0169_irrelevant.png"><p>主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。</p><p>Gold: 90; evidence: [&#x27;o62&#x27;, &#x27;o95&#x27;]</p><pre>&lt;evidence&gt;
+o62, o85
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度，已知o62 = 90度，因此o85 = 180 - 90 = 90度。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+90
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_c894bd5e6f100350_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_c894bd5e6f100350_irrelevant.png"><p>根据图中可见信息，判断（与（o95）在同一行、位于其左侧且最近的图形）位于（o29）的哪一侧，结果是什么？只回答 left、right、above 或 below。</p><p>Gold: above; evidence: [&#x27;o29&#x27;, &#x27;o60&#x27;, &#x27;o95&#x27;]</p><pre>&lt;evidence&gt;
+o60
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o95位于第三行，其左侧且最近的图形是o60。o29位于第四行，o60位于o29的正上方。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+above&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_missing&#x27;]</p></article><article><h2>s3_df06320ae864086f_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_df06320ae864086f_relevant.png"><p>计算图中蓝色圆形的数量。</p><p>Gold: 1; evidence: [&#x27;o51&#x27;]</p><pre>&lt;evidence&gt;
+o51
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图像中仅有一个蓝色圆形，其下方标注为“o51”，因此该对象是唯一可见的蓝色圆形。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+1
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_51571655c0866cbe_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_51571655c0866cbe_irrelevant.png"><p>请观察图片，判断（与（o95）在同一列、位于其上方且最近的图形）位于（o84）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: left; evidence: [&#x27;o29&#x27;, &#x27;o84&#x27;, &#x27;o95&#x27;]</p><pre>&lt;evidence&gt;
+o84
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o95位于第三行第一列，其上方同一列的图形是o84，位于第二行第二列。o84在o95的正上方，因此o95上方最近的图形是o84，但问题问的是“位于o84的哪一侧”，这实际上是在问o95上方的图形（即o84）相对于o84自身的位置，这在逻辑上是无意义的，因为o84就是o95上方的图形。然而，根据题意，可能是在问o95上方的图形（o84）相对于o84自身的位置，这在逻辑上是无意义的。但根据题意，可能是在问o95上方的图形（o84）相对于o84自身的位置，这在逻辑上是无意义的。但根据题意，可能是在问o95上方的图形（o84）相对于o84自身的位置，这在逻辑上是无意义的。但根据题意，可能是在问o95上方的图形（o84）相对于o84自身的位置，这在</pre><p>Observed: [&#x27;format&#x27;, &#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;truncation&#x27;]</p></article><article><h2>s3_f31d92e16c2818f9_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_f31d92e16c2818f9_relevant.png"><p>请观察图片，计算（o37标出的数 + o96标出的数）。</p><p>Gold: 5; evidence: [&#x27;o37&#x27;, &#x27;o96&#x27;]</p><pre>&lt;evidence&gt;
+o37, o96
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o37标出的数是4，o96标出的数是1。将它们相加：4 + 1 = 5。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+5
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_e3a060ae4037137a_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_e3a060ae4037137a_relevant.png"><p>主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。</p><p>Gold: 40; evidence: [&#x27;o27&#x27;, &#x27;o68&#x27;]</p><pre>&lt;evidence&gt;
+o68, MAIN o27
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度。已知角o68 = 140度，因此与它相邻的角（即MAIN o27）的度数为180 - 140 = 40度。标有问号的角o46与MAIN o27是同一个角，因为它们在同一条直线上且共享同一个顶点，因此o46 = 40度。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+40 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_abfe97b0925fb116_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_abfe97b0925fb116_original.png"><p>这张图给出了所需条件。你的任务是：计算（图中红色三角形的数量 + 图中黄色三角形的数量）。请给出结果。</p><p>Gold: 8; evidence: [&#x27;o11&#x27;, &#x27;o15&#x27;, &#x27;o48&#x27;, &#x27;o49&#x27;, &#x27;o56&#x27;, &#x27;o7&#x27;, &#x27;o94&#x27;, &#x27;o96&#x27;]</p><pre>&lt;evidence&gt;
+o07, o11, o94, o96
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中红色三角形有4个，分别是o07、o11、o94、o96。图中黄色三角形有3个，分别是o15、o49、o48、o56。但根据问题要求，只需计算红色三角形和黄色三角形的总数，即4 + 3 = 7。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+7
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;]</p></article><article><h2>s3_81ae6be5fdd663e3_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_81ae6be5fdd663e3_irrelevant.png"><p>根据图中可见信息，判断（与（与（o7）在同一行、位于其左侧且最近的图形）在同一列、位于其上方且最近的图形）位于（与（与（o92）在同一列、位于其上方且最近的图形）在同一列、位于其上方且最近的图形）的哪一侧，结果是什么？只回答 left、right、above 或 below。</p><p>Gold: below; evidence: [&#x27;o13&#x27;, &#x27;o27&#x27;, &#x27;o7&#x27;, &#x27;o92&#x27;]</p><pre>&lt;evidence&gt;
+o7, o92, o81
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+首先，o7 位于第4行、第3列。与 o7 在同一行、左侧且最近的图形是 o89（第4行、第2列）。o89 位于第2列，其上方最近的图形是 o13（第3行、第2列）。o92 位于第4行、第2列，其上方最近的图形是 o27（第3行、第2列）。o27 位于第2列，其上方最近的图形是 o81（第2行、第2列）。o81 位于第2列，与 o27 同列，位于其上方，因此 o81 位于 o27 的上方。o81 位于 o27 的上方，而 o27 位于 o92 的上方，因此 o81 位于 o92 的上方。o81 位于 o92 的上方，且在 o92 的左侧。因此，o81 位于 o92 的左侧。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+left
+&lt;/answer</pre><p>Observed: [&#x27;format&#x27;, &#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;, &#x27;truncation&#x27;]</p></article><article><h2>s3_a26e874fa6a9ebf3_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_a26e874fa6a9ebf3_relevant.png"><p>根据图中可见信息，主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图），结果是什么？</p><p>Gold: 77; evidence: [&#x27;o23&#x27;, &#x27;o55&#x27;, &#x27;o63&#x27;]</p><pre>&lt;evidence&gt;
+o23, o55
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中直线上的相邻角合计为180度，图中已知 o23 = 51 deg，o55 = 52 deg。因此，标有问号的角 o82 的度数为 180 - 51 - 52 = 77 度。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+77 deg
+&lt;/answer&gt;</pre><p>Observed: [&#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;]</p></article><article><h2>s3_a4adce7dde6df790_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_a4adce7dde6df790_irrelevant.png"><p>请观察图片，计算（o15标出的数 + o60标出的数）。</p><p>Gold: 34; evidence: [&#x27;o15&#x27;, &#x27;o60&#x27;]</p><pre>&lt;evidence&gt;
+o15, o60
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o15标出的数是18，o60标出的数是16。将这两个数相加：18 + 16 = 34。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+34
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_3d28bb7f817cc554_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_3d28bb7f817cc554_original.png"><p>判断（o28）位于（o34）的哪一侧。只回答 left、right、above 或 below。</p><p>Gold: above; evidence: [&#x27;o28&#x27;, &#x27;o34&#x27;]</p><pre>&lt;evidence&gt;
+o28, o34
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+从图像中可以看到，o28（绿色正方形）位于图像的右上部分，而o34（绿色圆形）位于图像的右下部分。因此，o28在o34的上方。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+above
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_d1ed6f5ac200e8a2_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_d1ed6f5ac200e8a2_irrelevant.png"><p>这张图给出了所需条件。你的任务是：主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。请给出结果。</p><p>Gold: 71; evidence: [&#x27;o11&#x27;, &#x27;o54&#x27;]</p><pre>&lt;evidence&gt;
+o11, MAIN o54
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+主图中，直线上的相邻角 o11 和 MAIN o54 构成一个平角，因此它们的度数之和为180度。已知 o11 = 109 deg，所以 MAIN o54 = 180 - 109 = 71 deg。但问题要求的是标有问号的角 o84，它与 MAIN o54 是相邻角，且位于同一直线上，因此 o84 + MAIN o54 = 180 deg。所以 o84 = 180 - 71 = 109 deg。然而，根据图中信息，o84 与 o11 似乎是对顶角或同位角，但图中未明确说明。重新审视：图中 o84 位于 o11 的左侧，且与 o11 在同一直线上，因此 o84 与 o11 是邻补角，即 o84 + o11 = 180 deg。所以 o84 = 180 - 109</pre><p>Observed: [&#x27;format&#x27;, &#x27;answer_incorrect&#x27;, &#x27;evidence_missing&#x27;, &#x27;evidence_excess&#x27;, &#x27;truncation&#x27;]</p></article><article><h2>s3_97f7a2712e9ac521_original</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_97f7a2712e9ac521_original.png"><p>计算（（o60标出的数 + o16标出的数） − o19标出的数）。</p><p>Gold: 5; evidence: [&#x27;o16&#x27;, &#x27;o19&#x27;, &#x27;o60&#x27;]</p><pre>&lt;evidence&gt;
+o60, o16, o19
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+o60标出的数是3，o16标出的数是4，o19标出的数是2。计算表达式为 (3 + 4) - 2 = 7 - 2 = 5。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+5
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_0a7b70d7902029a6_irrelevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_0a7b70d7902029a6_irrelevant.png"><p>请观察图片，计算（图中蓝色正方形的数量 + 图中蓝色三角形的数量）。</p><p>Gold: 5; evidence: [&#x27;o23&#x27;, &#x27;o26&#x27;, &#x27;o37&#x27;, &#x27;o56&#x27;, &#x27;o67&#x27;]</p><pre>&lt;evidence&gt;
+o23, o26, o56, o37, o67, o79
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中蓝色正方形有 o23, o56, o37，共3个；蓝色三角形有 o26, o67，共2个。总数为3+2=5。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+5
+&lt;/answer&gt;</pre><p>Observed: [&#x27;evidence_excess&#x27;]</p></article><article><h2>s3_d1b73644052494e3_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_d1b73644052494e3_relevant.png"><p>根据图中可见信息，计算图中绿色三角形的数量，结果是什么？</p><p>Gold: 5; evidence: [&#x27;o23&#x27;, &#x27;o82&#x27;, &#x27;o84&#x27;, &#x27;o95&#x27;, &#x27;o98&#x27;]</p><pre>&lt;evidence&gt;
+o82, o98, o84, o23, o95
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中总共有6个三角形，其中1个是红色的（o86），其余5个是绿色的。绿色三角形的ID为o82, o98, o84, o23, o95。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+5
+&lt;/answer&gt;</pre><p>Observed: []</p></article><article><h2>s3_d4e1d25fdd15dac7_relevant</h2><img src="../../../../datasets/generated/stage3_2000/images/s3_d4e1d25fdd15dac7_relevant.png"><p>仅依据图片完成下面的问题：计算图中黄色三角形的数量；写出最终结果。</p><p>Gold: 4; evidence: [&#x27;o13&#x27;, &#x27;o62&#x27;, &#x27;o80&#x27;, &#x27;o83&#x27;]</p><pre>&lt;evidence&gt;
+o13, o83, o62, o80
+&lt;/evidence&gt;
+
+&lt;analysis&gt;
+图中包含四个黄色三角形，其对应的ID分别为o13、o83、o62和o80。这些是图中唯一符合“黄色三角形”描述的对象。
+&lt;/analysis&gt;
+
+&lt;answer&gt;
+4
+&lt;/answer&gt;</pre><p>Observed: []</p></article>

@@ -14,6 +14,8 @@ python scripts/generate_stage3.py --output-dir datasets/generated/stage3_2000
 
 已有目录使用 `--validate-only`，不要覆盖已有发布。准备前先按需要调整 `configs/inference/base.yaml` 与 `configs/evaluation/stage4.json`；默认 4B Instruct、贪心解码、最多 256 个输出 token、256–1024 个视觉 token 的面积预算，数值容差默认为 0。提示词明确要求用逗号分隔的图上对象 ID 作为证据，与自动证据评分口径一致。不要根据测试成绩选择配置；后续调参使用 validation。
 
+将 Windows 已生成的数据上传到 Linux 后，可用 `python scripts/generate_stage3.py --output-dir datasets/generated/stage3_2000 --validate-only --image-comparison pixels` 做全量复核，允许 PNG 压缩编码不同，但仍严格检查上传文件原始 SHA256、全部解码像素及其他记录字段。无需重新生成或修改测试图片；阶段四仍冻结上传原图的原始字节摘要。详见阶段三说明中的跨平台像素验证。
+
 先确定模型 commit，在该 commit 上做阶段一的 10 图、预处理可读性及前向等验收，通过后再冻结正式评测：
 
 ```bash

@@ -25,6 +25,27 @@
 
 `configs/data/stage3.yaml` 提供种子和原题数，原题数必须为 80 的倍数，以保证配额为整数。最小完整 smoke test 为 80 组、240 张图。生成器先建立分组计划，再按指定域生成，不会对图像记录随机切分。
 
+## 仅扩充训练集：7,200 条训练记录
+
+当前 SFT 使用 `configs/data/stage3_train7200.yaml`：保留种子 42 的原始 2,000 组计划，设置 `extra_train_groups: 1200`，只追加训练组。每组仍含原图、相关反事实和无关反事实三条记录。
+
+| 切分 | 原题组 | 图片/记录 |
+|---|---:|---:|
+| train | 2,400 | 7,200 |
+| validation | 200 | 600 |
+| 五个测试集合计 | 600 | 1,800 |
+| 合计 | 3,200 | 9,600 |
+
+四类任务各新增 300 个训练组，新增部分复用原训练集的任务/难度配额，并使用独立种子生成新场景；不改变问法、样式、参数及难度的保留域。`extra_train_groups` 必须为非负的 4 的倍数，总原题组数不超过 50,000。不设置该字段时沿用原行为。
+
+```bash
+python scripts/generate_stage3.py --config configs/data/stage3_train7200.yaml --output-dir datasets/generated/stage3_train7200_v002
+python scripts/generate_stage3.py --output-dir datasets/generated/stage3_train7200_v002 --validate-only
+python scripts/stage5.py prepare --dataset datasets/generated/stage3_train7200_v002 --output-dir datasets/generated/stage5_sft_v002
+```
+
+新发布使用独立目录。旧训练题、验证题和测试题的 ID、场景、图片及清单内容均保留；测试集不需要为这次训练扩容同步增加。验证记录见 `reports/training_expansion_v002.json` 和 `reports/training_expansion_v002.md`。阶段五及云端评测使用新发布路径，旧结果保留。单纯增加 `num_base_samples` 会重新分配所有切分，不能用于冻结测试集的扩容。
+
 ## 四类任务的难度定义
 
 等级描述的是预设的操作复杂度，实际难度仍需用模型分层准确率校准；不同任务的同一级不保证同样难。
@@ -85,6 +106,14 @@ python -m unittest discover -s tests -v
 
 现有目录不会被覆盖。失败目录保留，`run.json` 记录失败原因；重试使用新目录。Windows PowerShell 的 Python 控制台可能默认 GBK，建议执行 `python -X utf8 ...`。
 
+从 Windows 上传原数据到 Linux 后，若重绘检查仅因 PNG 编码不同失败，可使用跨平台像素验证：
+
+```bash
+python scripts/generate_stage3.py --output-dir datasets/generated/stage3_2000 --validate-only --image-comparison pixels
+```
+
+渲染器显式固定 BASIC 字体排版，与原 Windows 发布一致，避免 Linux 自动启用 RAQM 导致文字位置变化。像素模式仍重算并严格比较题目、答案、证据、场景、对象区域及切分；每个上传文件仍须匹配清单内原始 SHA256，再核对 PNG 格式、单帧、模式、尺寸和全部解码像素。只允许重新编码的字节摘要不同，不修改或覆盖图片、清单、原始摘要或已有报告。默认 `bytes` 模式保留字节级重建验证，命令输出明确记录本次验证模式。该选项只用于 `--validate-only`。
+
 本机可直接使用 `D:\anaconda\envs\pytorch\python.exe`。云端命令使用自己的 Python 环境即可，代码不依赖这个本机路径。
 
 输出结构：
@@ -103,7 +132,7 @@ stage3_2000/
 
 全量清单的图像路径相对于数据集目录，`splits/` 清单路径相对于其自身目录。不要把 `samples.jsonl` 全部当作训练输入；后续训练只能读取 `splits/train.jsonl`。
 
-重建命令不需要原始 PNG 存在，使用保存的计划、配置和清单，要求代码和字体摘要与生成时一致。相同 Pillow 环境下重建出的 JSONL/PNG 完全一致；运行时间等运行记录不要求相同。
+重建命令不需要原始 PNG 存在，使用保存的计划、配置和清单，要求代码和字体摘要与生成时一致。字节级复现还要求保持排版、FreeType 和 PNG 压缩库等环境一致，仅固定 Pillow 版本不足以保证跨平台 PNG 字节一致；运行时间等运行记录不要求相同。旧发布的字节重建需使用其记录的源码版本，像素验证不修改旧发布的源码摘要。
 
 ```bash
 python scripts/generate_stage3.py --rebuild-from datasets/generated/stage3_2000 --output-dir datasets/generated/stage3_rebuilt

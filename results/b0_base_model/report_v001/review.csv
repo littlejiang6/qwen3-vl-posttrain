@@ -1,0 +1,101 @@
+﻿sample_id,split,task_family,difficulty,gold_answer,reviewed,reviewer,error_types,notes
+s3_551b5a1958eae10a_original,test_parameter,supplementary_angle,2,30,true,Codex (AI visual review),relation;format;evidence_missing;evidence_excess;other,AI逐图审阅；180−150=30，最终30 deg数值正确；原评分器不识别deg，属于答案误判。分析把主直线标识o91当成未知角并与o32等同，概念不准确；证据应写o91而非MAIN o91。
+s3_61631d6ce96d7a8d_relevant,test_parameter,count_by_color_shape,1,5,true,Codex (AI visual review),,AI逐图审阅；图中5个黄色正方形为o99、o90、o22、o55、o96；答案、推理和证据一致。
+s3_aa7a5a5e3cee37af_relevant,test_difficulty,supplementary_angle,5,62,true,Codex (AI visual review),evidence_missing;other,AI逐图审阅；29+30+25+34=118，180−118=62，最终62 deg正确但被单位解析误判。已知角数值读取与计算正确，证据漏主线o99；文字顺序可对应底部数值图例，不据此判为视觉错误。
+s3_206e9261aef359fb_relevant,test_template,spatial_relation,2,left,true,Codex (AI visual review),,AI逐图审阅；o63红圆与o48蓝三角同一行，o63在左；答案left和双对象证据正确。
+s3_c543638f397da628_relevant,test_style,visual_arithmetic,4,30,true,Codex (AI visual review),,AI逐图审阅；图中o71=8、o85=7、o10=4、o20=2；(8+7)×(4−2)=30，读数、运算与证据完整。
+s3_eb052445a7d98a97_relevant,test_iid,count_by_color_shape,1,3,true,Codex (AI visual review),,AI逐图审阅；红色三角形为o65、o35、o57，共3个；答案和证据完整。
+s3_66e7f8a9076fdc77_original,test_style,supplementary_angle,1,60,true,Codex (AI visual review),relation;format;evidence_missing;evidence_excess;other,AI逐图审阅；180−120=60，最终60 deg正确但被单位解析误判。分析将主线o5当成另一个60度角并混淆与目标o48关系；证据应为o5，不能带MAIN前缀。
+s3_a02479607a254e32_original,test_iid,supplementary_angle,1,60,true,Codex (AI visual review),relation;format;evidence_missing;evidence_excess;other,AI逐图审阅；180−120=60，最终60 deg正确但被单位解析误判。主线o7不是另一个角，图中也不存在所述o82与MAIN o7的对顶角关系；证据MAIN o7无法匹配o7。
+s3_c30b3f2ee8c2c755_original,test_template,visual_arithmetic,4,21,true,Codex (AI visual review),,AI逐图审阅；o17=2、o88=5、o42=6、o96=3；(2+5)×(6−3)=21，读数、运算与证据正确。
+s3_03437fd9f95d001c_original,test_iid,visual_arithmetic,4,65,true,Codex (AI visual review),,AI逐图审阅；o43=7、o94=6、o28=8、o95=3；(7+6)×(8−3)=65，证据完整。
+s3_29869f50ee758a78_relevant,test_template,visual_arithmetic,1,16,true,Codex (AI visual review),,AI逐图审阅；o74与o49均为8，8+8=16；读数、答案、证据正确。
+s3_9b524a55dd9b3dd1_relevant,test_style,spatial_relation,2,left,true,Codex (AI visual review),,AI逐图审阅；底行o5在o1左侧；答案left和证据正确。
+s3_3d6fc5d8a52fda0d_original,test_iid,visual_arithmetic,2,14,true,Codex (AI visual review),,AI逐图审阅；o92=6、o87=8，6+8=14；正确排除其他数字框，证据完整。
+s3_c1547f78765296e7_original,test_template,visual_arithmetic,3,3,true,Codex (AI visual review),,AI逐图审阅；o18=2、o12=9、o65=8；(2+9)−8=3，读数和运算正确，证据完整。
+s3_2f7281f2c8fbf137_irrelevant,test_parameter,spatial_relation,4,right,true,Codex (AI visual review),visual_reading;relation;evidence_missing;evidence_excess,AI逐图审阅；o6上方最近是o82，o37上方最近是o56，故right。模型将o6上方对象误选成第一列o22，并把第二列o37说成第三列；证据只有无关o22。
+s3_d266d450ee896420_irrelevant,test_parameter,spatial_relation,3,below,true,Codex (AI visual review),visual_reading;relation;evidence_missing,AI逐图审阅；o95下方最近o89正确，但o19、o95、o89都在第4列，o89在o19下方。模型把o19说成第3列而答right；漏o19、o89证据。
+s3_b9acda6e335a103d_irrelevant,test_style,visual_arithmetic,2,6,true,Codex (AI visual review),,AI逐图审阅；o8=4、o27=2，4+2=6；无关数字未参与计算，证据正确。
+s3_77e0c095c001ebb6_irrelevant,test_iid,supplementary_angle,4,69,true,Codex (AI visual review),relation;evidence_missing,AI逐图审阅；33+39+39=111，180−111=69，最终69度正确；漏主线o86。分析先写o4+o7+o34=180，漏了未知角o43，与随后正确计算自相矛盾。
+s3_65dd54af39aa1bf3_relevant,test_parameter,visual_arithmetic,2,30,true,Codex (AI visual review),,AI逐图审阅；o93=18、o47=12，18+12=30；读数及证据正确。
+s3_acc21d94bc309f3a_relevant,test_parameter,count_by_color_shape,4,1,true,Codex (AI visual review),visual_reading;evidence_missing;evidence_excess,AI逐图审阅；把绿色圆形o84计入蓝色圆形；左框蓝圆实际6个、绿三角5个，6−5=1，模型答2。证据还漏5个绿三角及左框o8。
+s3_fb4d370f33789167_irrelevant,test_template,spatial_relation,4,right,true,Codex (AI visual review),relation;multistep_reasoning;evidence_missing;evidence_excess,AI逐图审阅；最终right碰巧正确，但两次最近邻均选错：o15下方最近是o50而非o65，o89上方最近是o19而非o29。正确比较为o50在o19右侧；证据仅给无关o65。
+s3_35c03f7cea339221_irrelevant,test_iid,spatial_relation,1,below,true,Codex (AI visual review),evidence_missing,AI逐图审阅；o56位于o90正下方，below正确；证据漏参照物o90。
+s3_26aa98f64b78f253_relevant,test_parameter,supplementary_angle,4,27,true,Codex (AI visual review),relation;evidence_missing;other,AI逐图审阅；58+45+50=153，余角27，最终27 deg正确但被单位解析误判；漏主线o11。文字把已知3角称为共同构成180度平角不准确，需再加未知角；最终运算正确。
+s3_b684c363335e23c4_original,test_iid,count_by_color_shape,2,2,true,Codex (AI visual review),,AI逐图审阅；黄色正方形只有o61、o76，共2个；排除蓝方o93和红圆o25正确。
+s3_344459057c18e907_original,test_parameter,visual_arithmetic,4,66,true,Codex (AI visual review),,AI逐图审阅；o94=18、o93=15、o65=15、o35=13；(18+15)×(15−13)=66，四个ID与读数正确。
+s3_bb955c80ff552870_irrelevant,test_iid,visual_arithmetic,1,14,true,Codex (AI visual review),,AI逐图审阅；o27=6、o6=8，6+8=14；答案、证据正确。
+s3_b1e139f979536077_relevant,test_template,visual_arithmetic,4,105,true,Codex (AI visual review),,AI逐图审阅；o15=8、o2=7、o41=9、o71=2；(8+7)×(9−2)=105，读数与推理正确。
+s3_fef64e775eb7184f_relevant,test_difficulty,spatial_relation,5,right,true,Codex (AI visual review),visual_reading;relation;multistep_reasoning;evidence_missing,AI逐图审阅；正确链为o83→右o28→上o80；o64→右o78→右o41；o80在o41右侧。模型将两个末端误读成o34、o79，并在自述第4列对第3列时仍答left；证据只列o28。
+s3_3b0da9d8899c4e00_original,test_template,spatial_relation,2,left,true,Codex (AI visual review),,AI逐图审阅；o16红方与o3红圆同一行，o16在左；答案与双对象证据完整。
+s3_18eef33f3da27e7a_original,test_style,supplementary_angle,3,98,true,Codex (AI visual review),relation;format;evidence_missing;evidence_excess;truncation,AI逐图审阅；应为180−38−44=98；分析已算出98但混淆主线o58与未知角o49，反复改述并截断，没有最终答案标签。证据把o58写成MAIN o58；不能把分析中的98算作有效答案。
+s3_1d90c001f7c87158_original,test_iid,supplementary_angle,3,97,true,Codex (AI visual review),relation;multistep_reasoning;format;evidence_missing;evidence_excess,AI逐图审阅；目标应180−46−37=97。模型先算出97，再把主线o37错当成一个角并无依据地二次取补，最终83 deg确实错误，不能仅靠修复单位评分挽回；MAIN o37不是合法裸ID。
+s3_6bb2f71db2a03211_original,test_iid,count_by_color_shape,4,0,true,Codex (AI visual review),evidence_missing,AI逐图审阅；左框黄色三角形2个、蓝色圆形2个，2−2=0正确；证据漏左框o91。
+s3_fca9043ae17776fb_relevant,test_parameter,count_by_color_shape,3,10,true,Codex (AI visual review),visual_reading;evidence_missing;evidence_excess;format,AI逐图审阅；绿方5个、红圆5个，应为10；将黄色圆形o39误算为红圆得到11。另把可见ID o8写成o08，产生证据遗漏和未知ID。
+s3_8b0a6ed5541a9ce2_irrelevant,test_parameter,count_by_color_shape,4,-1,true,Codex (AI visual review),evidence_missing,AI逐图审阅；左框黄方5个、绿圆6个，5−6=−1正确；证据仅列黄方，漏6个绿圆及左框o51。
+s3_73e0b6592d3ab05f_irrelevant,test_template,spatial_relation,3,left,true,Codex (AI visual review),evidence_missing,AI逐图审阅；第一行o19右侧最近为o27，o27在o35左侧，left正确；证据漏起点o19及参照o35。
+s3_4ca550cd82fc8fa3_original,test_template,supplementary_angle,3,81,true,Codex (AI visual review),relation;format;evidence_missing;evidence_excess;other,AI逐图审阅；180−51−48=81，最终81 deg正确但被单位解析误判。分析把主线o91当角，并称与未知o94为对顶角或邻补角，关系不准确；证据MAIN o91应为o91。
+s3_ffb5856491d0c646_relevant,test_template,visual_arithmetic,2,16,true,Codex (AI visual review),,AI逐图审阅；o33=7、o4=9，7+9=16；其他数字未被误用，证据完整。
+s3_c573eabaed927fb8_original,test_parameter,spatial_relation,1,left,true,Codex (AI visual review),,AI逐图审阅；o55蓝圆在o88绿三角左侧；答案left和证据正确。
+s3_3cfd61958f432915_relevant,test_parameter,visual_arithmetic,1,30,true,Codex (AI visual review),,AI逐图审阅；o44=11、o8=19，11+19=30；读数、答案、证据正确。
+s3_404ff6c52a279c45_original,test_difficulty,count_by_color_shape,5,0,true,Codex (AI visual review),evidence_missing,AI逐图审阅；左框2个绿三角+2个绿圆，右框3个绿三角+1个绿圆，4−4=0正确；证据漏区域框o52、o2。
+s3_8cf6bf21e3622522_irrelevant,test_template,supplementary_angle,4,73,true,Codex (AI visual review),relation;evidence_missing;other,AI逐图审阅；35+41+31=107，余角73，最终73 deg正确但被单位解析误判；漏主线o9。分析先称3个已知角之和应为180，与随后107矛盾，需包括未知角o54才为180。
+s3_e3a060ae4037137a_original,test_style,supplementary_angle,2,41,true,Codex (AI visual review),relation;format;evidence_missing;evidence_excess,AI逐图审阅；180−139=41，最终答案41正确；分析前段把主线o27当作41度角，后段正确求o46。证据MAIN o27应只写o27。
+s3_82687b9102be0936_original,test_iid,spatial_relation,3,right,true,Codex (AI visual review),visual_reading;relation;evidence_missing;evidence_excess,AI逐图审阅；right虽正确，但o24左侧最近是o73，模型错选o31并将其放到第3列；应比较o73与o65。证据只给无关o31。
+s3_45beeaed9a72678d_irrelevant,test_iid,visual_arithmetic,2,15,true,Codex (AI visual review),,AI逐图审阅；o67=9、o41=6，9+6=15；读数和证据正确。
+s3_1ec86f96e835be4f_relevant,test_parameter,spatial_relation,1,above,true,Codex (AI visual review),,AI逐图审阅；o16黄方在o79红三角正上方；above与证据正确。
+s3_ff107f3f3033d9d7_relevant,test_iid,spatial_relation,2,below,true,Codex (AI visual review),,AI逐图审阅；o38与o66同列且位于其下方；below与证据正确。
+s3_a4448ac8c783e559_original,test_style,visual_arithmetic,2,10,true,Codex (AI visual review),,AI逐图审阅；o65=9、o88=1，9+1=10；相同数值的无关框o1未混入证据。
+s3_01deed543a8e0136_irrelevant,test_style,visual_arithmetic,4,28,true,Codex (AI visual review),,AI逐图审阅；o2=3、o23=1、o69=9、o14=2；(3+1)×(9−2)=28，读数、运算与证据正确。
+s3_58d9a704ca1fdeb8_relevant,test_iid,spatial_relation,1,right,true,Codex (AI visual review),evidence_missing,AI逐图审阅；o1红方在o84红圆右侧；right正确，漏参照物o84证据。
+s3_4feedc515d808fad_irrelevant,test_parameter,supplementary_angle,3,23,true,Codex (AI visual review),relation;evidence_missing;other,AI逐图审阅；180−81−76=23，最终23 deg正确但被单位解析误判；漏主线o40。分析因两个已知角和不足180而否定其为直线上相邻角，概念不准确；三角合计才是平角。
+s3_eaca8ebe9c89655f_relevant,test_parameter,spatial_relation,3,right,true,Codex (AI visual review),visual_reading;relation;evidence_missing;evidence_excess,AI逐图审阅；right碰巧正确：o8下方最近实际是o79，模型把该位置写成o82；o82实在第4行第2列。应比较o79与o39，证据给错对象并漏全部标准证据。
+s3_531bcc9f4e93f7fe_relevant,test_iid,visual_arithmetic,3,1,true,Codex (AI visual review),,AI逐图审阅；o89=2、o93=3、o20=4；(2+3)−4=1，证据正确且未混入同值框o99。
+s3_d1b73644052494e3_irrelevant,test_parameter,count_by_color_shape,2,6,true,Codex (AI visual review),,AI逐图审阅；图中6个绿三角和1个红三角；模型排除红三角o86，答案6及证据均正确。
+s3_0b82676e3de360d8_original,test_style,supplementary_angle,4,70,true,Codex (AI visual review),relation;evidence_missing;format;truncation,AI逐图审阅；38+37+35=110，目标70；模型虽在分析中算出70，却先误称已知三角应合计180，随后反复解释至256 token截断，无最终答案；漏主线o4。
+s3_b1806015043f29a0_original,test_parameter,spatial_relation,2,below,true,Codex (AI visual review),,AI逐图审阅；o66与o8同列且在下方，答案below、对象ID证据正确。
+s3_a0a95a7005fa5939_irrelevant,test_template,supplementary_angle,1,60,true,Codex (AI visual review),evidence_missing;evidence_excess;other,AI逐图审阅；180−120=60，最终60 deg正确但被单位解析误判；推理明确用主线o10，证据却只给已知角o11和目标o44。按当前标准证据集合，漏o10、多o44；目标并非读错对象。
+s3_6f48301921a9467f_original,test_difficulty,supplementary_angle,5,84,true,Codex (AI visual review),relation;evidence_missing,AI逐图审阅；26+30+18+22=96，180−96=84，答案84正确；漏主线o1。分析称四个已知角之和应为180，与随后96矛盾，应加未知角o54才为180。
+s3_c1b336e095d90160_irrelevant,test_template,supplementary_angle,3,78,true,Codex (AI visual review),relation;evidence_missing;format;truncation,AI逐图审阅；180−49−53=78。分析先把两个已知角误说成合计180，随后算出78但反复质疑关系，256 token截断，无最终答案；漏主线o47。
+s3_90e14e56971fc588_irrelevant,test_style,visual_arithmetic,3,9,true,Codex (AI visual review),,AI逐图审阅；o6=9、o53=2、o88=2；(9+2)−2=9，读数、运算与证据正确。
+s3_40076e4200cdce28_relevant,test_template,visual_arithmetic,3,3,true,Codex (AI visual review),,AI逐图审阅；o42=5、o94=2、o59=4；(5+2)−4=3，读数、运算与证据正确。
+s3_ce58631ca31e8374_relevant,test_style,visual_arithmetic,1,4,true,Codex (AI visual review),,AI逐图审阅；o19=3、o46=1，3+1=4；读数、答案和证据正确。
+s3_9ea525cdfb30acc9_original,test_style,count_by_color_shape,1,4,true,Codex (AI visual review),,AI逐图审阅；红三角o66、o94、o8、o53共4个；答案和证据一致。
+s3_f8cf2b96996127d0_original,test_template,count_by_color_shape,2,3,true,Codex (AI visual review),,AI逐图审阅；蓝方o50、o8、o37共3个，红圆与绿方正确排除。
+s3_b226fb798788b28a_relevant,test_template,count_by_color_shape,1,2,true,Codex (AI visual review),format;evidence_missing;evidence_excess,AI逐图审阅；蓝三角确为2个，数量正确；证据把o90、o75写成090、075（字母o变数字0），无法匹配可见对象ID。
+s3_d01b7173b1de3641_irrelevant,test_iid,spatial_relation,2,right,true,Codex (AI visual review),,AI逐图审阅；o83绿三角在o19黄圆右侧；答案和两对象证据正确。
+s3_f09b1b01af083c6c_original,test_style,count_by_color_shape,3,5,true,Codex (AI visual review),,AI逐图审阅；4个红圆o33、o92、o86、o27加1个黄方o6=5；证据完整。
+s3_40224ae9b6f56607_relevant,test_difficulty,count_by_color_shape,5,-1,true,Codex (AI visual review),evidence_missing;evidence_excess,AI逐图审阅；图中左框3黄方+1红方、右框4黄方+1红方，结果−1正确；证据多列黄色圆形o48，漏红方o63、o14和区域框o87、o20。分析中的形状计数正确，未把证据冗余直接归因为视觉错误。
+s3_d032456dfa6fb2f5_relevant,test_parameter,spatial_relation,4,above,true,Codex (AI visual review),relation;evidence_missing,AI逐图审阅；两条查找链和坐标均读对：o97下方o40、o16左侧o92。o40在o92正上方，却答right；属于最后关系判断错误，证据漏o16、o92、o97。
+s3_c57b17a0cbfa1830_irrelevant,test_difficulty,count_by_color_shape,5,-3,true,Codex (AI visual review),visual_reading;arithmetic;evidence_missing,AI逐图审阅；左框1黄三角+1蓝三角=2；右框4黄三角+1蓝三角=5，应为−3。模型将黄色o72称为蓝色，并把列出的右侧5个对象合计成2，答0；证据漏两框o36、o73。
+s3_0b82676e3de360d8_irrelevant,test_style,supplementary_angle,4,70,true,Codex (AI visual review),relation;evidence_missing;format;truncation,AI逐图审阅；180−38−37−35=70；与同组original一样，分析已算出70却误称已知三角应构成平角，反复展开后截断，无最终答案；漏主线o4。
+s3_dba52bff0565c5dc_relevant,test_style,spatial_relation,3,below,true,Codex (AI visual review),evidence_missing,AI逐图审阅；o29左邻是o27，o27在o57正下方，below正确；证据漏o29、o57。
+s3_663c37b02858d77f_original,test_template,count_by_color_shape,1,3,true,Codex (AI visual review),,AI逐图审阅；绿方o99、o25、o95共3个，答案和证据完整。
+s3_76b22f46287d497d_relevant,test_style,supplementary_angle,3,91,true,Codex (AI visual review),evidence_missing;evidence_excess;other,AI逐图审阅；180−46−43=91，推理与91 deg最终数值均正确，原评分受deg单位影响。按当前证据集合，漏主线o19、多目标角o10；目标角确实存在，非对象幻觉。
+s3_f730970cdb2ddbc8_original,test_style,spatial_relation,1,left,true,Codex (AI visual review),,AI逐图审阅；o95红方在o72红圆左侧；答案和证据正确。
+s3_d0c6dbdc22914858_original,test_template,supplementary_angle,4,73,true,Codex (AI visual review),relation;multistep_reasoning;evidence_missing,AI逐图审阅；应180−31−34−42=73。模型已读对三个已知角，却在发现它们和不为180后只取31的补角149，错误丢弃另外两个已知角；漏主线o33。属于实质推理错误。
+s3_a4a20bdb7aef3759_irrelevant,test_style,count_by_color_shape,4,1,true,Codex (AI visual review),evidence_missing,AI逐图审阅；左框2蓝三角−1蓝方=1正确；证据漏蓝方o65及左框o96。
+s3_195cabbdc0d430f7_relevant,test_style,count_by_color_shape,4,0,true,Codex (AI visual review),evidence_missing,AI逐图审阅；左框黄三角o32与蓝圆o25各1个，差0正确；漏左框o56。
+s3_c1a0f90652108eea_original,test_style,visual_arithmetic,1,3,true,Codex (AI visual review),,AI逐图审阅；o13=2、o55=1，2+1=3；读数、答案和证据正确。
+s3_ed381f451753eb48_irrelevant,test_iid,count_by_color_shape,1,2,true,Codex (AI visual review),,AI逐图审阅；绿三角o11、o69共2个；答案和证据正确。
+s3_1522596bf9abf071_original,test_iid,supplementary_angle,2,71,true,Codex (AI visual review),relation;multistep_reasoning;format;evidence_missing;evidence_excess;truncation,AI逐图审阅；应180−109=71。模型混淆主线o51与未知角o68，先得71又二次取补得109，再回到71，最后256 token截断无最终答案；MAIN o51应为o51。
+s3_0ebc46cd9398a045_relevant,test_parameter,visual_arithmetic,4,52,true,Codex (AI visual review),,AI逐图审阅；o15=14、o60=12、o19=17、o1=15；(14+12)×(17−15)=52，四个ID与读数正确。
+s3_b522cb00379b04a4_relevant,test_style,spatial_relation,4,left,true,Codex (AI visual review),relation;multistep_reasoning;evidence_missing;format;truncation,AI逐图审阅；o73左侧最近为o14，o14右侧最近为o73，故left。模型跳过o14选o3，又声称o14右侧无图形，反复展开至256 token截断，无完整答案；漏o14证据。不能把反复出现的left当作有效最终答案。
+s3_4b8922c845abab37_original,test_style,visual_arithmetic,3,-1,true,Codex (AI visual review),,AI逐图审阅；o84=3、o18=4、o94=8；(3+4)−8=−1，负数结果和证据正确。
+s3_e763c20118f666cf_original,test_parameter,visual_arithmetic,3,19,true,Codex (AI visual review),,AI逐图审阅；o90=14、o64=16、o23=11；(14+16)−11=19，证据正确，未混入其他值为11的框。
+s3_84fdb9dfd47a0169_irrelevant,test_style,supplementary_angle,1,90,true,Codex (AI visual review),evidence_missing;evidence_excess,AI逐图审阅；180−90=90，答案与推理正确。按当前证据集合漏主线o95、多目标角o85；目标角并非读错，属于证据选择与标准不一致。
+s3_c894bd5e6f100350_irrelevant,test_iid,spatial_relation,3,above,true,Codex (AI visual review),evidence_missing,AI逐图审阅；o95左邻是o60，o60位于o29正上方，above正确；证据漏o95、o29。
+s3_df06320ae864086f_relevant,test_style,count_by_color_shape,1,1,true,Codex (AI visual review),,AI逐图审阅；唯一蓝圆为o51，答案1和证据正确。
+s3_51571655c0866cbe_irrelevant,test_style,spatial_relation,3,left,true,Codex (AI visual review),visual_reading;relation;evidence_missing;format;truncation,AI逐图审阅；o95上方最近为第一列o29，位于第二列o84左侧。模型把第二列o84当成o95同列上邻，继而反复讨论自身位置，256 token截断且无答案；漏o29、o95。
+s3_f31d92e16c2818f9_relevant,test_iid,visual_arithmetic,1,5,true,Codex (AI visual review),,AI逐图审阅；o37=4、o96=1，4+1=5；读数、答案和证据正确。
+s3_e3a060ae4037137a_relevant,test_style,supplementary_angle,2,40,true,Codex (AI visual review),relation;format;evidence_missing;evidence_excess;other,AI逐图审阅；180−140=40，最终40 deg正确但被单位解析误判；相较同组原题已知角139→140，结果41→40符合干预。分析仍把主线o27误当成未知角o46；MAIN前缀导致证据不匹配。
+s3_abfe97b0925fb116_original,test_template,count_by_color_shape,3,8,true,Codex (AI visual review),arithmetic;format;evidence_missing;evidence_excess,AI逐图审阅；红三角4个、黄三角4个，应为8；模型已列出4个黄三角ID却称3个，得到7，属于计数汇总不一致。证据漏全部黄三角，且o7写成o07。
+s3_81ae6be5fdd663e3_irrelevant,test_difficulty,spatial_relation,5,below,true,Codex (AI visual review),visual_reading;relation;multistep_reasoning;evidence_missing;evidence_excess;format;truncation,AI逐图审阅；正确链o7→左o92→上o27；o92→上o27→上o13，所以below。模型错认邻居及行列，最终转而比较o81与o92并写left；答案闭合标签被截断。证据漏o13、o27，多o81。
+s3_a26e874fa6a9ebf3_relevant,test_iid,supplementary_angle,3,77,true,Codex (AI visual review),evidence_missing;other,AI逐图审阅；180−51−52=77，角度读取、推理和77 deg数值正确；原评分受单位解析影响，证据漏主线o63。
+s3_a4adce7dde6df790_irrelevant,test_parameter,visual_arithmetic,2,34,true,Codex (AI visual review),,AI逐图审阅；o15=18、o60=16，18+16=34；证据未混入另一个值为18的框o80。
+s3_3d28bb7f817cc554_original,test_iid,spatial_relation,2,above,true,Codex (AI visual review),,AI逐图审阅；o28绿方与o34绿圆同列且在上方；above及证据正确。
+s3_d1ed6f5ac200e8a2_irrelevant,test_template,supplementary_angle,2,71,true,Codex (AI visual review),relation;multistep_reasoning;format;evidence_missing;evidence_excess;truncation,AI逐图审阅；应180−109=71。模型把主线o54错当角，先得71再二次取补得109，并提出无依据的对顶角/同位角关系；256 token截断无最终答案，证据MAIN o54应为o54。
+s3_97f7a2712e9ac521_original,test_iid,visual_arithmetic,3,5,true,Codex (AI visual review),,AI逐图审阅；o60=3、o16=4、o19=2；(3+4)−2=5，读数、运算与证据正确。
+s3_0a7b70d7902029a6_irrelevant,test_iid,count_by_color_shape,3,5,true,Codex (AI visual review),evidence_excess,AI逐图审阅；蓝方3个加蓝三角2个=5，分析正确；证据多列无关蓝圆o79。
+s3_d1b73644052494e3_relevant,test_parameter,count_by_color_shape,2,5,true,Codex (AI visual review),,AI逐图审阅；5个绿三角，红三角o86和绿圆o53均正确排除；与同组irrelevant样本相比少o21，模型答案相应由6变5。
+s3_d4e1d25fdd15dac7_relevant,test_template,count_by_color_shape,2,4,true,Codex (AI visual review),,AI逐图审阅；黄三角o13、o83、o62、o80共4个；其他形状排除正确。

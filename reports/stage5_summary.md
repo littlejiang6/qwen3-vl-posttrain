@@ -4,6 +4,8 @@
 
 SFT 冷启动代码已实现，真实 4B 训练与模型效果验收尚未执行。云端完整流程见 [阶段五操作说明](../docs/stage5_sft.md)。
 
+后续训练集已单独扩容为 7,200 条轨迹，当前发布为 `stage5_sft_v002`，详见 [训练集扩容报告](training_expansion_v002.md)。下文 3,600/600 条及测试数量描述的是首次代码实现时的历史检查；旧发布保留。
+
 ## 已实现
 
 - `scripts/stage5.py prepare/train/compare`，独立 smoke 与正式 LoRA 配置，固定 PEFT 候选依赖。
@@ -35,6 +37,14 @@ PEFT 仅安装在被 Git 忽略的项目缓存 `.cache/stage5_test_deps`，未�
 随机小模型检查实际执行了 LoRA 反向和优化，确认冻结参数无梯度、LoRA 参数变化；保存重载后 logits 完全一致；中途 checkpoint 续训后参数摘要与不中断训练一致。另检查 PAD/EOS 共用 ID 时 EOS 仍受监督、padding 被屏蔽，以及模板前缀漂移和超长输入被拒绝。
 
 数据准备结果位于被 Git 忽略的 `datasets/generated/stage5_sft_v001`，JSONL 使用相对图片路径。同步到云端时一并上传阶段三数据，或在云端按文档重新生成。
+
+## JSONL 与 SwanLab 指标更新（2026-10-30）
+
+训练指标先追加到 `metrics.jsonl`，再同步到 SwanLab。曲线包括 train/validation loss、学习率、梯度范数、优化器步耗时、显存和 token 长度；另提供训练/验证集长度分布，记录 NaN/Inf、OOM 失败事件。正式训练每 10 个优化器步验证一次，保留训练前和结束后的验证；smoke 每步验证。
+
+本次全量回归 **116 项通过，0 失败、0 错误、0 跳过**，详见 [sft_tracking_validation.json](sft_tracking_validation.json)。实际测试了 SwanLab 0.8.0 离线标量、长度分布图和结束状态写入，以及随机小模型的梯度累积指标、保存重载和续训。在线续训身份和上传异常处理使用模拟 SDK 测试；没有执行线上上传或预训练 4B 模型训练。Python 编译与 `git diff --check` 也通过。
+
+云端安装 `requirements-sft.txt` 后先执行 `swanlab login`，其余运行命令和离线选项见 [阶段五指南](../docs/stage5_sft.md)。
 
 ## 云端待完成
 
