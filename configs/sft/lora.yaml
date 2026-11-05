@@ -19,12 +19,15 @@ training:
   seed: 42
   learning_rate: 0.00005
   epochs: 1
-  micro_batch_size: 1
+  micro_batch_size: 1     #每张 GPU 每次前向、反向传播处理 1 条训练样本
   effective_batch_size: 64
-  max_total_tokens: 4096
-  target_max_tokens: 512
+  max_total_tokens: 4096    #限制整条训练样本的长度
+  target_max_tokens: 512    #限制其中答案部分的长度
   overlength_policy: error  # error or filter; neither truncates images/answers.
   gradient_checkpointing: true
+  #关闭时：保存反向传播需要的中间结果，反向时直接使用。
+  #开启时：只保存部分必要信息，反向时重新计算缺失的中间结果，再计算梯度。（用时间换空间）
+
   max_grad_norm: 1.0
   warmup_ratio: 0.03
   weight_decay: 0.0
@@ -33,5 +36,7 @@ training:
   save_steps: 100
   save_total_limit: 3
   max_steps: -1
+
+  #最多选取多少个数据组参与训练或验证
   train_max_groups: null
   validation_max_groups: null

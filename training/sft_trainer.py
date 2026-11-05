@@ -67,8 +67,9 @@ def make_trainer(model, processor, data, collator, config, output_dir, *, save_p
             save_provenance(root / f"checkpoint-{state.global_step}")
 
     class FiniteTrainer(Trainer):
+        #return_outputs	是否在返回 loss 的同时，返回完整的模型输出
         def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
-            if model.training:
+            if model.training:      #只在训练时记录长度指标
                 metrics_callback.observe_lengths(inputs)
             outputs = model(**inputs, use_cache=False)
             if not torch.isfinite(outputs.loss):

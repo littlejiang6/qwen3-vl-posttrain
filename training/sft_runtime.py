@@ -67,6 +67,7 @@ def load_sft_config(path, revision=None, model=None):
 
 def require_revision(config):
     if not re.fullmatch(r"[0-9a-f]{40}", config["model"]["revision"]):
+        #这句是在检查：模型的 revision 是否为一个完整的、40 位小写十六进制字符串
         raise ValueError("Processor/training requires --revision with a tested full lowercase 40-character model commit")
 
 
@@ -77,7 +78,7 @@ def load_processor(config):
     m = config["model"]
     processor = AutoProcessor.from_pretrained(m["name_or_path"], revision=m["revision"],
         cache_dir=m.get("cache_dir"), local_files_only=m.get("local_files_only", False), trust_remote_code=False)
-    configure_image_processor(processor, processor_pixel_bounds(config))
+    configure_image_processor(processor, processor_pixel_bounds(config))    #先读取并校验图片像素面积上下限，再把它们设置到已加载的 processor 上。
     processor.tokenizer.padding_side = "right"
     if processor.tokenizer.pad_token_id is None:
         raise ValueError("Processor tokenizer must define pad_token_id")
@@ -87,9 +88,13 @@ def load_processor(config):
 def lora_targets(model, requested):
     """Resolve full module paths so visually named projections cannot match."""
     import torch
+
+    #可以匹配类似：model.language_model.layers.0.self_attn.q_proj
+    # model.language_model.layers.15.self_attn.v_proj的字符串
     pattern = re.compile(r"^model\.language_model\.layers\.\d+\.self_attn\.(" + "|".join(requested) + r")$")
+    #用lora微调的目标模块/线性层
     targets = [name for name, module in model.named_modules() if pattern.fullmatch(name) and isinstance(module, torch.nn.Linear)]
-    layers = len(model.model.language_model.layers)
+    layers = len(model.model.language_model.layers)     #Decoder Block 的数量
     if len(targets) != layers * len(set(requested)):
         raise ValueError("Language-model LoRA target paths changed; inspect named_modules for the pinned Transformers version")
     return targets
@@ -117,6 +122,7 @@ def parameter_scope(model):
     return {"trainable_parameters": rows, "numel_by_group": totals, "total_numel": sum(totals.values())}
 
 
+        #把模型所有可训练参数的名称和权重数值，计算成一个 SHA-256“指纹”，用于判断训练前后参数是否发生了变化。
 def trainable_digest(model):
     digest = hashlib.sha256()
     for name, parameter in model.named_parameters():
@@ -141,7 +147,9 @@ def gradient_audit(model):
     if not norms or not any(norm > 0 for norm in norms):
         raise ValueError("All LoRA gradients are zero")
     return {"frozen_parameters_have_no_grad": True, "nonzero_lora_gradients": sum(n > 0 for n in norms), "parameters": rows}
-
+    #所有冻结参数都通过了检查，因此返回 True
+    #nonzero_lora_gradients	梯度范数大于零的参数张量数量，不是非零标量元素的数量
+    #parameters	所有可训练参数的名称及梯度范数，包括范数为零的参数
 
 def source_hashes():
     paths = list((PROJECT_ROOT / "training").glob("sft*.py")) + [PROJECT_ROOT / "training/train_sft.py", PROJECT_ROOT / "evaluation/inference_engine.py"]

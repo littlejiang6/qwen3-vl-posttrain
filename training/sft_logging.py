@@ -41,13 +41,25 @@ def write_state(path, value):
 class SFTMetricsLogger:
     def __init__(self, root, started, *, initial_step=0):
         self.root, self.started, self.step = Path(root), started, initial_step
+
+        #给当前运行尝试生成一个几乎不会重复的标识符
+        #每次创建日志记录器都会生成新的 attempt_id。同一次运行的日志使用同一个 ID；重新启动或断点续训会得到新 ID，方便区分多次运行尝试。
         self.attempt_id = uuid.uuid4().hex
+
         self.run = self.sdk = None
         self.sync_failed = False
         self.metadata = {"mode": "disabled", "attempt_id": self.attempt_id}
 
     def start(self, config, *, resumed=False):
         tracking = config.get("tracking", {})
+        #tracking保存 SwanLab 实验记录相关的配置
+        # tracking = {
+        #     "mode": "online",
+        #     "project": "evigrpo-vl",
+        #     "workspace": None,
+        #     "experiment_name": None,
+        # }
+
         mode = os.environ.get("SWANLAB_MODE", tracking.get("mode", "disabled"))
         if mode not in ("online", "offline", "local", "disabled"):
             raise ValueError("SWANLAB_MODE must be online, offline, local or disabled")

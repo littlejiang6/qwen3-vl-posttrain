@@ -1,4 +1,7 @@
 -r requirements.txt
 # Initial pinned candidate; validate forward/backward, reload and resume on cloud.
 peft==0.18.1
-swanlab==0.8.0
+# Trainer probes this package; the repository's datasets/ is only a data directory.
+datasets==4.7.0
+# Cloud projects using the newer views API require SDK >=0.9.0.
+swanlab==0.9.0

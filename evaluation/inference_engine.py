@@ -99,8 +99,11 @@ def visual_input_metrics(
     grid_tensor = inputs.get("image_grid_thw")
     pixels = inputs.get("pixel_values")
     token_ids = inputs["input_ids"].tolist()[0]
-    image_token_id = processor.image_token_id
-    token_count = token_ids.count(image_token_id)
+    image_token_id = processor.image_token_id   #读取 processor 中“图像特殊 token”的整数编号
+    #这个input_ids里面包括图片占位token，这些图像占位 ID 的数值相同，作用是预留位置
+    #比如图片经过空间合并后有 256 个视觉 token，输入序列中就会有对应数量的图像占位 token，项目会检查它们与图片网格计算出的数量是否一致
+
+    token_count = token_ids.count(image_token_id)#有多少个视觉token
     if not expect_image:
         if grid_tensor is not None or pixels is not None or token_count:
             raise ConfigurationError("Text-only inputs unexpectedly contain image data.")
@@ -112,8 +115,8 @@ def visual_input_metrics(
         raise ConfigurationError("Expected one valid image_grid_thw for a single image.")
     temporal, height, width = grid[0]
     image_processor = processor.image_processor
-    patch_size = int(image_processor.patch_size)
-    merge_size = int(image_processor.merge_size)
+    patch_size = int(image_processor.patch_size)        #每个 patch 的边长
+    merge_size = int(image_processor.merge_size)    #当前模型的 merge_size=2，会把每个 2×2 的 patch 特征合并为一个送入语言模型的视觉 token
     if patch_size <= 0 or merge_size <= 0 or height % merge_size or width % merge_size:
         raise ConfigurationError("Image grid is incompatible with the spatial merge size.")
     patches = temporal * height * width
@@ -121,8 +124,10 @@ def visual_input_metrics(
     if int(pixels.shape[0]) != patches or token_count != visual_tokens:
         raise ConfigurationError("Image patches, grid and placeholder tokens do not match.")
     return {
-        "visual_tokens": visual_tokens,
+        "visual_tokens": visual_tokens,     #真实生成的视觉token的个数
         "image_grid_thw": grid,
+
+        #将 patch 数换算后得到的像素高度、宽度
         "processed_image_sizes": [{"height": height * patch_size, "width": width * patch_size}],
     }
 

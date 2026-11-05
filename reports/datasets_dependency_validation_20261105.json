@@ -1,0 +1,28 @@
+{
+  "kind": "sft_datasets_dependency_validation",
+  "date": "2026-11-05",
+  "reason": "Cloud Trainer initial evaluation failed with AttributeError: module 'datasets' has no attribute 'Dataset'",
+  "reproduction": {
+    "command": "python -S -c \"import datasets; print(datasets.__file__); print(hasattr(datasets, 'Dataset'))\"",
+    "import_resolved_to_repository_namespace": true,
+    "module_file": null,
+    "dataset_class_available": false
+  },
+  "fix": "Declare datasets==4.7.0 in requirements-sft.txt so the installed regular package resolves instead of the repository data directory namespace",
+  "packages_used_for_model_tests": {
+    "datasets": "4.7.0",
+    "transformers": "5.3.0",
+    "peft": "0.18.1",
+    "swanlab": "0.9.0"
+  },
+  "test_command": "python -m unittest discover -s tests -p test_sft_model.py -v",
+  "test_log": "tmp/datasets_470_sft_model_tests.log",
+  "tests_run": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "wall_seconds": 28.645,
+  "successful": true,
+  "initial_evaluation_training_save_reload_resume_verified_with_tiny_random_model": true,
+  "pretrained_4b_weights_loaded": false
+}

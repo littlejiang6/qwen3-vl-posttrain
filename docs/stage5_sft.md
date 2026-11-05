@@ -12,7 +12,9 @@ export CUDA_VISIBLE_DEVICES=0
 export TOKENIZERS_PARALLELISM=false
 ```
 
-固定候选环境为 Torch 2.10.0、Transformers 5.3.0、Accelerate 1.13.0、PEFT 0.18.1、SwanLab 0.8.0。代码使用 Transformers Trainer；本阶段不依赖 TRL、vLLM 或 DeepSpeed。首次训练限定**一张可见 CUDA GPU**，不使用 `torchrun` 或 `device_map=auto`。BF16 支持、显存预算和完整权重兼容性需在目标 GPU 验证。
+固定候选环境为 Torch 2.10.0、Transformers 5.3.0、Accelerate 1.13.0、PEFT 0.18.1、Datasets 4.7.0、SwanLab 0.9.0。代码使用 Transformers Trainer；本阶段不依赖 TRL、vLLM 或 DeepSpeed。首次训练限定**一张可见 CUDA GPU**，不使用 `torchrun` 或 `device_map=auto`。BF16 支持、显存预算和完整权重兼容性需在目标 GPU 验证。
+
+`datasets==4.7.0` 是训练环境的显式依赖：仓库的 `datasets/` 只是存放数据的目录，未安装 Hugging Face Datasets 包时，Python 会把它识别为空的同名命名空间；Transformers Trainer 随后访问 `datasets.Dataset` 会报错。云端安装依赖后可执行 `python -c "import datasets; from datasets import Dataset; print(datasets.__version__, datasets.__file__)"` 检查，路径应指向环境中的 `site-packages/datasets/__init__.py`。无需改名或重新生成数据目录。
 
 - `configs/sft/lora.yaml`：1 epoch、学习率 5e-5、micro batch 1、有效 batch 64、r=16/alpha=32/dropout=0.05。
 - `configs/sft/lora_smoke.yaml`：3 个 optimizer step，有效 batch 1，最多 8 个训练组与 4 个验证组，轮询覆盖四个任务族。
@@ -122,6 +124,8 @@ outputs/qwen3vl4b_sft_lora_v002/
 
 云服务器首次使用时登录 SwanLab，然后运行上面的训练命令即可。默认项目为 `evigrpo-vl`，实验名使用输出目录名：
 
+2026-11-05 云端检查发现，新版 SwanLab 项目拒绝 0.8.0 SDK，并要求版本 >=0.9.0；当前依赖已固定为 0.9.0。如果已有环境安装了旧版，执行 `python -m pip install swanlab==0.9.0`，随后以新输出目录重新启动尚未开始训练的 smoke。已安装的 Torch 和模型缓存可继续使用；无需重建评测协议。
+
 ```bash
 swanlab login
 export SWANLAB_MODE=online
@@ -155,7 +159,7 @@ export SWANLAB_MODE=disabled  # 只保留项目 JSONL，不初始化 SwanLab
 
 正常在线续训在 checkpoint step 不早于看板已记录 step 时，继续原 SwanLab run；回退较早 checkpoint 重放时新建实验，实验名带 `resume-步数`，避免覆盖已有曲线。offline/local 模式的续训也建立新实验。JSONL 始终追加，并通过 `attempt_id` 区分各次尝试；`swanlab_runs.jsonl` 保留实验历史。SDK 自带的终端日志采集和后台系统监控关闭，曲线由本项目明确记录的指标生成。
 
-接口依据：[SwanLab init](https://docs.swanlab.cn/api/py-init.html)、[SwanLab log](https://docs.swanlab.cn/api/py-log.html)。本地使用固定 0.8.0 SDK 验证离线标量、直方图和结束流程，在线认证及实际 GPU 曲线在云服务器运行时完成。
+接口依据：[SwanLab init](https://docs.swanlab.cn/api/py-init.html)、[SwanLab log](https://docs.swanlab.cn/api/py-log.html)。首次实现使用固定 0.8.0 SDK 验证离线标量、直方图和结束流程；2026-11-05 在隔离依赖目录中使用 0.9.0 重新运行 7 项日志测试，全部通过，包含真实 SDK 离线标量、图表和结束状态检查，详见 [版本兼容验证](../reports/swanlab_090_validation_20261105.json)。新版 SDK 的在线认证及实际 GPU 曲线仍由云服务器运行验证。
 
 ## 4. 同一协议运行 B0 / B1
 

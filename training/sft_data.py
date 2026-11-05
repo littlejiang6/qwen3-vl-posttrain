@@ -107,6 +107,8 @@ def load_sft(root):
     info = json.loads((root / "sft_data.json").read_text(encoding="utf-8"))
     if info.get("schema") != "stage5-sft-v1":
         raise ValueError("Unsupported SFT data")
+
+    #校验文件完整性，确认数据准备完成后，相关文件没有被修改。
     for table in ("files", "source_manifests"):
         for filename, digest in info[table].items():
             if sha256_file(root / filename) != digest:
@@ -140,6 +142,8 @@ class SFTEncoder:
     def __init__(self, processor, config):
         self.processor, self.config = processor, config
 
+
+        #这里row 是 一条训练或验证样本的 Python 字典
     def encode(self, row):
         import torch
 
@@ -150,8 +154,15 @@ class SFTEncoder:
         kwargs = dict(tokenize=True, return_dict=True, return_tensors="pt", truncation=False, padding=False)
         prefix = processor.apply_chat_template(messages, add_generation_prompt=True, **kwargs)
         inputs = processor.apply_chat_template(full, add_generation_prompt=False, **kwargs)
+        #inputs = {
+        # "input_ids": tensor([[...]]),          # [1, L]（这里标的是shape不是值，因为这里设定的就是一次处理一条样本，所以是1）
+        # "attention_mask": tensor([[1, ..., 1]]), # [1, L]
+        # "pixel_values": tensor(...),           # [P, D]
+        # "image_grid_thw": tensor([[1, H, W]]),  # [1, 3]
+        # }
+
         metrics = visual_input_metrics(inputs, processor, expect_image=True)
-        boundary = prefix["input_ids"].shape[1]
+        boundary = prefix["input_ids"].shape[1]     #提示部分的序列长度
         ids = inputs["input_ids"]
         if not torch.equal(prefix["input_ids"], ids[:, :boundary]):
             raise ValueError("Chat template generation prefix is not a token prefix of the SFT example")
@@ -160,18 +171,21 @@ class SFTEncoder:
         labels = ids.clone()
         labels[:, :boundary] = -100
         labels[inputs["attention_mask"] == 0] = -100
-        # Preserve assistant EOS supervision even when EOS is also the pad token.
+         #即使 EOS（回答结束标记）和 PAD（补齐标记）使用同一个 token ID，也要保留真正 EOS 的 loss，让模型学会何时结束回答。.
+
+        #让视觉相关的特殊 token 不参与 loss
         for special in ("image_token_id", "video_token_id", "vision_start_token_id", "vision_end_token_id"):
             token_id = getattr(processor, special, None)
             if token_id is not None:
                 labels[ids == token_id] = -100
+
         inputs["labels"] = labels
         metrics.update(sample_id=row["sample_id"], image_path=row["image_path"], total_tokens=ids.shape[1],
                        prompt_tokens=boundary, target_tokens=ids.shape[1] - boundary,
                        supervised_tokens=int((labels != -100).sum()), text_tokens=ids.shape[1] - metrics["visual_tokens"])
         if not metrics["supervised_tokens"]:
             raise ValueError("No supervised assistant tokens")
-        return dict(inputs), metrics
+        return dict(inputs), metrics        #metrics 是当前样本的基本信息、序列长度和视觉输入统计
 
 
 class SFTCollator:
@@ -184,20 +198,28 @@ class SFTCollator:
         maximum = max(e["input_ids"].shape[1] for e in examples)
         batch = {}
         allowed = {"input_ids", "attention_mask", "labels", "pixel_values", "image_grid_thw", "mm_token_type_ids", "token_type_ids"}
-        if any(set(example) - allowed for example in examples):
+        #对于"mm_token_type_ids", "token_type_ids"这两个字段
+        #它们都是给每个 token 附加的类型编号，通常与 input_ids 形状相同
+        #mm_token_type_ids：区分 token 属于哪种模态
+        #token_type_ids：通常区分文本属于哪一段（句子A全0，句子B全1）
+
+        if any(set(example) - allowed for example in examples):     #只要任意一个样本中包含 allowed 之外的字段，就报错
             raise ValueError("Unexpected processor fields; review multimodal collation for the locked version")
+
+        #检查：同一个 batch 中，所有样本的字段名是否完全一致。只要某个样本与第一个样本不同，就报错
         if any(set(example) != set(examples[0]) for example in examples):
             raise ValueError("Inconsistent multimodal fields")
         for key in examples[0]:
             if key in ("pixel_values", "image_grid_thw"):
                 batch[key] = torch.cat([example[key] for example in examples], dim=0)
-            else:
+            else:       #先把每个样本的序列在右侧补齐到相同长度，再拼成一个 batch。
                 value = -100 if key == "labels" else self.encoder.processor.tokenizer.pad_token_id if key == "input_ids" else 0
                 batch[key] = torch.cat([torch.nn.functional.pad(example[key], (0, maximum - example[key].shape[1]), value=value)
                                         for example in examples], dim=0)
         return batch
 
 
+#在训练前完整编码每条样本，检查实际 token 长度，保存检查报告，再根据配置报错或返回筛选后的数据。整个过程不会截断样本。
 def audit_lengths(data, encoder, output_dir):
     """Scan actual image-expanded tokens before allocating model weights; never truncate."""
     config, kept, audit, rejected = encoder.config["training"], {}, {}, []
@@ -212,10 +234,13 @@ def audit_lengths(data, encoder, output_dir):
                 rejected.append({"split": split, **metrics})
             else:
                 kept[split].append(row)
+            #保存改split第一条样本的预览
             if index == 0:
                 write_json(Path(output_dir) / f"{split}_batch_preview.json", {**metrics,
                     "messages": build_messages(Path(row["image_path"]), build_prompt(row["question"], encoder.config["prompt"]["template"]), encoder.config["prompt"].get("system")),
                     "target": row["target"], "input_ids": inputs["input_ids"][0].tolist(), "labels": inputs["labels"][0].tolist()})
+
+        #汇总当前 split 的统计
         audit[split] = {"scanned": len(rows), "kept": len(kept[split]), "rejected": len(rows) - len(kept[split]),
                         "max_total_tokens": max(r["total_tokens"] for r in stats), "max_target_tokens": max(r["target_tokens"] for r in stats),
                         "visual_tokens": sorted({r["visual_tokens"] for r in stats})}

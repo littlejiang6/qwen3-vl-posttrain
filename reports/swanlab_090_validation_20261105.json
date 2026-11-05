@@ -1,0 +1,18 @@
+{
+  "kind": "swanlab_sdk_compatibility_validation",
+  "date": "2026-11-05",
+  "reason": "Cloud project initialization rejected SwanLab 0.8.0 and explicitly required SDK >=0.9.0",
+  "swanlab_version": "0.9.0",
+  "dependency_installation": "Isolated project cache .cache/stage5_swanlab_090; existing Python environment was not modified",
+  "test_command": "python -m unittest discover -s tests -p test_sft_logging.py -v",
+  "test_log": "tmp/swanlab_090_logging_tests.log",
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "wall_seconds": 2.952,
+  "successful": true,
+  "real_sdk_offline_logging_verified": true,
+  "online_cloud_initialization_verified_locally": false,
+  "pretrained_model_training_performed": false
+}
