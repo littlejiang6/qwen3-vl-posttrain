@@ -165,7 +165,26 @@ export SWANLAB_MODE=disabled  # 只保留项目 JSONL，不初始化 SwanLab
 
 ## 4. 同一协议运行 B0 / B1
 
-先按 [阶段四说明](stage4_evaluation.md) 冻结协议并跑完 B0。该协议须来自相同阶段三发布、相同模型 commit。评测源码随本次适配器支持发生变化；如果之前已冻结旧协议，旧协议会按设计拒绝运行。请在当前代码上建立新协议并重跑 B0，保留旧结果。
+先按 [阶段四说明](stage4_evaluation.md) 冻结协议并取得 B0。该协议须来自相同阶段三发布、相同模型 commit。评测源码随本次适配器支持发生变化，旧协议可能拒绝在当前代码上直接运行；这不代表旧预测必须重新生成。仅扩充训练集、测试和推理条件未变时，先按下方流程验证复用。已有本轮协议时直接使用，不重复 `prepare`。
+
+### 复用阶段四已完成的 B0
+
+`scripts/reuse_stage4_b0.py` 不加载模型：严格比较旧/新测试真值、图片字节摘要、随机图供体、各条件输入及完整推理配置，验证全部预测和原始模型/processor/停止配置记录。缺失或不一致时拒绝复用，不补造模型身份。旧数据目录无需再次上传，旧协议里的冻结图片摘要必须与新协议已验证的实际图片一致。
+
+```bash
+python scripts/reuse_stage4_b0.py \
+  --old-protocol results/stage4_protocol_v001/protocol.json \
+  --protocol "$PROTOCOL" \
+  --predictions-dir results/b0_base_model \
+  --reviews results/b0_base_model/report_v001/review.csv \
+  --output-dir results/b0_reused_round1
+```
+
+可先加 `--check-only` 只验证。成功后新目录含 `report/`，无需再执行 B0 的 `run` 或 `score`；后续 `compare --b0-report` 指向此报告。`source/` 保存旧协议、原始预测、sidecar 和人工核验 CSV，`reuse.json` 保存来源摘要。仅新副本的文件路径及对应输入清单摘要重定位，回答、模型快照、时间和成本保持历史值。旧源码摘要保留在归档中，不宣称它们等于当前源码；原始回答由当前评分器重新评分。不要手改旧协议、预测或报告的 hash。
+
+人工核验应使用实际已填写的 CSV。本项目已填写的是 `report_v001/review.csv`；后续生成的 `report_reviewed_v001/review.csv` 是新的空白模板。2026-11-05 本地已验证 5,400 条真实历史预测和 100 条核验可以复用到由 v002 数据建立的新协议；云端仍须对其实际协议执行此检查。完成复用后只运行下方 B1 推理和最终比较。
+
+### 没有可复用 B0 时运行完整评测
 
 ```bash
 python scripts/stage4.py prepare --dataset datasets/generated/stage3_train7200_v002 \

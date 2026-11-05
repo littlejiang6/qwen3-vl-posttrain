@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-05",
+  "real_model_inference_performed": false,
+  "regression_tests": {"run": 36, "passed": 36, "seconds": 27.594, "modules": ["tests.test_b0_reuse", "tests.test_stage4", "tests.test_stage5"]},
+  "historical_predictions_checked": 5400,
+  "manual_reviews_preserved": 100,
+  "all_condition_metrics_equal": true,
+  "visual_dependence_equal": true,
+  "acceptance": {
+    "inference_complete": true,
+    "manual_review_complete": true,
+    "stage4_complete": true
+  },
+  "source_prediction_hashes": {
+    "image": {
+      "predictions_sha256": "ae8054eec5d926f5d0adb4e3d075ad327dc0b0fefdf3982310db18a86edf5561",
+      "sidecar_sha256": "4cde802a22ee1e6060fad8fd0a1b79380e4360971bf417dcbe842d72c9009169"
+    },
+    "text_only": {
+      "predictions_sha256": "d30e0e4fe50e7dea6e83f048da56bd1512bdedb0aea164af1186dad555a18ccc",
+      "sidecar_sha256": "f7ecf0a8b8f63a4c6475f4f2f834c1df4d477cbdbc1fef54e4a4eea89d480bd1"
+    },
+    "random_image": {
+      "predictions_sha256": "58d82e5c421dee875494ebfeb5235543e40b4e00df66b6ef3dd84d9e77feab05",
+      "sidecar_sha256": "9157034858977769385670993ef7fd9a7a69374f0dcaef09353a4fdc9f97ffc9"
+    }
+  },
+  "old_protocol_sha256": "20edf2954673c10a0710c48f47f133079a24fe2a652452ea02c52b9540e87a64",
+  "validation_target_protocol_sha256": "a99a707391eb534046e65ab8642e5c28773dc0eae57ae5e5f79417c26ca98677",
+  "limitation": "Target protocol was prepared locally from stage3_train7200_v002. Cloud must independently validate its actual frozen protocol. B1 inference and B0/B1 comparison remain pending."
+}
