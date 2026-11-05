@@ -151,6 +151,55 @@ def gradient_audit(model):
     #nonzero_lora_gradients	梯度范数大于零的参数张量数量，不是非零标量元素的数量
     #parameters	所有可训练参数的名称及梯度范数，包括范数为零的参数
 
+def check_adapter_reload(model, adapter_dir, probe, *, accelerator=None):
+    """Compare adapter weights and logits using the same inference precision."""
+    import torch
+    from accelerate.utils import extract_model_from_parallel
+    from peft import PeftModel, get_peft_model_state_dict
+
+    # Trainer/Accelerate leaves a BF16 autocast wrapper on the original model.
+    # A freshly loaded PeftModel has no wrapper; remove it before comparing.
+    if accelerator is None:
+        model = extract_model_from_parallel(model, keep_fp32_wrapper=False)
+    else:
+        model = accelerator.unwrap_model(model, keep_fp32_wrapper=False)
+    model.eval()
+    inputs = {key: value for key, value in probe.items() if key != "labels"}
+
+    def adapter_digest(current):
+        # Stage 5 freezes embeddings and tunes only language attention LoRA.
+        state = get_peft_model_state_dict(current, save_embedding_layers=False)
+        if not state:
+            raise ValueError("No adapter weights available for reload verification")
+        digest = hashlib.sha256()
+        for name, value in sorted(state.items()):
+            digest.update(json.dumps([name, str(value.dtype), list(value.shape)]).encode())
+            digest.update(value.detach().contiguous().view(torch.uint8).cpu().numpy().tobytes())
+        return digest.hexdigest()
+
+    def logits(current):
+        with torch.no_grad(), torch.autocast(device_type=inputs["input_ids"].device.type, enabled=False):
+            return current(**inputs, use_cache=False, logits_to_keep=1).logits[:, -1].float().cpu()
+
+    before = adapter_digest(model)
+    expected = logits(model)
+    # Unload without merging to avoid allocating a second base model.
+    base = model.unload()
+    if hasattr(base, "peft_config"):
+        del base.peft_config
+    reloaded = PeftModel.from_pretrained(base, str(adapter_dir), is_trainable=False).eval()
+    after = adapter_digest(reloaded)
+    actual = logits(reloaded)
+    finite = bool(torch.isfinite(expected).all() and torch.isfinite(actual).all())
+    logits_match = finite and torch.allclose(expected, actual, rtol=1e-3, atol=1e-3)
+    weights_match = before == after
+    return reloaded, {"passed": bool(logits_match and weights_match), "logits_match": bool(logits_match),
+        "adapter_weights_match": weights_match, "adapter_state_sha256_before": before,
+        "adapter_state_sha256_after": after,
+        "max_abs_logit_error": float((expected - actual).abs().max()) if finite else None,
+        "finite_logits": finite, "rtol": 1e-3, "atol": 1e-3, "autocast_enabled": False}
+
+
 def source_hashes():
     paths = list((PROJECT_ROOT / "training").glob("sft*.py")) + [PROJECT_ROOT / "training/train_sft.py", PROJECT_ROOT / "evaluation/inference_engine.py"]
     return {path.relative_to(PROJECT_ROOT).as_posix(): sha256_file(path) for path in paths}

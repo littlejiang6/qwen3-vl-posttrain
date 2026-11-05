@@ -93,6 +93,8 @@ python scripts/stage5.py train \
 
 短跑先做一次真实 batch 反向，确认 LoRA 梯度非零且冻结权重没有梯度；LoRA A 初始梯度为零可能正常，不要求所有单个梯度非零。训练后验证 LoRA 参数发生变化，保存适配器，再在同一 base 上卸载并重载适配器，比较 logits。无需额外持有第二份 4B 权重。
 
+重载检查会先移除 Trainer/Accelerate 留下的混合精度 forward 包装，两侧都在关闭 autocast 的推理环境下比较，并核对 adapter 张量的名称、形状、dtype 和原始字节摘要；logits 的 `rtol=1e-3`、`atol=1e-3` 保持不变。旧版直接比较被 Trainer 包装的模型与未包装的重载模型，BF16 路径差异可能导致 `Adapter save/reload logits differ`。2026-11-05 已用 CPU/CUDA 小型随机 Qwen3-VL 复现并验证修复，详见 [重载精度检查](../reports/reload_precision_validation_20261105.json)。云端 4B 仍需使用修复代码重跑 smoke；源码摘要发生变化，旧失败目录和 checkpoint 保留，重试使用新目录。
+
 短跑完成且 `gradient_audit.json`、`reload_check.json` 正常后运行正式训练：
 
 ```bash

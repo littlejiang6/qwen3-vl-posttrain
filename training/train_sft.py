@@ -15,7 +15,7 @@ from pathlib import Path
 from evaluation.inference_engine import PROJECT_ROOT, environment_snapshot
 from evaluation.stage4_protocol import write_json
 from training.sft_data import SFTCollator, SFTEncoder, audit_lengths, load_sft, select_groups
-from training.sft_runtime import (gradient_audit, load_processor, load_sft_config, lora_targets,
+from training.sft_runtime import (check_adapter_reload, gradient_audit, load_processor, load_sft_config, lora_targets,
                                   parameter_scope, require_revision, run_binding, trainable_digest)
 from training.sft_logging import SFTMetricsLogger
 
@@ -187,22 +187,10 @@ def train(data_root, output_dir, config, *, dry_run=False, preflight_only=False,
         processor.save_pretrained(final)
         save_provenance(final)
         trainer.save_state()
-        model.eval()
-        inference_probe = {k: v for k, v in probe.items() if k != "labels"}
-        with torch.no_grad():
-            expected = model(**inference_probe).logits[:, -1].float().cpu()
-        # Unload without merging to avoid holding two copies of the base model.
-        base = model.unload()
-        if hasattr(base, "peft_config"):
-            del base.peft_config
-        reloaded = PeftModel.from_pretrained(base, str(final), is_trainable=False).eval()
-        with torch.no_grad():
-            actual = reloaded(**inference_probe).logits[:, -1].float().cpu()
-        passed = torch.allclose(expected, actual, rtol=1e-3, atol=1e-3)
-        run["reload_check"] = {"passed": passed, "max_abs_logit_error": float((expected - actual).abs().max())}
+        model, run["reload_check"] = check_adapter_reload(model, final, probe, accelerator=trainer.accelerator)
         write_json(root / "reload_check.json", run["reload_check"])
-        if not passed:
-            raise ValueError("Adapter save/reload logits differ")
+        if not run["reload_check"]["passed"]:
+            raise ValueError("Adapter save/reload weights or logits differ; see reload_check.json")
         run["status"] = "completed"
         return run
     except BaseException as exc:

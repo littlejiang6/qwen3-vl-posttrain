@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from training.sft_data import SFTCollator, SFTEncoder, audit_lengths
-from training.sft_runtime import gradient_audit, load_sft_config, lora_targets, parameter_scope, trainable_digest
+from training.sft_runtime import check_adapter_reload, gradient_audit, load_sft_config, lora_targets, parameter_scope, trainable_digest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,7 +154,9 @@ class SFTModelTests(unittest.TestCase):
             expected = model(**batch).logits
         final = self.root / "final"
         model.save_pretrained(final)
-        model = PeftModel.from_pretrained(model.unload(), str(final)).eval()
+        model, reload_report = check_adapter_reload(model, final, batch)
+        self.assertTrue(reload_report["passed"])
+        self.assertTrue(reload_report["adapter_weights_match"])
         with torch.no_grad():
             torch.testing.assert_close(expected, model(**batch).logits, rtol=0, atol=0)
         model = PeftModel.from_pretrained(model.unload(), str(self.root / "checkpoint-1"), is_trainable=True)
@@ -163,6 +165,77 @@ class SFTModelTests(unittest.TestCase):
         resumed.train(resume_from_checkpoint=str(self.root / "checkpoint-1"))
         self.assertEqual(resumed.state.global_step, 2)
         self.assertEqual(trainable_digest(model), final_digest)
+
+    @unittest.skipUnless(HAS_PEFT, "Install requirements-sft.txt for BF16 adapter reload checks")
+    def test_bf16_reload_removes_accelerate_autocast_without_relaxing_tolerance(self):
+        import torch
+        from types import MethodType
+        from accelerate.utils import convert_outputs_to_fp32
+        from peft import LoraConfig, TaskType, get_peft_model
+
+        torch.manual_seed(42)
+        base = tiny_model().to(dtype=torch.bfloat16)
+        # Give the tiny model logits comparable in magnitude to a pretrained LM.
+        with torch.no_grad():
+            base.get_output_embeddings().weight.mul_(64)
+        base.requires_grad_(False)
+        model = get_peft_model(base, LoraConfig(task_type=TaskType.CAUSAL_LM,
+            target_modules=lora_targets(base, ["q_proj", "k_proj", "v_proj", "o_proj"]),
+            r=2, lora_alpha=4, lora_dropout=0.05))
+        with torch.no_grad():
+            for name, parameter in model.named_parameters():
+                if ".lora_B." in name:
+                    parameter.normal_(std=0.1)
+        self.assertTrue(all(parameter.dtype == torch.float32 for parameter in model.parameters() if parameter.requires_grad))
+        # Use Accelerate's real wrapper, without changing global Accelerator state.
+        model._original_forward = model.forward
+        autocast_forward = torch.autocast("cpu", dtype=torch.bfloat16)(model.forward.__func__)
+        model.forward = MethodType(convert_outputs_to_fp32(autocast_forward), model)
+        model.eval()
+        batch = SFTCollator(self.encoder)([self.row])
+        inputs = {key: value for key, value in batch.items() if key != "labels"}
+        with torch.no_grad():
+            wrapped = model(**inputs, use_cache=False, logits_to_keep=1).logits[:, -1].float()
+        final = self.root / "bf16_adapter"
+        model.save_pretrained(final)
+        reloaded, report = check_adapter_reload(model, final, batch)
+        with torch.no_grad():
+            plain = reloaded(**inputs, use_cache=False, logits_to_keep=1).logits[:, -1].float()
+        self.assertFalse(torch.allclose(wrapped, plain, rtol=1e-3, atol=1e-3))
+        self.assertTrue(report["passed"])
+        self.assertTrue(report["adapter_weights_match"])
+        self.assertEqual(report["max_abs_logit_error"], 0.0)
+        self.assertEqual((report["rtol"], report["atol"]), (1e-3, 1e-3))
+
+    @unittest.skipUnless(HAS_PEFT, "Install requirements-sft.txt for adapter integrity checks")
+    def test_reload_rejects_changed_adapter_weights_even_when_logits_match(self):
+        import torch
+        from peft import LoraConfig, PeftModel, TaskType, get_peft_model
+
+        base = tiny_model()
+        base.requires_grad_(False)
+        model = get_peft_model(base, LoraConfig(task_type=TaskType.CAUSAL_LM,
+            target_modules=lora_targets(base, ["q_proj", "k_proj", "v_proj", "o_proj"]),
+            r=2, lora_alpha=4, lora_dropout=0))
+        final = self.root / "corrupt_adapter"
+        model.save_pretrained(final)
+        original_load = PeftModel.from_pretrained
+
+        def corrupt(*args, **kwargs):
+            loaded = original_load(*args, **kwargs)
+            with torch.no_grad():
+                for name, parameter in loaded.named_parameters():
+                    if ".lora_A." in name:
+                        parameter.add_(1)
+                        break
+            return loaded
+
+        with patch.object(PeftModel, "from_pretrained", side_effect=corrupt):
+            _, report = check_adapter_reload(model, final, SFTCollator(self.encoder)([self.row]))
+        # B is zero at initialization, so corrupting A leaves the output unchanged.
+        self.assertTrue(report["logits_match"])
+        self.assertFalse(report["adapter_weights_match"])
+        self.assertFalse(report["passed"])
 
 
 if __name__ == "__main__":

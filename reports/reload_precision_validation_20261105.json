@@ -1,0 +1,43 @@
+{
+  "kind": "sft_adapter_reload_precision_validation",
+  "date": "2026-11-05",
+  "cloud_observation": {
+    "three_optimizer_steps_completed": true,
+    "reload_check_passed": false,
+    "max_abs_logit_error": 0.625
+  },
+  "identified_code_issue": "The Trainer model retained Accelerate BF16 autocast and output-conversion wrappers while the freshly reloaded adapter used plain inference",
+  "fix": "Unwrap mixed precision before both inference probes, explicitly disable autocast on both sides, and require identical adapter tensor digests as well as matching finite logits",
+  "rtol_before_and_after": 0.001,
+  "atol_before_and_after": 0.001,
+  "local_reproduction": {
+    "model": "Tiny random Qwen3-VL with a BF16 base and FP32 language attention LoRA; frozen output weights scaled to exercise realistic logit magnitudes",
+    "cpu": {
+      "old_check_passed": false,
+      "old_max_abs_logit_error": 0.0625,
+      "fixed_check_passed": true,
+      "fixed_max_abs_logit_error": 0.0,
+      "adapter_weights_match": true
+    },
+    "cuda": {
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "old_check_passed": false,
+      "old_max_abs_logit_error": 0.046875,
+      "fixed_check_passed": true,
+      "fixed_max_abs_logit_error": 0.0,
+      "adapter_weights_match": true
+    },
+    "logs": ["tmp/repro_reload_precision_cpu.log", "tmp/repro_reload_precision_cuda.log"]
+  },
+  "regression_tests": {
+    "tests_run": 122,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "wall_seconds": 97.047,
+    "log": "tmp/reload_precision_all_tests.log",
+    "includes_bf16_wrapper_regression": true,
+    "includes_rejection_of_changed_adapter_weights_with_identical_logits": true
+  },
+  "pretrained_4b_fix_validated_on_cloud": false
+}
