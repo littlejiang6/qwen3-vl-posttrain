@@ -258,6 +258,21 @@ prepare 检查原预算实验绑定、final 预测完整性、训练 run 摘要�
 
 当前只新增 600 次正常图 validation 生成。run 支持自动续跑；中断后复用同一目录，不重复 prepare。比较输出原题准确率/格式率/证据 F1、全部变体截断率、原题准确率配对区间、修复与新增截断数量，以及 cases.jsonl 成对输出。此探索性验证不自动选模型、不改预先指定的 final_adapter、不把阶段五标记通过；不要按测试集表现筛选 checkpoint。
 
+## 第一轮完整归档与自动总结
+
+完成训练、B0/B1、预算诊断和 checkpoint 诊断后，从包含各目录变量的会话环境运行：
+
+```bash
+source outputs/stage5_round1_session.env
+export EXPORT_DIR="exports/stage5_round1_$(date +%Y%m%d_%H%M%S)"
+python -u scripts/export_round1.py --output-dir "$EXPORT_DIR"
+cat "$EXPORT_DIR/ROUND1_SUMMARY.md"
+```
+
+工具只依赖 Python 标准库，不运行推理，也不修改已有产物。生成中文详细分析、机器可读汇总、逐文件 SHA256 清单及三个包：`round1_reports_and_code.tar.gz`（原始预测、报告、日志、源码、processor 和 checkpoint 元数据）、`round1_adapters_and_checkpoints.tar`（模型/优化器/调度器/RNG 二进制文件）、`round1_datasets.tar.gz`（本轮 SFT 和源发布）。完整 checkpoint 跨前两个包，解压到同一个独立备份目录。打包全部现存历史 smoke/retry 目录，来源摘要不一致或关键文件缺失会在总结末尾明确列出，不补造验收结果。
+
+默认不采集基础模型缓存、Python 环境、Git 数据库或登录凭证；使用白名单生成 `restore_paths.sh` 替代复制可能含密钥的 session.env。基础模型按固定 revision 单独缓存。默认归档保留云端绝对路径，跨机器恢复时仍须遵守既有来源校验。包目录内 `SHA256SUMS` 校验下载文件，`inventory.json` 校验包内原始文件；先验证下载和本地备份，再考虑释放云端空间。若只要报告可加 `--no-archives`，但这不生成完整备份。
+
 ## 本地测试和接口依据
 
 ```bash
