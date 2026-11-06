@@ -220,6 +220,26 @@ python scripts/stage5.py compare \
 
 自动 gate 通过仍需人工查看 loss 曲线、缩放后图片和失败案例；阶段四的 100 条人工核验继续按阶段四报告执行。比较命令的退出码：通过为 0、有效报告但有未通过项为 1、数据/身份错误为 2。未通过或尚未验证时不要进入 RL。
 
+## 截断问题的 validation 诊断
+
+第一轮测试若仅截断率未达标，保留既有测试结果。使用固定 final adapter 在全部 validation 样本上比较 256/512 token，不调整测试协议、提示词或验收阈值：
+
+```bash
+export VAL_DIR="results/validation_budget_$(date +%Y%m%d_%H%M%S)"
+python scripts/validate_generation_budget.py prepare \
+  --data "$SFT_DATA" --training-dir "$TRAIN_DIR" \
+  --protocol "$PROTOCOL" --output-dir "$VAL_DIR"
+python -u scripts/validate_generation_budget.py run --dir "$VAL_DIR" && \
+python scripts/validate_generation_budget.py score --dir "$VAL_DIR"
+cat "$VAL_DIR/report/summary.md"
+```
+
+prepare 验证训练完成、adapter 来源、SFT 与协议数据来源一致，只从 validation 创建输入；`inputs.jsonl` 仅包含 ID、问题和图片路径，真值单独存放。两份配置只有 `max_new_tokens` 不同。所有 validation 原题及反事实变体均参与，当前为 600 条 × 2 个预算，共 1,200 次生成。推理使用独立进程逐个预算运行，自动跳过已成功记录；中断后复用原目录执行 run，再执行 score，不重建 prepare。
+
+report/summary.md 区分原题准确率、原题格式率、原题证据 F1，以及全部变体的截断率和平均输出长度。metrics.json 同时保留全部变体准确率；cases.jsonl 保存截断或答案正确性变化的成对原始输出。统计 256 截断样本在 512 下仍截断、正常结束、正常结束且答案正确且格式合法的数量，正常结束本身不视为解决。评分拒绝缺失或仍失败的样本，保留重试记录并只计算最终成功结果。输入、图片、adapter 或评测代码变动时拒绝继续。
+
+这是 validation 诊断，不自动将阶段五标记完成。后续生成预算或第二轮训练方案在 validation 上决定；若改变正式评测预算，须另建明确标记的新协议并使 B0/B1 使用相同预算，原 256-token 结果保留。
+
 ## 本地测试和接口依据
 
 ```bash
