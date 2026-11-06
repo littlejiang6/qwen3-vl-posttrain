@@ -240,6 +240,24 @@ report/summary.md 区分原题准确率、原题格式率、原题证据 F1，�
 
 这是 validation 诊断，不自动将阶段五标记完成。后续生成预算或第二轮训练方案在 validation 上决定；若改变正式评测预算，须另建明确标记的新协议并使 B0/B1 使用相同预算，原 256-token 结果保留。
 
+## 对比 checkpoint-100 与 final 的 validation 生成
+
+已有上面的预算诊断结果时，使用独立脚本复用 final 的 256-token 原始预测，只新增 checkpoint-100 的推理：
+
+```bash
+export CKPT_VAL_DIR="results/validation_checkpoint100_$(date +%Y%m%d_%H%M%S)"
+python scripts/validate_checkpoint.py prepare \
+  --validation-dir "$VAL_DIR" --training-dir "$TRAIN_DIR" \
+  --output-dir "$CKPT_VAL_DIR"
+python -u scripts/validate_checkpoint.py run --dir "$CKPT_VAL_DIR" && \
+python scripts/validate_checkpoint.py score --dir "$CKPT_VAL_DIR"
+cat "$CKPT_VAL_DIR/report/summary.md"
+```
+
+prepare 检查原预算实验绑定、final 预测完整性、训练 run 摘要、checkpoint 的 global_step=100 与训练来源一致。旧输入、真值、final 预测和 sidecar 按原始字节复制，新配置仅替换 adapter 身份；每次 run/score 验证图片、配置、模型文件和源码。原 `validate_generation_budget.py` 保持不变，避免破坏已有实验的脚本摘要。
+
+当前只新增 600 次正常图 validation 生成。run 支持自动续跑；中断后复用同一目录，不重复 prepare。比较输出原题准确率/格式率/证据 F1、全部变体截断率、原题准确率配对区间、修复与新增截断数量，以及 cases.jsonl 成对输出。此探索性验证不自动选模型、不改预先指定的 final_adapter、不把阶段五标记通过；不要按测试集表现筛选 checkpoint。
+
 ## 本地测试和接口依据
 
 ```bash
