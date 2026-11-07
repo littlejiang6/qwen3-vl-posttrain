@@ -104,7 +104,7 @@ python scripts/stage5.py train \
   --output-dir outputs/qwen3vl4b_sft_lora_v002
 ```
 
-正式训练先对全部 7,200/600 条实际编码预检，再加载权重。默认预先规定选择 1 epoch 的 final adapter；每 100 步和训练结束保存完整 Trainer checkpoint。**每 10 个 optimizer step 评估一次 validation loss**，另外在训练前后评估；约 113 步的一轮训练会在第 0、10、20、…、110、113 步产生验证点。旧版 3,600 条训练数据约 57 步，也会保留 0、10、20、…、50、57 的验证点。smoke 仍每步验证。这里 step 指完成梯度累积后的一次参数更新。需要调整 epoch、学习率或选择其他 checkpoint 时使用 validation，重新建立独立实验配置；不要按测试成绩选 checkpoint。`compare` 默认绑定该次训练的 `final_adapter`。
+正式训练先对全部 7,200/600 条实际编码预检，再加载权重。默认预先规定选择 1 epoch 的 final adapter；每 10 个 optimizer step 和训练结束保存完整 Trainer checkpoint，仅保留最新 3 个，保存新 checkpoint 时自动清理更早的 checkpoint。约 113 步的一轮训练结束后保留 `checkpoint-100`、`checkpoint-110`、`checkpoint-113`，另行导出的 `final_adapter` 不计入这 3 个。**每 10 个 optimizer step 评估一次 validation loss**，另外在训练前后评估；约 113 步的一轮训练会在第 0、10、20、…、110、113 步产生验证点。旧版 3,600 条训练数据约 57 步，也会保留 0、10、20、…、50、57 的验证点。smoke 仍每步验证和保存，同样最多保留 3 个 checkpoint。这里 step 指完成梯度累积后的一次参数更新。需要调整 epoch、学习率或选择其他 checkpoint 时使用 validation，重新建立独立实验配置；不要按测试成绩选 checkpoint。`compare` 默认绑定该次训练的 `final_adapter`。
 
 产物包括：
 

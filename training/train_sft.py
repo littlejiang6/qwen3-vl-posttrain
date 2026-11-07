@@ -147,6 +147,8 @@ def train(data_root, output_dir, config, *, dry_run=False, preflight_only=False,
         if t["gradient_checkpointing"]:
             model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         collator = SFTCollator(encoder)
+
+        #probe是从训练集中取出的一个固定小 batch，经过预处理后放到 GPU 上，用来做模型自检
         probe = {k: v.to("cuda") for k, v in collator(data["train"][:t["micro_batch_size"]]).items()}
         model.train()
         loss = model(**probe).loss
@@ -172,21 +174,31 @@ def train(data_root, output_dir, config, *, dry_run=False, preflight_only=False,
         run["status"] = "training"
         write_json(root / "run.json", run)
         run["initial_validation"] = trainer.evaluate()
-        torch.cuda.reset_peak_memory_stats()
+        torch.cuda.reset_peak_memory_stats()    #这行代码会重置当前 CUDA 设备上，PyTorch 记录的显存峰值统计
         result = trainer.train(resume_from_checkpoint=str(resume_path) if resume_path else None)
+
+        #result.metrics保存训练耗时、吞吐量、训练 loss 等信息的字典。
         run["train_metrics"], run["final_validation"] = result.metrics, trainer.evaluate()
         run["global_step"] = trainer.state.global_step
         run["parameters_updated"] = trainable_digest(model) != initial_digest
         if not run["parameters_updated"]:
             raise ValueError("Training did not update LoRA parameters")
         # Transformers 5.3 saves the final step even if it is off save_steps.
+        #最后一个训练步对应的 checkpoint 中，是否存在优化器状态文件 optimizer.pt。不存在就报错
         if not (root / f"checkpoint-{trainer.state.global_step}" / "optimizer.pt").is_file():
             raise ValueError("Trainer did not save a resumable final checkpoint")
+
         final = root / "final_adapter"
+
+        #这句会把训练好的 LoRA 适配器权重和配置保存到 final 目录，方便以后重新加载使用
+        #safe_serialization=True表示使用 .safetensors 格式保存权重。这个选项控制文件格式，权重数值及其 dtype 按现有张量保存
         model.save_pretrained(final, safe_serialization=True)
-        processor.save_pretrained(final)
-        save_provenance(final)
-        trainer.save_state()
+        processor.save_pretrained(final)    #会把配套的分词器、图像预处理等配置也保存进去
+        save_provenance(final)  #save_provenance(final) 会保存“这个适配器是怎么得到的”
+        trainer.save_state()    #会把 trainer.state 保存成 JSON 文件。它保存到 root 下
+        #trainer.save_state() 只写入训练器状态 JSON
+
+        #trainer.accelerator这是 Trainer 内部创建的 Accelerator 实例，用来协调设备放置、混合精度、多卡训练、反向传播等操作
         model, run["reload_check"] = check_adapter_reload(model, final, probe, accelerator=trainer.accelerator)
         write_json(root / "reload_check.json", run["reload_check"])
         if not run["reload_check"]["passed"]:

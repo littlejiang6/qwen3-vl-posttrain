@@ -151,6 +151,8 @@ def gradient_audit(model):
     #nonzero_lora_gradients	梯度范数大于零的参数张量数量，不是非零标量元素的数量
     #parameters	所有可训练参数的名称及梯度范数，包括范数为零的参数
 
+#这个方法用于验证已经保存到磁盘的 LoRA 适配器，重新加载后是否与内存中的训练结果一致
+#为了确认最终保存的 LoRA 文件，能够正确还原训练结果
 def check_adapter_reload(model, adapter_dir, probe, *, accelerator=None):
     """Compare adapter weights and logits using the same inference precision."""
     import torch
@@ -160,9 +162,15 @@ def check_adapter_reload(model, adapter_dir, probe, *, accelerator=None):
     # Trainer/Accelerate leaves a BF16 autocast wrapper on the original model.
     # A freshly loaded PeftModel has no wrapper; remove it before comparing.
     if accelerator is None:
+
+        #如果调用方没有提供 Accelerator 对象，就直接使用 Accelerate 的工具函数来移除模型包装
+        #包装主要是两类，第一类是并行训练的外壳，第二类是 Accelerate 添加到 forward 上的混合精度包装
         model = extract_model_from_parallel(model, keep_fp32_wrapper=False)
     else:
+        #调用accelerator的方法移除包装，作用一样
         model = accelerator.unwrap_model(model, keep_fp32_wrapper=False)
+    #目的是为了让保存前和重新加载后的模型，在相同的计算条件下比较输出
+
     model.eval()
     inputs = {key: value for key, value in probe.items() if key != "labels"}
 
@@ -198,7 +206,7 @@ def check_adapter_reload(model, adapter_dir, probe, *, accelerator=None):
         "adapter_state_sha256_after": after,
         "max_abs_logit_error": float((expected - actual).abs().max()) if finite else None,
         "finite_logits": finite, "rtol": 1e-3, "atol": 1e-3, "autocast_enabled": False}
-
+#返回重新加载后的模型和检查报告
 
 def source_hashes():
     paths = list((PROJECT_ROOT / "training").glob("sft*.py")) + [PROJECT_ROOT / "training/train_sft.py", PROJECT_ROOT / "evaluation/inference_engine.py"]
