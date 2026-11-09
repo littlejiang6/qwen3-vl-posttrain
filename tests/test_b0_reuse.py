@@ -69,7 +69,7 @@ class ReuseTests(unittest.TestCase):
 
     def test_completed_reviews_are_preserved(self):
         import csv
-        review = self.root / "review.csv"
+        review = self.root / "b1_review_filled.csv"
         sample = read_jsonl(self.source / "image/predictions.jsonl", "source")[0]["sample_id"]
         with review.open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=["sample_id", "reviewed", "reviewer", "error_types", "notes"])

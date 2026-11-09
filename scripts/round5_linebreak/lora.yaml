@@ -1,0 +1,45 @@
+model:
+  name_or_path: Qwen/Qwen3-VL-4B-Instruct
+  revision: ebb281ec70b05090aa6165b016eac8ec08e71b17
+  dtype: bfloat16
+  attn_implementation: sdpa
+  trust_remote_code: false
+  local_files_only: false
+  cache_dir: null
+  max_memory: null
+  offload_folder: null
+training:
+  seed: 42
+  learning_rate: 5.0e-05
+  epochs: 1
+  micro_batch_size: 1
+  effective_batch_size: 64
+  max_total_tokens: 4096
+  target_max_tokens: 512
+  overlength_policy: error
+  gradient_checkpointing: true
+  max_grad_norm: 1.0
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  logging_steps: 1
+  eval_steps: 10
+  save_steps: 100
+  save_total_limit: 3
+  max_steps: -1
+  train_max_groups: null
+  validation_max_groups: null
+lora:
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  r: 16
+  alpha: 32
+  dropout: 0.05
+tracking:
+  mode: online
+  project: evigrpo-vl
+  workspace: null
+  experiment_name: null
+inference_config: configs/inference/base.yaml

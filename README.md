@@ -26,11 +26,25 @@ reports/        阶段总结、数据报告与实验分析
 
 ## 当前状态
 
-阶段 5 的 SFT 代码已实现：程序验证轨迹、assistant-only 图文监督、LLM-only LoRA、梯度/长度审计、JSONL 原始指标与 SwanLab 实时曲线、保存重载与续训，以及同一协议的 B0/B1 适配器评测和成对验收。正式配置每 10 步验证，训练前后另行验证；云端安装 SFT 依赖后执行 `swanlab login` 即可启用默认在线实验。正式训练在 Linux CUDA 云服务器执行；本地随机小模型检查不代表 4B 效果。完整命令见 [阶段五 SFT 操作说明](docs/stage5_sft.md)，本地记录见 [阶段五总结](reports/stage5_summary.md)。
+更新于 2026-11-09。**阶段五的五轮独立 LoRA SFT 实验已完成并归档，正式效果验收未通过。** 当前进入阶段六的 CPU 离线奖励验证准备，正式 GRPO 尚未启动。完整结果、失败分析和收尾决定见 [阶段五总报告](reports/stage5_sft_final_report.md)。
+
+五轮均从固定 revision `ebb281ec70b05090aa6165b016eac8ec08e71b17` 的 Qwen3-VL-4B-Instruct 新建语言侧 LoRA，冻结视觉侧；每轮训练 7,200 条、1 epoch，约 113 次更新。依次对照标准轨迹、缩短计数分析、单对象换色、证据按类排序、类别换行。
+
+| 已实测结果 | 数值与口径 |
+|---|---|
+| B0 → 第一轮正式正常图原题准确率 | 390/600 → 456/600，65% → 76% |
+| 第一轮 → 第二轮正式截断 | 36/1,800 → 19/1,800，门槛最多 18 条 |
+| 第五轮 validation 原题准确率 | 167/200，低于候选初筛线 168/200 |
+| 第五轮计数原题答案与证据同时正确 | 31/50，第二轮 29/50、第四轮 31/50 |
+| 第五轮全变体截断 | 1/600 |
+
+第一轮保留为正式 SFT 基线，第二轮保留为紧凑写法对照，第三至第五轮记录 validation 结果。下一步在训练切分构造漏列、多列、重复 ID 和小计不一致等回答，检验答案、证据完整性及按所列对象复算的奖励排序。正式 RL 起点仍按既定协议验收。第五轮详细评分与离线核验汇总已随仓库归档，模型、图片、完整预测和云端压缩包存放于本地或云端实验目录。[第五轮评分](reports/stage5_round5_results.md) · [离线核验汇总](reports/stage5_offline_reward_audit.json)
+
+SFT 已实现程序验证轨迹、assistant-only 图文监督、LLM-only LoRA、梯度/长度审计、JSONL 与 SwanLab 指标、保存重载与续训，以及同协议 B0/B1 评测和成对验收。操作命令见 [阶段五 SFT 指南](docs/stage5_sft.md)，代码实现历史见 [阶段五实现记录](reports/stage5_summary.md)。
 
 当前 SFT 数据为 `datasets/generated/stage5_sft_v002`：训练轨迹已从 3,600 条扩到 **7,200 条（2,400 个反事实组）**，验证集仍为 600 条，五个测试集合计仍为 1,800 条。旧题目与图片保留，只追加训练组；生成配置见 [stage3_train7200.yaml](configs/data/stage3_train7200.yaml)，复核记录见 [训练集扩容报告](reports/training_expansion_v002.md)。新轨迹引用 `datasets/generated/stage3_train7200_v002` 中的图片，上传云端时需要一并保留。
 
-阶段 4 的评测代码已实现：冻结测试协议、正常图/无图/随机图对照、准确率/证据/反事实指标、组级置信区间和分层报告、效率/截断统计、人工核验入口。真实 B0 与至少 100 条人工核验待云端执行，操作命令及指标口径见 [阶段四评测说明](docs/stage4_evaluation.md)，本地实现记录见 [阶段四总结](reports/stage4_summary.md)。
+阶段四已完成真实 B0，以及第一轮 B1 的正常图、纯文字和随机图对照。第一轮 100 条已填核验中，6 条由用户核验、94 条由 Codex 辅助核验，核验来源按实际记录解释。评测支持冻结协议、答案/证据/反事实指标、组级置信区间、分层报告与效率/截断统计。操作命令见 [阶段四评测说明](docs/stage4_evaluation.md)，云端结果见 [第一轮完整复盘](reports/stage5_round1_diagnostic_retrospective.md)。
 
 阶段 3 的 CPU 数据链路已实现：四个任务族、难度 1–5、组级切分、四种源外测试、文本先验诊断和质量报告。默认发布为 2,000 道原题及其两个反事实，共 6,000 条图片记录。真实模型的有图/text-only 对照需要在有模型权重的环境运行，完成后才能确认视觉依赖验收。阶段 2 的原入口和数据格式继续可用。
 
@@ -113,7 +127,7 @@ python -m unittest discover -s tests -v
 python -m pip install -r requirements.txt
 ```
 
-当前依赖固定为 PyTorch 2.10.0、Transformers 5.3.0 和 Accelerate 1.13.0；已核验本地 AutoModel 映射为 `Qwen3VLForConditionalGeneration`。GPU 训练/正式推理建议使用 Linux CUDA 环境。完整 4B 预训练权重的基线评测仍需在目标机器完成，正式评测前将 `model.revision` 从 `main` 改为已验收的 Hugging Face commit，并生成 `requirements-lock.txt`。
+当前依赖固定为 PyTorch 2.10.0、Transformers 5.3.0 和 Accelerate 1.13.0；已核验本地 AutoModel 映射为 `Qwen3VLForConditionalGeneration`。正式 4B 基线与五轮 SFT 已在 Linux CUDA 环境执行。复现实验使用固定 revision `ebb281ec70b05090aa6165b016eac8ec08e71b17`，并核对各轮配置与环境快照。
 
 默认图片预算为 262,144–1,048,576 像素，对应约 256–1024 个视觉 token；这是面积而非边长，Qwen3-VL 按 `16 × 2 = 32` 像素单元处理图片。程序直接设置实际 image processor 的 `size`，在生成前校验图像 patch、网格与视觉占位 token 一致性。推理结果包含实际 `visual_tokens`、`image_grid_thw`、`processed_image_sizes`；运行快照记录 processor/tokenizer 类型、有效图片预算和模板哈希。抽查缩放后的数字、ID 和细线，不能只看原图。
 

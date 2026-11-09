@@ -143,7 +143,7 @@ python scripts/stage4.py score \
 python scripts/stage4.py score \
   --protocol results/stage4_protocol_v001/protocol.json \
   --predictions-dir results/b0_base_model \
-  --reviews results/b0_base_model/report_v001/review.csv \
+  --reviews results/b0_base_model/report_v001/b1_review_filled.csv \
   --output-dir results/b0_base_model/report_reviewed_v001
 ```
 

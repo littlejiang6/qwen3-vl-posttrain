@@ -1,0 +1,65 @@
+{
+  "archive_sha256": "ef11ff08a25fa89fbd8b440103975df690dd7e01ece178996dd2a410d06fab37",
+  "crop_id_forms": {
+    "完整编号": 19,
+    "前置数字0": 21,
+    "仅数字": 8
+  },
+  "comparisons": {
+    "所选图形可复算出答案": {
+      "pairs": 24,
+      "questions": 15,
+      "groups": 11,
+      "rankings": [
+        {
+          "平": 24
+        },
+        {
+          "升": 21,
+          "降": 1,
+          "平": 2
+        },
+        {
+          "升": 21,
+          "降": 1,
+          "平": 2
+        }
+      ]
+    },
+    "证据与小计均正确": {
+      "pairs": 34,
+      "questions": 20,
+      "groups": 12,
+      "rankings": [
+        {
+          "平": 34
+        },
+        {
+          "升": 34
+        },
+        {
+          "升": 34
+        }
+      ]
+    }
+  },
+  "rewards": [
+    "A",
+    "A+0.30*evidence_F1",
+    "A+0.30*evidence_F1+0.10*correct_subtotals"
+  ],
+  "reversals": [
+    {
+      "sample_id": "s3_75300d25111e2e67_relevant",
+      "group": "s3_75300d25111e2e67",
+      "criterion": "所选图形可复算出答案",
+      "preferred": "round2",
+      "other": "round4",
+      "reward_difference": [
+        0,
+        -0.025,
+        -0.025
+      ]
+    }
+  ]
+}

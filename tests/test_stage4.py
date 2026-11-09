@@ -240,7 +240,7 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(report["conditions"]["image"]["efficiency"]["allocated_gpu_hours"], 15 / 3600)
         self.assertEqual(report["conditions"]["image"]["efficiency"]["output_tokens_per_second"], 5)
         self.assertTrue((report_dir / "examples/index.html").is_file())
-        self.assertTrue((report_dir / "review.csv").is_file())
+        self.assertTrue((report_dir / "b1_review_filled.csv").is_file())
         with self.assertRaises(FileExistsError):
             write_report(self.protocol, predictions_root, report_dir)
 
@@ -266,7 +266,7 @@ class ProtocolTests(unittest.TestCase):
             write_report(self.protocol, output, self.root / "bad_report")
 
     def test_invalid_manual_review_is_rejected(self):
-        path = self.root / "review.csv"
+        path = self.root / "b1_review_filled.csv"
         write_csv(path, [{"sample_id": "g_original", "reviewed": "true", "reviewer": "", "error_types": "visual_reading"}],
                   ("sample_id", "reviewed", "reviewer", "error_types"))
         with self.assertRaisesRegex(ValueError, "reviewer"):
@@ -296,7 +296,7 @@ class ProtocolTests(unittest.TestCase):
         first_report = self.root / "before_review"
         write_report(protocol, output, first_report)
         import csv
-        with (first_report / "review.csv").open(encoding="utf-8-sig", newline="") as handle:
+        with (first_report / "b1_review_filled.csv").open(encoding="utf-8-sig", newline="") as handle:
             reviews = list(csv.DictReader(handle))
         self.assertEqual(len(reviews), 100)
         for review in reviews:

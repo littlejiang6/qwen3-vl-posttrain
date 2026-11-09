@@ -292,7 +292,7 @@ def write_report(protocol_path, predictions_dir, output_dir, *, reviews_path=Non
     review_rows = [{"sample_id": row["sample_id"], "split": row["split"], "task_family": row["task_family"],
                     "difficulty": row["difficulty"], "gold_answer": row["gold_answer"],
                     "reviewed": "", "reviewer": "", "error_types": "", "notes": ""} for row in selected]
-    write_csv(root / "review.csv", review_rows, ("sample_id", "split", "task_family", "difficulty", "gold_answer", "reviewed", "reviewer", "error_types", "notes"))
+    write_csv(root / "b1_review_filled.csv", review_rows, ("sample_id", "split", "task_family", "difficulty", "gold_answer", "reviewed", "reviewer", "error_types", "notes"))
     examples = root / "examples"
     examples.mkdir()
     cards = []

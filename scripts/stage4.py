@@ -31,7 +31,7 @@ def main(argv=None):
     score.add_argument("--protocol", type=Path, required=True)
     score.add_argument("--predictions-dir", type=Path, required=True)
     score.add_argument("--output-dir", type=Path, required=True)
-    score.add_argument("--reviews", type=Path, help="Completed review.csv from an earlier report")
+    score.add_argument("--reviews", type=Path, help="Completed b1_review_filled.csv from an earlier report")
     score.add_argument("--allow-incomplete", action="store_true", help="Allow entire control runs to be absent; label them pending")
     args = parser.parse_args(argv)
     try:

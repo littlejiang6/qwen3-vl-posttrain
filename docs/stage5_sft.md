@@ -1,5 +1,7 @@
 # 阶段五：Qwen3-VL LoRA SFT 冷启动
 
+截至 2026-11-09，五轮独立 LoRA 训练及对应诊断已完成，阶段五实验收尾。正式验收未通过，后续先开展阶段六 CPU 离线奖励验证。各轮结果、模型保留用途与下一步见 [阶段五总报告](../reports/stage5_sft_final_report.md)，第五轮明细见 [validation 评分](../reports/stage5_round5_results.md)。下文保留训练与复现实验的操作流程。
+
 本阶段交付可运行代码、配置与检查入口。真实 4B 权重的训练、显存/吞吐测量和 B0/B1 效果验收由 Linux CUDA 云服务器完成。本地随机小模型测试只验证接口和参数更新，不代表 4B 模型成绩。
 
 ## 环境与配置
@@ -176,7 +178,7 @@ python scripts/reuse_stage4_b0.py \
   --old-protocol results/stage4_protocol_v001/protocol.json \
   --protocol "$PROTOCOL" \
   --predictions-dir results/b0_base_model \
-  --reviews results/b0_base_model/report_v001/review.csv \
+  --reviews results/b0_base_model/report_v001/b1_review_filled.csv \
   --output-dir results/b0_reused_round1
 ```
 
