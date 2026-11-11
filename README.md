@@ -26,7 +26,7 @@ reports/        阶段总结、数据报告与实验分析
 
 ## 当前状态
 
-更新于 2026-11-09。**阶段五的五轮独立 LoRA SFT 实验已完成并归档，正式效果验收未通过。** 当前进入阶段六的 CPU 离线奖励验证准备，正式 GRPO 尚未启动。完整结果、失败分析和收尾决定见 [阶段五总报告](reports/stage5_sft_final_report.md)。
+更新于 2026-11-11。**阶段六已完成五项奖励的 CPU 离线验收。** 7,200 条标准回答全部取得 M2 满分，6,912 条构造回答通过正误排序及投机对照，并回放了 450 条真实 SFT 回答。阶段五的五轮 LoRA 实验已归档，正式效果验收未通过，正式 GRPO 起点待定。[阶段六报告与复现命令](reports/stage6_reward_report.md) · [阶段五总报告](reports/stage5_sft_final_report.md)
 
 五轮均从固定 revision `ebb281ec70b05090aa6165b016eac8ec08e71b17` 的 Qwen3-VL-4B-Instruct 新建语言侧 LoRA，冻结视觉侧；每轮训练 7,200 条、1 epoch，约 113 次更新。依次对照标准轨迹、缩短计数分析、单对象换色、证据按类排序、类别换行。
 
@@ -38,7 +38,7 @@ reports/        阶段总结、数据报告与实验分析
 | 第五轮计数原题答案与证据同时正确 | 31/50，第二轮 29/50、第四轮 31/50 |
 | 第五轮全变体截断 | 1/600 |
 
-第一轮保留为正式 SFT 基线，第二轮保留为紧凑写法对照，第三至第五轮记录 validation 结果。下一步在训练切分构造漏列、多列、重复 ID 和小计不一致等回答，检验答案、证据完整性及按所列对象复算的奖励排序。正式 RL 起点仍按既定协议验收。第五轮详细评分与离线核验汇总已随仓库归档，模型、图片、完整预测和云端压缩包存放于本地或云端实验目录。[第五轮评分](reports/stage5_round5_results.md) · [离线核验汇总](reports/stage5_offline_reward_audit.json)
+第一轮保留为正式 SFT 基线，第二轮保留为紧凑写法对照，第三至第五轮记录 validation 结果。阶段六已验证漏列、多列、重复 ID、等差漏报和书面小计矛盾。逐类小计支持性和证据完整性单独记录。第五轮详细评分与离线核验汇总已随仓库归档，模型、图片、完整预测和云端压缩包存放于本地或云端实验目录。[第五轮评分](reports/stage5_round5_results.md) · [阶段六评分汇总](reports/stage6_reward_validation.json)
 
 SFT 已实现程序验证轨迹、assistant-only 图文监督、LLM-only LoRA、梯度/长度审计、JSONL 与 SwanLab 指标、保存重载与续训，以及同协议 B0/B1 评测和成对验收。操作命令见 [阶段五 SFT 指南](docs/stage5_sft.md)，代码实现历史见 [阶段五实现记录](reports/stage5_summary.md)。
 

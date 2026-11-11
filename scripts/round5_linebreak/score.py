@@ -4,12 +4,11 @@ import argparse
 import copy
 import json
 import re
-import unicodedata
 from pathlib import Path
 
-from data_engine.config import COLOR_NAMES, SHAPE_NAMES
 from data_engine.stage3.program import execute
 from evaluation.adapters import adapter_identity
+from evaluation.count_evidence import count_terms, reported_subtotals
 from evaluation.record_baseline import read_jsonl, sha256_file
 from evaluation.stage4_report import evaluate_rows, validate_predictions
 
@@ -92,17 +91,9 @@ def count_detail(record, source):
     scene = source["scene_graph"]
     program = scene["program"]
     nodes = [program] if program["op"] == "count" else [program["left"], program["right"]]
-    terms = []
-    for node in nodes:
-        value, ids = execute(scene, node)
-        terms.append(dict(category=COLOR_NAMES[node["color"]] + SHAPE_NAMES[node["shape"]],
-                          subtotal=int(value), ids=[oid for oid in ids if oid != node.get("region")]))
+    terms = count_terms(scene)
     parsed = record["parsed"]
-    analysis = unicodedata.normalize("NFKC", parsed["analysis"])
-    reported = []
-    for term in terms:
-        matches = re.findall(re.escape(term["category"]) + r"\s*(?:有|为|共|为数)?\s*(\d+)\s*个", analysis)
-        reported.append(int(matches[0]) if len(matches) == 1 else None)
+    reported = reported_subtotals(parsed["analysis"], terms)
     selected = set(parsed["evidence"])
     filtered = dict(scene, objects=[o for o in scene["objects"] if o["kind"] != "shape" or o["id"] in selected])
     selected_answer = execute(filtered)[0] if filtered["objects"] else "0"
