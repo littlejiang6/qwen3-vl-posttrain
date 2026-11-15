@@ -93,6 +93,18 @@ class ComponentTests(unittest.TestCase):
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_separator_only_evidence_receives_partial_format_reward(self):
+        row = manifest()[0]
+        text = "<evidence>,，;；、</evidence><analysis>Count.</analysis><answer>3</answer>"
+        for truncated, expected_answer in ((False, 1), (True, 0)):
+            with self.subTest(truncated=truncated):
+                score = score_completion(row, text, token_length=32, truncated=truncated)
+                self.assertFalse(score["format_valid"])
+                self.assertEqual(score["errors"], ["empty_evidence"])
+                self.assertEqual(score["format_reward"], 0.5)
+                self.assertEqual(score["evidence_reward"], 0)
+                self.assertEqual(score["answer_reward"], expected_answer)
+
     def test_answer_scope_missing_duplicate_nested_outside_and_truncation(self):
         row = manifest()[0]
         def score(text, truncated=False):

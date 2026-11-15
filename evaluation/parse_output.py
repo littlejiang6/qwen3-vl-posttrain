@@ -135,7 +135,7 @@ def parse_output(response: str) -> dict[str, Any]:
         ]
         if len(result["evidence"]) != len(set(result["evidence"])):
             errors.append("duplicate_evidence")
-    elif "evidence" in contents:
+    if "evidence" in contents and not result["evidence"]:
         errors.append("empty_evidence")
 
     result["analysis"] = contents.get("analysis", "")

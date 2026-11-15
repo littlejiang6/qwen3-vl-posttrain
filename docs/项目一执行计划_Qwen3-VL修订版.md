@@ -4,6 +4,8 @@
 
 > 修订日期：2026-10-29。主模型暂定 `Qwen/Qwen3-VL-4B-Instruct`，2B 为低成本调试备选。文中超参数是待实测起点，本文件不表示模型训练和代码迁移已经完成。
 
+> RL 框架修订于 2026-11-13：阶段 7–9 优先使用 **verl**，由框架承担在线训练、rollout、优势计算、权重同步与 checkpoint 管理；项目侧实现数据适配、可验证奖励、反事实配对与课程策略。首选 `verl + FSDP2 + vLLM + LLM LoRA`，具体版本与组合需通过阶段 7 验收。阶段六离线奖励已完成，verl 接入尚未实施；阶段五正式验收未通过，正式 RL 仍未启动。
+
 ## 本次修改概览
 
 保留可验证数据、SFT、GRPO、证据奖励、反事实与源外评测的研究主线，修改以下内容：
@@ -15,8 +17,8 @@
 |阶段 2–3|复用数据引擎，增加缩放可读性、可见对象 ID 和组级切分检查|
 |阶段 4|重新运行 Qwen3-VL B0，不复用旧模型结果|
 |阶段 5|LLM LoRA 起步；明确主 merger、DeepStack merger 的训练范围；联合统计图文长度|
-|阶段 6–8|明确输出协议；验证多模态 RL、成对奖励与权重同步；统一奖励对照|
-|阶段 9–10|根据新模型校准训练难度，区分课程采样与 DAPO|
+|阶段 6–8|复用已验收奖励，以 verl 实现 GRPO；增加数据/奖励适配、反事实批级配对与权重同步验收|
+|阶段 9–10|复用 verl DAPO recipe，课程策略通过采样扩展接入；保持奖励、算力和评测对照一致|
 |日历与算力|增加迁移复验，改用实测吞吐预算|
 |附录|补充当前仓库迁移清单及官方来源|
 
@@ -38,7 +40,7 @@
 
 3. 先通过 SFT 教会模型稳定输出答案、证据和推理格式；
 
-4. 再通过 GRPO/DAPO 在线强化学习更新模型；
+4. 再以 **verl** 实现 GRPO/DAPO 在线强化学习，更新模型；
 
 5. 比较仅答案奖励、证据奖励、反事实奖励和动态课程采样；
 
@@ -145,9 +147,9 @@
 |阶段 4|建立评测系统和原始基线|2–4 天|
 |阶段 5|SFT 冷启动训练|5–7 天|
 |阶段 6|奖励函数离线验证|3–5 天|
-|阶段 7|Answer-only GRPO 基线|5–7 天|
-|阶段 8|Evidence 与 Counterfactual GRPO|7–10 天|
-|阶段 9|DAPO 和动态课程采样|5–7 天|
+|阶段 7|verl 接入与 Answer-only GRPO 基线|5–7 天|
+|阶段 8|基于 verl 的 Evidence 与 Counterfactual GRPO|7–10 天|
+|阶段 9|verl DAPO 与自定义动态课程采样|5–7 天|
 |阶段 10|消融、外部评测和统计分析|7–10 天|
 |阶段 11|报告、仓库和面试材料|5–7 天|
 
@@ -167,8 +169,7 @@
 evigrpo-vl/
 ├── configs/
 │   ├── sft/
-│   ├── grpo/
-│   ├── dapo/
+│   ├── verl/             # GRPO、DAPO、奖励开关和课程配置
 │   └── deepspeed/
 ├── data_engine/
 │   ├── scene_graph/
@@ -188,9 +189,10 @@ evigrpo-vl/
 │   └── length_reward.py
 ├── training/
 │   ├── train_sft.py
-│   ├── train_grpo.py
-│   ├── train_dapo.py
-│   └── curriculum_sampler.py
+│   └── verl/             # 框架扩展；训练主循环复用 verl
+│       ├── reward_adapter.py
+│       ├── pair_reward.py
+│       └── curriculum_sampler.py
 ├── evaluation/
 │   ├── run_inference.py
 │   ├── evaluate_accuracy.py
@@ -199,13 +201,15 @@ evigrpo-vl/
 │   └── bootstrap_ci.py
 ├── tests/
 ├── scripts/
+│   ├── prepare_verl_data.py
+│   └── run_verl.sh
 ├── reports/
 ├── requirements.txt
 ├── README.md
 └── CHANGELOG.md
 ```
 
-该结构与原方案要求的“数据生成器—奖励函数—训练—评测—报告”模块划分一致。
+该结构是后续目标结构，与原方案要求的“数据生成器—奖励函数—训练—评测—报告”模块划分一致。RL 优先使用 verl 官方入口，启动脚本只组织配置与环境；反事实或课程扩展需要时才增加薄的 trainer 扩展入口，不另写 GRPO/DAPO 优化循环。现有 `rewards/scoring.py` 继续作为奖励口径来源，上述 verl 文件尚待实现。
 
 ## 0.2 建立 Python 环境
 
@@ -216,17 +220,18 @@ conda create -n evigrpo python=3.11
 conda activate evigrpo
 ```
 
-按阶段安装以下组件；DeepSpeed、vLLM 等在需要时单独验证：
+按阶段安装以下组件；RL 使用独立 Linux CUDA 环境，依照锁定的 verl 版本安装训练和 rollout 依赖：
 
 ```text
 PyTorch
 Transformers
-TRL
 PEFT
 Accelerate
 Datasets
-DeepSpeed
+verl（RL）
+Ray（verl 调度）
 vLLM
+FSDP/FSDP2（PyTorch 训练后端）
 Pillow
 Matplotlib
 OpenCV
@@ -240,9 +245,10 @@ W&B 或 TensorBoard
 不要盲目安装最新版，也不要把旧环境能 import 当作模型已经兼容。
 
 - 验证 `Qwen3VLForConditionalGeneration` 和 `AutoProcessor` 能从同一 revision 加载 4B 权重，不能误用 MoE 架构。[官方 config](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/blob/main/config.json)
-- 仓库现有 PyTorch 2.10.0、Transformers 5.3.0、Accelerate 1.13.0 仅作为候选环境；重新做 Qwen3-VL 前向、生成、反向、保存/重载检查，未测的 TRL/PEFT/vLLM 不写成已兼容。
-- 先用 Transformers 生成跑通闭环，再接 vLLM。训练与 rollout 可分别锁依赖，但权重、模板与图片预处理须保持一致。
-- 先用 SDPA，FlashAttention、DeepSpeed/FSDP 等加速选项逐项验证。
+- 仓库现有 PyTorch 2.10.0、Transformers 5.3.0、Accelerate 1.13.0 仅作为候选环境；重新做 Qwen3-VL 前向、生成、反向、保存/重载检查，未测的 verl/PEFT/vLLM 组合不写成已兼容。阶段五 SFT 环境独立保留，不能直接叠装 RL 依赖。
+- 先用 Transformers 验证原始推理与 SFT 链路；RL 从 verl 官方 Qwen3-VL 示例适配，以 vLLM 为首选 rollout 后端。actor、reference 和 rollout 的权重、模板与图片预处理须保持一致。
+- SFT 先用 SDPA；RL 按 verl 已验证示例选择注意力实现和 FSDP2/FSDP，其他加速选项逐项验证。DeepSpeed、TRL 不作为本项目 RL 主线依赖。
+- 锁定 verl release/commit、PyTorch/CUDA、Transformers、PEFT、vLLM、Ray、注意力依赖及镜像 digest；driver 与 Ray workers 使用一致且可导入项目奖励模块的环境。官方示例只是适配起点，不能照搬其 GPU 数、batch 和长度预算。
 
 第一次环境跑通后立即锁定：
 
@@ -258,6 +264,8 @@ pip --version
 nvidia-smi
 nvcc --version
 ```
+
+RL 单独保存环境锁文件；正式训练前归档完整解析后的 verl 配置、CLI overrides 与上游示例 commit，避免上游默认值变化影响对照实验。
 
 ## 0.3 建立配置管理
 
@@ -1325,6 +1333,16 @@ else:
 
 原方案将奖励投机列为最大研究风险，要求随机化对象编号、限制证据数量并加入负对照测试。
 
+## 6.8 将离线奖励接入 verl
+
+已完成的 CPU 奖励以 [阶段六报告](../reports/stage6_reward_report.md) 和 `rewards/scoring.py` 为准。后续 `training/verl/reward_adapter.py` 只转换接口、提取 completion 与元数据，再调用现有评分逻辑；不复制一套答案、证据或长度规则。
+
+- B3/B4/M1 可通过 verl 的自定义奖励入口接入。官方单样本回调形如 `compute_score(data_source, solution_str, ground_truth, extra_info)`；适配层需额外从 rollout 取得有效回答长度、结束原因和身份信息。字段未透传时补充框架扩展，不能猜测截断状态。[官方奖励接口](https://verl.readthedocs.io/en/latest/preparation/reward_function.html)
+- `sample_id`、`counterfactual_group`、`variant`、`parent_sample_id`、`split`、`task_family` 和真值来自版本固定的 manifest。只解码有效 response，不包含 prompt、padding 或额外 EOS；token 长度与阶段六的正文口径核对。奖励只进入有效 response 的奖励位置，padding 和 prompt 不得受奖。
+- B3 只返回答案优化分；格式、证据等可作为诊断输出。B4/M1/M2 按既有 `WEIGHTS` 启用项加权，逐项保存分数。KL 交给 verl 的训练配置处理，不能混入项目任务奖励后又重复扣减。
+- M2 需要完整原图/变体回答，必须使用 8.4 的批级配对扩展。普通逐条回调或默认流式 reward loop 不具备跨样本配对保证，不能直接用其计算反事实奖励。[官方 reward loop](https://verl.readthedocs.io/en/latest/advance/reward_loop.html)
+- 用阶段六受控回答和阶段五归档回答比较离线与适配后评分：解析结果、子奖励、总分、长度与截断标记逐条一致；重排、分片、重复或缺失变体的检查符合预期。此项是新增接入验收，不改写已完成的离线验收状态。
+
 ## 阶段验收标准
 
 - 每个奖励函数均有独立单元测试；
@@ -1334,10 +1352,11 @@ else:
 - 奖励计算速度足够快；
 - 同一输入重复计算得到相同结果；
 - 每个子奖励可以单独记录。
+- 进入在线 RL 前，verl 奖励适配回放与阶段六评分一致。
 
 ---
 
-# 阶段 7：Answer-only GRPO 基线
+# 阶段 7：verl 接入与 Answer-only GRPO 基线
 
 ## 阶段目标
 
@@ -1346,6 +1365,67 @@ else:
 B3 严格只用 Answer Reward，格式只记录不奖励；B4 增加公共的格式/软长度项。所有方法使用相同生成长度上限和解析规则。
 
 此阶段暂不加 Evidence / Counterfactual。
+
+## 7.0 框架分工与接入顺序
+
+首选 **verl + FSDP2 + vLLM + LLM LoRA**；FSDP 仅在锁定版本的兼容性验证需要时作为备选。GRPO 使用 verl 的 `algorithm.adv_estimator=grpo`，不配置独立 critic。官方 `main_ppo` 入口也可执行 GRPO，入口和 `ppo_*` 配置名不代表本实验改成 PPO。[官方 GRPO 说明](https://verl.readthedocs.io/en/latest/algo/grpo.html)
+
+|能力|由 verl 复用|项目侧需要实现/验收|
+|---|---|---|
+|在线更新|actor/reference、GRPO 优势、policy loss、KL、分布式反向|冻结范围、LoRA 目标模块与梯度检查|
+|rollout|vLLM 调度、多回答采样、actor 权重同步|图文对齐、回答身份、模板/processor 一致性|
+|任务奖励|自定义奖励扩展入口|复用 `rewards/scoring.py`，保存子分与回放对照|
+|反事实|复用生成和更新链路|完整组采样、跨分片汇总、配对分回写|
+|课程/DAPO|DAPO recipe、可扩展数据加载链路|课程状态、组级采样、M2 配对和过滤顺序|
+|运行管理|框架日志、checkpoint 保存/恢复|完整运行清单、预算统计、评测导出与项目状态恢复|
+
+以 [官方 Qwen3-VL GRPO 示例](https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_vl_8b_fsdp.sh) 为起点，模型保持本项目 `Qwen/Qwen3-VL-4B-Instruct`。官方 8B 示例不代表 **4B + LLM-only LoRA + 当前环境** 已通过验收；LoRA 再对照 [官方 LoRA 文档](https://verl.readthedocs.io/en/latest/advance/ppo_lora.html)，逐项验证组合。若组合阻塞，先在 verl 内定位版本、模型或后端问题并记录；更换后端后重复验收，不默认另建训练框架。
+
+实施顺序：
+
+```text
+锁定 verl 版本与 RL 环境
+→ 导出并核验多模态数据
+→ 奖励适配离线回放
+→ 验收通过的 B1 权重加载与 reference 核对
+→ 单卡 G=2 最小在线更新、权重同步、保存/恢复
+→ G=4 Smoke Test
+→ B3 / B4 正式对照
+```
+
+目前可以准备数据和奖励适配；正式在线 RL 仍以阶段五 B1 验收通过为前提。
+
+### 多模态数据适配
+
+保留阶段三 JSONL 为真值来源，由计划新增的 `scripts/prepare_verl_data.py` 导出 train/validation Parquet；测试集继续封存。按锁定版本的数据接口构造以下字段：[官方数据准备](https://verl.readthedocs.io/en/latest/preparation/prepare_data.html)、[官方多模态数据示例](https://github.com/verl-project/verl/blob/main/examples/data_preprocess/geo3k.py)。
+
+|字段|本项目约定|
+|---|---|
+|`data_source` / `ability`|数据版本、任务类别，用于奖励路由与统计|
+|`prompt`|沿用 SFT/评测的图文消息和三段输出要求，使用同一聊天模板|
+|`images`|按目标版本支持的图片结构保存；验收所有 worker 可读取且数量、顺序正确|
+|`reward_model.ground_truth`|规则评分真值；仅奖励侧读取|
+|`extra_info`|样本/反事实组/变体/父样本/切分/难度等元数据，以及评分所需真值或 manifest 索引|
+
+答案、场景图、最小证据和 reasoning program 不进入模型 prompt。导出时核对样本数、组数、split、图片指纹与源 manifest；单样本超长或坏图时拒绝整个反事实组并保存原因。禁止随机重切分、单边删图或截断视觉 token。M2 所需的完整组在采样时保持完整，不能仅依赖 Parquet 行顺序。
+
+### 配置与启动约定
+
+计划新增 `configs/verl/`，分别保存 B3 smoke、B3、B4、M1、M2、课程和 DAPO 配置。以下是需显式锁定的字段映射，不是可直接运行的完整配置；具体键名以选定 commit 为准。[官方配置说明](https://verl.readthedocs.io/en/latest/examples/config.html)
+
+|项目设置|verl 配置/约定|
+|---|---|
+|GRPO / 每题 G 条|`algorithm.adv_estimator=grpo` / `actor_rollout_ref.rollout.n`|
+|训练/验证数据|`data.train_files` / `data.val_files`，仅使用对应切分|
+|图文长度|`data.max_prompt_length` / `data.max_response_length`；核验展开后的视觉 token，总长度预算 4,096|
+|训练/生成后端|`actor_rollout_ref.actor.strategy=fsdp2` / `actor_rollout_ref.rollout.name=vllm`|
+|RL 起点|`actor_rollout_ref.model.path` 指向验收通过的 B1 导出权重|
+|LoRA|按锁定版本配置 rank、alpha、目标模块及同步方式，限定 LLM 范围|
+|KL|首轮使用 actor KL loss，关闭 reward 中 KL；系数、估计方式与 reference 身份显式归档|
+|奖励|配置自定义奖励路径/名称及 B3/B4/M1/M2 方法；M2 另启用批级配对扩展|
+|保存/恢复|配置保存频率、恢复策略和输出目录；保存完整解析配置与 overrides|
+
+`scripts/run_verl.sh` 负责 Linux 环境检查和启动，B3/B4/M1 优先调用所选版本的官方训练入口。组内标准差归一化、loss 聚合、clipping、KL、温度和 batch 口径均显式保存；不因使用示例默认值而悄悄改变对照。
 
 ## 7.1 第一次 Smoke Test
 
@@ -1360,21 +1440,24 @@ B3 严格只用 Answer Reward，格式只记录不奖励；B4 增加公共的格
 |optimizer step|20–100|
 |模型更新方式|LoRA|
 |ViT|冻结|
+|训练框架/后端|verl，首选 FSDP2；单卡先跑通再扩卡|
 |checkpoint|高频保存，并验证重载和续训|
-|rollout 后端|先 Transformers，闭环通过后再接 vLLM|
+|rollout 后端|verl 管理的 vLLM；Transformers 作为同输入推理核对工具|
 |RL 学习率|单独于 SFT，先比较 `1e-6`–`5e-6` 的短跑|
 |KL|显式记录 beta 和 reference 来源；启用 KL 时试跑调系数，不沿用未知默认值|
 
-TRL 文档不保证所有 VLM 兼容；vLLM 列出 Qwen3-VL 推理支持，也不代表当前组合的多模态 GRPO 已验收。[TRL VLM 说明](https://huggingface.co/docs/trl/grpo_trainer#training-vision-language-models)、[vLLM 支持表](https://docs.vllm.ai/en/latest/models/supported_models/)
+verl 官方 Qwen3-VL 示例与 vLLM 推理支持只是兼容起点，不能替代本项目多模态 GRPO 的小规模验收。[verl 多模态说明](https://verl.readthedocs.io/en/latest/examples/multi_modal_example.html)、[vLLM 支持表](https://docs.vllm.ai/en/latest/models/supported_models/)
 
 额外验收：
 
 - G 次展开后图像与文本对齐，processor 字段、padding、位置编码正确。
-- reward 与 completion、原题 ID、反事实组 ID 一一对应。
+- reward 与 completion、原题 ID、反事实组 ID 一一对应；G 次展开、batch balancing、分片与恢复后身份仍正确。GRPO 分组 UID 按单题生成，反事实组 ID 另存，二者不能混用。
 - 预期参数实际更新，保存/重载可复现，续训通过。
-- 接 vLLM 后以同图、同模板、贪心设置核对生成和 token/logprob 差异，记录数值容差，验证权重同步。
-- LoRA reference 明确为合并 SFT 基座、独立 SFT adapter 或其他固定策略。禁用 adapter 若回到原始 B0，并不等于固定 SFT reference。
+- 以同图、同模板、贪心设置核对 Transformers 与 verl/vLLM 生成和 token/logprob 差异，记录数值容差；验证 actor 更新后的 LoRA/全量权重实际同步到 rollout，不能只检查同步日志。
+- 首选将验收通过的 SFT adapter 合并导出为 B1，核验与原 SFT 输出一致，再由 verl 在此基座上新建 RL LoRA；固定 reference 对应同一 B1。直接续接 SFT adapter 作为备选时，单独核验 reference。禁用 adapter 若回到原始 B0，并不等于固定 SFT reference。
 - 解冻 merger/DeepStack 后，另验收 rollout 后端同步这些新增权重。
+- 按实际 GPU 数分别核对 prompt batch、G 展开后的 trajectory batch、mini/micro batch 与张量并行整除关系；显存不足先减 micro batch、并发与图片预算，不能直接照搬官方多卡配置。
+- 保存/恢复覆盖 optimizer、scheduler、随机状态、数据位置和步数；阶段 9 还需保存课程状态、采样器状态与累计预算。评测用 HF/adapter 导出另行核验，不把导出权重当作完整续训 checkpoint。
 
 第一目标不是提升准确率，而是确认：
 
@@ -1440,6 +1523,8 @@ G=2，20 step
 - 无效格式比例；
 - gradient norm；
 - rollout 吞吐；
+- rollout / actor / reward / 权重同步分项耗时；
+- 累计生成 token（含重试、额外配对与过滤丢弃）、输入文本/视觉 token；
 - GPU 显存；
 - NaN 和 OOM。
 
@@ -1498,6 +1583,8 @@ B3 = Answer-only GRPO
 
 B3 从验收通过的 B1 初始化。B0/B1 使用相同评测集；各 RL 方法使用相同初始 B1、训练候选池和 rollout 预算。SFT 成本与 RL 新增成本分别报告，不要求无 rollout 的 SFT 消耗相同生成 token。
 
+随后在相同 verl 配置与初始化下运行 B4，仅切换到公共格式/长度奖励。B3/B4/M1/M2 均从同一个 B1 独立启动，不依次续训；分别归档 `verl` commit、环境锁、解析配置、数据指纹、reference、训练 checkpoint 和评测导出物。
+
 ## 阶段验收标准
 
 - 奖励能够总体上升；
@@ -1507,10 +1594,11 @@ B3 从验收通过的 B1 初始化。B0/B1 使用相同评测集；各 RL 方法
 - checkpoint 可恢复；
 - 训练中存在足够比例的非零优势组；
 - 至少一个验证指标优于 SFT，或得到可解释的负结果。
+- verl 数据/奖励适配验收通过，LLM LoRA 范围、reference 与 vLLM 权重同步均有实测记录。
 
 ---
 
-# 阶段 8：Evidence 与 Counterfactual GRPO
+# 阶段 8：基于 verl 的 Evidence 与 Counterfactual GRPO
 
 该阶段是项目的核心研究阶段。
 
@@ -1524,6 +1612,8 @@ M1 = B4 的公共奖励 + Evidence Reward
 ```
 
 不要同时加入 Counterfactual 和 Curriculum。
+
+M1 复用阶段 7 的 verl 启动入口、后端、训练配置与 B1，只将奖励方法由 B4 切换为 M1；证据评分继续调用阶段六实现。先通过适配回放与短跑，再扩大规模。
 
 ### 需要回答的问题
 
@@ -1594,7 +1684,14 @@ M2 = M1 + Counterfactual Reward
 无关修改图 sample_c
 ```
 
-需要显式配对，不能只保证同 batch。每图生成 G 条回答，用 `(counterfactual_group, variant, rollout_index)` 映射同索引的原图/变体；跨 rank 时先汇总结果，再将配对奖励回写到对应 completion。
+在 verl 中通过 `training/verl/pair_reward.py` 和组级 batch sampler 扩展实现，顺序如下：
+
+1. 按 `counterfactual_group` 采入完整原图/变体组，同次评分批内按组无放回采样，每张图仍作为独立 prompt 生成 G 条回答。G 次展开时显式分配 `rollout_index`，保留 `sample_id`、`variant`、GRPO 单题 UID 与本次 rollout 批次身份，不能在重排后靠行号猜配对。
+2. 生成完成后、计算 advantage 前，在控制端汇总本批有效 completions。跨 rank/worker/数据分片按身份聚合，检查完整性与唯一性，再调用 `score_rollouts(..., method="M2")`。默认 reward loop 可按样本流式评分并切分 batch，M2 需关闭逐条提前结算，使用具备批级屏障的扩展；不能假设注册一个普通 reward callback 就能看到伙伴回答。
+3. 以 `(counterfactual_group, variant, rollout_index)` 配对同次策略生成的原图与变体，将总分和子分按稳定身份回写到 verl 原 completion 顺序，再交回框架计算每题优势与更新。标量任务奖励只写入有效 response 的奖励位置；不将配对分均摊到 padding 或重复附加。
+4. 缺失、重复、跨 split 或题干/父样本错配时中止当前批并记录；如需重试，整组使用同一策略版本重生成并计入预算，不能以默认零分或历史伙伴回答补齐。先用 G=2、少量完整组验证单卡，再测试重排和多 rank。
+
+需要显式配对，不能只保证同 batch；完整配对与最终奖励回写必须发生在动态过滤、组内优势计算和优化 minibatch 切分之前。若框架调度提前切分，扩展需先聚合完整组再评分。
 
 各图仍以本题 G 条完成结果计算 GRPO 优势，不能将答案不同的原图/变体混作一题。检查配对奖励组内方差；若所有 completion 得到相同配对分，该项会被组内中心化抵消。额外反事实生成计入预算。
 
@@ -1642,6 +1739,8 @@ M2 = M1 + Counterfactual Reward
 
 输入文本、视觉 token 与 GPU 小时另外报告；相同生成 token 预算不等于严格相同计算成本。
 
+在 verl 控制端累计每轮实际生成 token，并随 checkpoint 保存；达到预算后停止继续 rollout。若只能在整批边界停止，记录实际超出量并统一各方法的停止规则，不能只按被优化的 token 计费。
+
 ## 阶段验收标准
 
 M1 或 M2 至少满足一项：
@@ -1654,9 +1753,11 @@ M1 或 M2 至少满足一项：
 - 在相同准确率下减少 rollout token；
 - 揭示并复现一种奖励投机机制。
 
+工程验收还需满足：M1 与离线评分一致，M2 在重排/分片后配对与回写正确，错误配对显式失败，新增配对奖励在题内 G 条回答间存在可用差异；不能用研究指标提升替代这些检查。
+
 ---
 
-# 阶段 9：DAPO 与动态课程采样
+# 阶段 9：verl DAPO 与动态课程采样
 
 ## 阶段目标
 
@@ -1689,6 +1790,8 @@ pass_rate = correct_rollouts / total_rollouts
 ```
 
 也可以使用指数移动平均，避免剧烈波动。
+
+在 `training/verl/curriculum_sampler.py` 中维护状态，通过锁定版本支持的 sampler/dataloader 扩展接入 verl；按完整反事实组采样，组内各图的统计可分别保存、组采样权重统一定义。仅用训练 rollout 的答案正确性更新 pass rate，不用总奖励代替答对率；保留全部生成结果统计，避免 DAPO 过滤后产生选择偏差。课程状态、采样 RNG、数据游标和预算随 checkpoint 保存/恢复，验证与测试不更新状态。
 
 ## 9.3 定义采样权重
 
@@ -1742,7 +1845,19 @@ M3   = M2 + Difficulty Curriculum + DAPO
 - GPU 小时；
 - 相同 token 预算下的收益。
 
-课程采样与 DAPO 分别实现、分别记录。只设某个 loss_type 或只过滤全对组，不足以称为完整 DAPO；说明 clipping、loss 归一化、动态过滤和长度处理实际采用哪些部分，按复现范围命名。预算有限先做 M2-C，将 M2-D/M3 延后。
+课程策略通过项目 sampler 接入，DAPO 复用 verl recipe，分别记录配置与效果。只设某个 loss_type 或只过滤全对组，不足以称为完整 DAPO；说明 clipping、loss 归一化、动态过滤和长度处理实际采用哪些部分，按复现范围命名。预算有限先做 M2-C，将 M2-D/M3 延后。
+
+### verl 中的实施边界
+
+优先复用锁定版本的 [官方 DAPO recipe](https://verl.readthedocs.io/en/latest/algo/dapo.html)，在已通过的 Qwen3-VL 多模态链路上适配；不另写 DAPO loss 和分布式训练循环。官方 recipe 的文本模型结果不能直接视为本项目多模态 LoRA 组合已兼容。
+
+- **M2-C：** 保持 M2 的 GRPO 更新配置，只启用项目课程 sampler，明确采样权重与最低概率。
+- **M2-D：** 保持均匀组采样，按 recipe 接入非对称 clipping、token-level loss、组过滤/补采样和长度处理；逐项归档启用状态、阈值与 KL 设置，不隐式继承会改变实验含义的默认值。
+- **M3：** 在已验收的 M2-D 上启用同一课程 sampler；正式对照仍从共同 B1 初始化。
+
+官方动态采样按指定 metric 过滤零方差 prompt 组并补采样。必须明确按答案 `acc` 还是最终任务奖励过滤；二者在 M2 下不等价。M2 先完成配对评分，再判断过滤；为了保留完整反事实组，项目采用整组保留/丢弃与整组补采样，公开具体规则。这是本项目的组约束 DAPO 适配，需与官方逐 prompt 过滤口径区分。
+
+过滤丢弃、补采样和失败重试均计入总生成 token，设置补采样轮数及预算上限，达到上限时保存状态并停止，避免无有效组时无限生成。框架内置 overlong shaping 与阶段六 `P_overlong` 只能选择一种生效路径；若采用 recipe 的长度规则，需单独标明与原 M2 的差异并保持对应对照一致，不能重复惩罚或沿用不匹配的长度阈值。
 
 ## 9.6 判断课程采样是否有效
 
@@ -1948,7 +2063,8 @@ Evidence F1 反映显式证据匹配，不能单独证明内部推理忠实性�
 - 证据验证器；
 - 反事实生成器；
 - SFT 训练脚本；
-- GRPO/DAPO 脚本；
+- verl GRPO/DAPO 配置、启动脚本与环境锁；
+- verl 数据导出、奖励适配和批级反事实扩展；
 - 奖励函数；
 - 课程采样器；
 - 评测脚本；
@@ -2179,7 +2295,8 @@ SFT 格式/证据达标，准确率未超过预设退化容限，checkpoint 可�
 
 - 完成五类奖励；
 - 完成奖励单元测试；
-- 运行 G=4 Smoke Test；
+- 锁定 verl 环境，将 JSONL 导出多模态 Parquet，完成奖励适配回放；
+- 在阶段五验收通过后，运行 verl G=2 → G=4 Smoke Test，验证 LoRA/reference、vLLM 同步与断点恢复；
 - 修复 KL、OOM 和格式问题；
 - 运行 B3，再运行与证据方法共享格式/长度项的 B4。
 
@@ -2194,6 +2311,7 @@ SFT 格式/证据达标，准确率未超过预设退化容限，checkpoint 可�
 - 运行 M1；
 - 检查证据投机；
 - 调整 Evidence Reward；
+- 完成 verl 批级反事实配对、跨分片汇总与奖励回写验收；
 - 运行 M2；
 - 执行 pair test。
 
@@ -2206,7 +2324,8 @@ SFT 格式/证据达标，准确率未超过预设退化容限，checkpoint 可�
 ## 第 7 周：课程采样；预算允许再做 DAPO
 
 - 建立 pass-rate 统计；
-- 实现动态采样；
+- 将课程 sampler 接入 verl，验证完整组采样、状态恢复与预算记账；
+- 复用官方 DAPO recipe，核对多模态、配对过滤和长度惩罚；
 - 先运行 M2-C，兼容性和预算允许时再做 M2-D/M3；
 - 比较零优势组比例；
 - 比较 rollout 效率。
@@ -2480,6 +2599,9 @@ reports/week1_summary.md
 ## GRPO/DAPO
 
 ```text
+[ ] verl commit、RL 环境和完整解析配置已锁定
+[ ] 多模态 Parquet 与源 manifest 身份、切分和图片一致
+[ ] 奖励适配回放与阶段六离线评分逐条一致
 [ ] 奖励总体上升
 [ ] KL 没有持续爆炸
 [ ] completion 没有长度塌缩
@@ -2488,6 +2610,9 @@ reports/week1_summary.md
 [ ] 参数实际更新，保存/重载与续训通过
 [ ] 训练与 reference model 权重关系正确
 [ ] rollout 与优化 checkpoint 同步
+[ ] M2 配对在重排/分片后正确，配对奖励先于过滤和优势计算
+[ ] DAPO 与课程的实际启用组件分别记录，长度惩罚不重复
+[ ] 预算包含丢弃/补采样/重试，课程和预算状态可恢复
 ```
 
 ## 评测
@@ -2604,20 +2729,28 @@ Difficulty Curriculum
 |`README.md`、环境锁文件|更新模型与实测版本、模板|干净环境可重建|
 |`data_engine/`、阶段 3 数据|复用 CPU 逻辑；复核缩放可读性、真值不入 prompt、组级切分|人工抽图、验证器、模型对照通过|
 |后续 SFT/RL 配置与脚本|落实 mask、参数冻结、配对映射和同步|小规模更新、重载和续训通过|
+|`configs/verl/`、`scripts/run_verl.sh`（待实现）|锁定上游版本、GRPO/DAPO 配置及官方入口；保存完整配置|单卡 G=2 → G=4 更新、同步与续训通过|
+|`scripts/prepare_verl_data.py`（待实现）|JSONL → 多模态 Parquet，保留 split、身份和图片映射|样本/组数与指纹一致，真值不入 prompt|
+|`training/verl/`（待实现）|复用阶段六奖励；增加配对汇总、课程 sampler 和预算/状态扩展|离线回放一致、跨分片配对正确、完整恢复|
 |`results/` 与报告|独立 Qwen3-VL 输出目录，重新跑 B0|旧新模型可区分|
 
-优先顺序：配置/processor → 10 图 B0 → 数据复核 → LoRA SFT → B3/B4 → M1 → M2。迁移时避免同时改生成器分布和奖励权重。
+优先顺序：配置/processor → 10 图 B0 → 数据复核 → LoRA SFT 验收 → verl 数据/奖励接入与 smoke → B3/B4 → M1 → M2 → 课程/DAPO。迁移时避免同时改生成器分布和奖励权重。
 
 # 附录 B：核对来源与适用范围
 
-核对日期：2026-10-29。链接用于确认模型与接口事实，完整训练组合仍需 GPU 实测。
+模型来源核对日期：2026-10-29；verl 框架与接入来源补充核对日期：2026-11-13。链接用于确认模型与接口事实，完整训练组合仍需 GPU 实测；实施时固定实际使用的源码 commit，不以持续变化的 `main/latest` 作为实验版本。
 
 1. [Qwen3-VL 官方仓库](https://github.com/QwenLM/Qwen3-VL)：规格、图片预算、模板和工具接口。
 2. [4B Instruct 模型页](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct)：官方模型身份与权重。
 3. [config.json](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/blob/main/config.json)、[preprocessor_config.json](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/blob/main/preprocessor_config.json)：架构、patch/merge 与处理配置。
 4. [Transformers Qwen3-VL](https://huggingface.co/docs/transformers/model_doc/qwen3_vl)：模型类、输入与生成接口。
 5. [官方微调代码](https://github.com/QwenLM/Qwen3-VL/blob/main/qwen-vl-finetune/qwenvl/train/train_qwen.py)：训练范围参考；使用时固定 commit、检查实际参数名。
-6. [TRL GRPO](https://huggingface.co/docs/trl/grpo_trainer)：VLM 输入和兼容边界。
+6. [verl GRPO](https://verl.readthedocs.io/en/latest/algo/grpo.html)：优势估计、G、KL 和配置口径。
 7. [vLLM 支持表](https://docs.vllm.ai/en/latest/models/supported_models/)：推理支持，不等同项目 RL 功能验收。
+8. [verl Qwen3-VL 示例](https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_vl_8b_fsdp.sh)、[多模态说明](https://verl.readthedocs.io/en/latest/examples/multi_modal_example.html)：框架接入起点，4B LoRA 组合需另验收。
+9. [verl LoRA](https://verl.readthedocs.io/en/latest/advance/ppo_lora.html)：adapter 初始化、后端和权重同步选项。
+10. [verl 数据准备](https://verl.readthedocs.io/en/latest/preparation/prepare_data.html)、[Geo3K 转换示例](https://github.com/verl-project/verl/blob/main/examples/data_preprocess/geo3k.py)：Parquet 字段与多模态输入结构。
+11. [verl 奖励接口](https://verl.readthedocs.io/en/latest/preparation/reward_function.html)、[reward loop](https://verl.readthedocs.io/en/latest/advance/reward_loop.html)：单样本扩展与分布式奖励调度；跨样本配对由项目实现。
+12. [verl DAPO recipe](https://verl.readthedocs.io/en/latest/algo/dapo.html)、[配置说明](https://verl.readthedocs.io/en/latest/examples/config.html)：算法组件、动态过滤和配置字段，不能把课程采样直接等同 DAPO。
 
 4B 主线、256–1024 视觉 token、4,096 图文总长度、LoRA 范围和学习率均为执行建议，最终按可读性、长度、显存和验证结果锁定。

@@ -1,0 +1,107 @@
+defaults:
+  - ppo_trainer
+  - _self_
+
+data:
+  train_batch_size: 4
+  val_batch_size: 4
+  dataloader_num_workers: 0
+  max_prompt_length: 3840
+  max_response_length: 256
+  seed: 42
+  image_patch_size: 16
+  validation_shuffle: false
+  filter_overlong_prompts: false
+  truncation: error
+  custom_cls:
+    path: ${oc.env:STAGE7_REPO}/training/verl_dataset.py
+    name: Stage7Dataset
+
+algorithm:
+  adv_estimator: grpo
+  norm_adv_by_std_in_grpo: true
+  use_kl_in_reward: false
+
+actor_rollout_ref:
+  model:
+    enable_gradient_checkpointing: true
+    use_remove_padding: false
+    lora_rank: 16
+    lora_alpha: 32
+    target_modules: [q_proj, k_proj, v_proj, o_proj]
+    override_config:
+      attn_implementation: sdpa
+  actor:
+    strategy: fsdp2
+    freeze_vision_tower: true
+    ppo_mini_batch_size: 4
+    ppo_micro_batch_size_per_gpu: 1
+    ppo_epochs: 1
+    use_kl_loss: true
+    kl_loss_coef: 0.001
+    kl_loss_type: low_var_kl
+    loss_agg_mode: token-mean
+    entropy_coeff: 0.0
+    clip_ratio: 0.2
+    clip_ratio_low: 0.2
+    clip_ratio_high: 0.2
+    grad_clip: 1.0
+    optim:
+      lr: 1.0e-6
+    fsdp_config:
+      model_dtype: bf16
+      param_offload: true
+      optimizer_offload: true
+  ref:
+    log_prob_micro_batch_size_per_gpu: 1
+  rollout:
+    name: vllm
+    mode: async
+    tensor_model_parallel_size: 1
+    n: 4
+    temperature: 0.8
+    top_p: 1.0
+    top_k: -1
+    calculate_log_probs: true
+    logprobs_mode: processed_logprobs
+    log_prob_micro_batch_size_per_gpu: 1
+    load_format: safetensors
+    layered_summon: true
+    enforce_eager: true
+    enable_prefix_caching: false
+    gpu_memory_utilization: 0.48
+    max_model_len: 4096
+    max_num_seqs: 4
+    max_num_batched_tokens: 4096
+    val_kwargs:
+      temperature: 0
+      do_sample: false
+      n: 1
+    agent:
+      num_workers: 1
+      default_agent_loop: stage7_single_turn
+      agent_loop_config_path: ${oc.env:STAGE7_REPO}/configs/verl/agent.yaml
+
+reward_model:
+  enable: false
+  use_reward_loop: false
+  reward_kwargs:
+    method: B3
+    eos_ids: [151645, 151643]
+reward_manager:
+  source: importlib
+  name: Stage7RewardManager
+  module:
+    path: ${oc.env:STAGE7_REPO}/training/verl_reward.py
+
+trainer:
+  project_name: qwen3vl_stage7
+  n_gpus_per_node: 1
+  nnodes: 1
+  use_legacy_worker_impl: enable
+  logger: [console, file]
+  val_before_train: true
+  test_freq: 10
+  save_freq: 10
+  max_actor_ckpt_to_keep: 1
+  total_epochs: 100

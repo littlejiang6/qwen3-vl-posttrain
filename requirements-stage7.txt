@@ -1,0 +1,12 @@
+# Linux x86_64 / Python 3.12. Separate environment from stage-five SFT.
+verl[vllm]==0.7.0
+vllm==0.12.0
+torch==2.9.0
+torchvision==0.24.0
+transformers==4.57.3
+peft==0.18.1
+qwen-vl-utils==0.0.14
+hydra-core==1.3.2
+tensordict==0.10.0
+numpy==1.26.4
+opencv-python-headless==4.11.0.86

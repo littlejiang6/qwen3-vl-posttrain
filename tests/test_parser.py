@@ -77,6 +77,19 @@ class ParserTests(unittest.TestCase):
             with self.subTest(response=response):
                 self.assertFalse(parse_output(response)["parse_success"])
 
+    def test_empty_evidence_after_splitting_is_failure(self) -> None:
+        for evidence in ("", " \t\n ", ",", "，", ";", "；", "、", ",，;；、", " , \t，\n;；、 "):
+            with self.subTest(evidence=evidence):
+                parsed = parse_output(completion(evidence, "Reason", "3"))
+                self.assertEqual(parsed["evidence"], [])
+                self.assertFalse(parsed["parse_success"])
+                self.assertEqual(parsed["errors"], ["empty_evidence"])
+
+    def test_extra_evidence_separators_preserve_nonempty_ids(self) -> None:
+        parsed = parse_output(completion(",， obj_1 ;；\n obj_2 、, ", "Reason", "3"))
+        self.assertTrue(parsed["parse_success"])
+        self.assertEqual(parsed["evidence"], ["obj_1", "obj_2"])
+
     def test_outside_text_and_duplicate_evidence_are_failure(self) -> None:
         parsed = parse_output("Here is my answer: " + completion("obj_1, obj_1", "Reason", "3"))
         self.assertIn("unexpected_text_outside_tags", parsed["errors"])

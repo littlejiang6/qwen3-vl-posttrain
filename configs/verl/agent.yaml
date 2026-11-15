@@ -1,0 +1,2 @@
+- name: stage7_single_turn
+  _target_: training.verl_agent.Stage7SingleTurn
