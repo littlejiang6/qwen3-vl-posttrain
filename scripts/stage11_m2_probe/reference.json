@@ -1,0 +1,17 @@
+{
+  "arm": "M2",
+  "step": 50,
+  "learning_rate": 1e-06,
+  "temperature": 0.8,
+  "prompts_sha256": "a6f1fa653363979724411ee08af6f698e76d8239dfc7722cda563d202ea4434e",
+  "num_modules": 144,
+  "mean_delta_w_fro": 0.0015551125139387234,
+  "kl_mean_1_50": 0.00020218967080173344,
+  "kl_mean_41_50": 0.00020061353019850496,
+  "active_groups": 59,
+  "zero_steps": 26,
+  "adapter_sha256": "c21fc93fe21d0e581a9edd6633ac01dfcc8988ca77a41af4cba1b33e1677b2df",
+  "linear_pilot_selection_sha256": "f2622d752eb23657fe071efcf35524a3afd05a7f9561abf5359fdad3705cfcdb",
+  "formal_eval_selection_sha256": "86083f977b9e976bd7b64872572ecacbf57e43cfeba9e5dfb3dc412460a2f3dc",
+  "frozen_init_sha256": "aebd5a00c4c31f135ea23ffd4af221166761259790a6135bc08e2afdd6f894a0"
+}

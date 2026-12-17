@@ -4,6 +4,18 @@
 
 ## Unreleased
 
+## 2026-11-25
+
+- 完成阶段 7/8 工程提速与大 Batch GRPO 消融闭环：实现 Qwen3-VL 视觉投影等价线性替换 `qwen3_vl_patch_embed_linear_v1`（fp64 最大误差 `4.44e-16`，推理提速 `6.51×–8.88×`），定位首轮 `lr=1e-6` 欠更新并升级为 `batch=12, lr=2e-5 cosine, kl_coef=0.005, T=1.0`，完成 `B3-triple` / `M1` / `M2` 三臂等 45 万 token 预算训练（合计 `22.03 GPU-h`）。
+- 完成阶段 10 内部正式评测（5 模型 × 3 条件 × 1,800 题 = 27,000 条）与外部 We-Math 1.0 `testmini` 正式评测（5 模型 × 1,740 题 = 8,700 条）及全部配对 Bootstrap 95% CI：`M1` 在域内全面领先（全变体 `80.61%`、`+7.22pp*`，D5 难题 `52.00%`、`+12.67pp*`，视觉依赖降幅 `+70.83pp*` / `+70.44pp*`）；`M2` 在外部 We-Math 多步复合题上显著优于 `M1`（`+2.67pp*`）与 `B3-triple`（`+2.86pp*`）并将 `S3` 恢复至 `46.06%`。
+- 完成阶段 11 项目交付：新增 13 节最终技术报告（[final_technical_report_qwen3vl_posttrain.md](reports/final_technical_report_qwen3vl_posttrain.md)）、纯离线绘图与分析脚本及 5 张 300-DPI 主图（[reports/figures/](reports/figures/)）、数据卡（[docs/data_card.md](docs/data_card.md)）、模型卡（[docs/model_card.md](docs/model_card.md)）、三版本面试包装材料（[docs/interview_prep.md](docs/interview_prep.md)），并同步更新 README。
+
+## 2026-11-20
+
+- 明确主线为阶段 7/8 GRPO 奖励对照 → 阶段 10 消融与评测；阶段 9 的 DAPO/课程采样作为可选扩展，不再要求前置动态采样对照。
+- 统一执行计划、阶段七说明与交接状态；下一步为保持算法不变的计算提速及新更新同步检查。B3/B4 首轮各最多 100 步，不自动续至 500 步。
+- 将未完成的 pilot/DAPO 草稿移至 `experimental/stage9_drafts/`，恢复默认 GRPO 入口；本次未启动新 GPU 训练。
+
 ## 2026-11-11
 
 - 完成阶段六 CPU 离线奖励、B3/B4/M1/M2 权重、显式反事实配对、过量枚举约束和逐类小计核验。7,200 条标准回答、6,912 条人工规则构造回答及 450 条真实 SFT 回答均已评分。[阶段六报告](reports/stage6_reward_report.md)

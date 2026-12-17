@@ -1,225 +1,108 @@
 # EviGRPO-VL
 
-基于证据可验证奖励与反事实课程学习的多模态推理强化学习后训练项目。
+**基于证据可验证奖励与反事实一致性的多模态推理强化学习后训练（Qwen3-VL-4B-Instruct）**
 
-项目以 `Qwen/Qwen3-VL-4B-Instruct` 为基础模型，构建视觉数学、几何和空间关系等可程序验证的数据，依次开展 SFT、GRPO/DAPO 训练，并比较答案、证据、反事实与动态课程奖励对源外准确率、视觉依赖性和训练效率的影响。
+> **项目交付状态（2026-11-25 · 全部实验已闭环）**：本项目已完成从自研可验证场景图数据引擎（9,600 张图）、5 轮 SFT 冷启动诊断、离线反投机奖励验收、`verl + FSDP2 + vLLM` 大 Batch GRPO 消融训练（`B3-triple` / `M1` / `M2`，等 45 万回答 token 预算）、完整内部 **Stage 10 评测（27,000 条三条件预测）** 到外部真实多步基准 **We-Math 1.0 `testmini` 评测（8,700 条预测）** 的全链路闭环，全部权重与评测产物均已通过 **100% 本地逐文件 SHA-256 校验归档**。
 
-## 核心研究问题
+---
 
-- 模型答对时是否真正使用了图像？
-- 模型引用的视觉证据是否与答案相关且足够精简？
-- 关键视觉条件改变后，模型答案是否随之正确改变？
+## 核心交付文档导航
 
-## 仓库结构
+| 交付物 | 路径 | 内容概要 |
+|---|---|---|
+| **最终技术报告（13 节完整版）** | [`reports/final_technical_report_qwen3vl_posttrain.md`](reports/final_technical_report_qwen3vl_posttrain.md) | 覆盖研究问题、数据引擎、工程诊断、奖励设计、35,700 条内外评测主表与 95% CI、失败案例、算力账本与局限性 |
+| **高分辨率主图与离线复现脚本** | [`scripts/stage11_analyze_and_plot.py`](scripts/stage11_analyze_and_plot.py) · [`reports/figures/`](reports/figures/) | 纯离线一键生成全部 5 张 300-DPI 主图（训练动力学、Stage 10 主结果、视觉依赖与任务分解、We-Math 泛化、真实图文案例展板）与汇总 JSON |
+| **数据卡（Data Card）** | [`docs/data_card.md`](docs/data_card.md) | 场景图 Schema、3,200 组 / 9,600 张反事实三元组、4 类 OOD 隔离切分、防泄漏核验与 We-Math 固定版本说明 |
+| **模型卡（Model Card）** | [`docs/model_card.md`](docs/model_card.md) | `B1 / B3-triple / M1 / M2` 冻结策略、15 个 LoRA 保存点 SHA-256 指纹、线性投影补丁与重载指南 |
+| **三版本面试包装材料** | [`docs/interview_prep.md`](docs/interview_prep.md) | 90 秒电梯陈述版 / 5 分钟完整讲解版 / 22 题深度硬核追问 Q&A（含真实系统踩坑与统计边界） |
+| **执行手册与阶段报告** | [`docs/项目一执行计划_Qwen3-VL修订版.md`](docs/项目一执行计划_Qwen3-VL修订版.md) · [`reports/stage11_delivery_handoff_20261125.md`](reports/stage11_delivery_handoff_20261125.md) | 完整 0–11 阶段执行路线、阶段 5 SFT、阶段 6 奖励验收与阶段 7/8 调参演进历史 |
 
-```text
-configs/        SFT、GRPO、DAPO 与 DeepSpeed 配置
-data_engine/    场景图、数据生成、渲染、反事实和验证模块
-datasets/       数据清单、生成图片和元数据
-rewards/        答案、证据、反事实、格式与长度奖励
-training/       SFT、GRPO、DAPO 训练及课程采样
-evaluation/     推理、准确率、证据、反事实和置信区间评测
-tests/          单元测试与集成测试
-scripts/        数据、训练和评测入口脚本
-reports/        阶段总结、数据报告与实验分析
-```
+---
 
-## 当前状态
+## 核心研究问题与四大发现
 
-更新于 2026-11-13。阶段七选用第二轮 final LoRA 作为各实验共同的 SFT 起点。训练集采样诊断完成 64 道原题的 256 次生成，15 道题出现组内答案奖励差异。阶段七提供 B1 合并、Parquet 导出、verl 单卡 GRPO、续训和结果核验入口，在线更新与同步待云端实测。[阶段七云端执行指南](docs/stage7_grpo.md)
+本项目面向 `Qwen/Qwen3-VL-4B-Instruct`（固定 revision `ebb281ec70b05090aa6165b016eac8ec08e71b17`），在严格对齐的 **45 万生成回答 token 预算**与统一 GRPO 协议下，系统验证三个核心问题：*模型答对时是否真的看了图？引用的视觉证据是否精简且抗投机？关键视觉条件反事实改变后答案是否随之正确翻转？*
 
-阶段六已完成五项奖励的 CPU 离线验收。7,200 条标准回答全部取得 M2 满分，6,912 条构造回答通过正误排序及投机对照，并回放了 450 条真实 SFT 回答。阶段五正式效果验收记录为未通过。[阶段六报告与复现命令](reports/stage6_reward_report.md) · [阶段五总报告](reports/stage5_sft_final_report.md)
+1. **系统优化与训练动力学双突破**：
+   - 将 PyTorch 2.9 + cu128 下卡顿的 Qwen3-VL `Conv3d` 视觉投影等价替换为线性矩阵乘 `qwen3_vl_patch_embed_linear_v1`（fp64 最大误差 `4.44e-16`），实测推理提速 **6.51×–8.88×**，将 27,000 条 Stage 10 评测压至 **38.51 GPU-h**（节省 >115 GPU-h）；
+   - 通过 144 层 LoRA 有效范数 $\text{mean}\,\|2BA\|_F$ 定位首轮 `lr=1e-6, batch=3` 严重欠更新（仅 `0.0061–0.0071`，全零优势步 `47%–59%`），升级为 `batch=12, lr=2e-5 cosine, kl_coef=0.005, T=1.0` 后，将全零步压至 **`5.8%–13.4%`**、更新范数放大 **5.5×–5.9×**（`0.0382–0.0415`）且全过程 $\text{Max KL} < 0.02$，新版三臂训练总计仅耗 **22.03 GPU-h**。
+2. **Evidence GRPO（`M1`）全面修复 SFT 遗忘并占据域内帕累托前沿**：
+   - 相对 SFT 合并底座 `B1`，`M1` 在 1,800 题（600 组）上实现全变体准确率 **`+7.22pp*`**（`73.39% → 80.61%`）、Triplet Accuracy **`+8.33pp*`**（`63.33% → 71.67%`）、Evidence F1 **`+0.0239*`**（`0.9082 → 0.9320`）与零训练难度外推 `test_difficulty` **`+12.67pp*`**（`39.33% → 52.00%`，反超原始 `B0` `48.67%`）；
+   - 相对仅答案基线 `B3-triple`，`M1` 在准确率略优（`+1.44pp`）的同时显著提升总体与 3 项 OOD 切分的 Evidence F1（总差 **`+0.0161*`**）、把幻觉未知 ID 率压低 **57%**（`2.06% → 0.89%`），并录得全场最高视觉依赖降幅（`image − text_only = +70.83pp*`，`image − random_image = +70.44pp*`）。
+3. **Counterfactual Reward（`M2`）揭示“域内最优化 vs 域外多步泛化”互补权衡**：
+   - 域内 Stage 10 上，`M2` 受同下标单 rollout 跨样本配对噪声影响较 `M1` 回落 **`-2.17pp*`**；
+   - 但在完全独立的外部多步基准 **We-Math 1.0 `testmini`**（1,740 题 / 525 复合题）上，`M2` 反而在三组 RL 中表现最优——多步复合题显著击败 `M1`（**`+2.67pp*`**）与 `B3-triple`（**`+2.86pp*`**），泛化不足率 `IG` 显著低于 `M1`（**`-2.67pp*`**），`Score(Loose)` 达全场最高 **`59.14%`**，并将 SFT 丢失的 3 步难题 `S3` 从 `40.00%` 完整恢复至 **`46.06%`**；同时全部后训练模型均将 We-Math 均长压缩 **41%**（`211 → 123–125 tok`）、截断率压低 5–6 倍。
+4. **诚实边界**：密集双类计数任务（`count_by_color_shape`）经 RL 拉回至 `62.67%` 但尚未追平 `B0`（`79.33%`）；单随机种子复验、修复阈值的新版 `B4` 以及将 `M2` 改为跨 rollout 期望配对均列入后续改进方向。
 
-五轮均从固定 revision `ebb281ec70b05090aa6165b016eac8ec08e71b17` 的 Qwen3-VL-4B-Instruct 新建语言侧 LoRA，冻结视觉侧；每轮训练 7,200 条、1 epoch，约 113 次更新。依次对照标准轨迹、缩短计数分析、单对象换色、证据按类排序、类别换行。
+---
 
-| 已实测结果 | 数值与口径 |
-|---|---|
-| B0 → 第一轮正式正常图原题准确率 | 390/600 → 456/600，65% → 76% |
-| 第一轮 → 第二轮正式截断 | 36/1,800 → 19/1,800，门槛最多 18 条 |
-| 第五轮 validation 原题准确率 | 167/200，低于候选初筛线 168/200 |
-| 第五轮计数原题答案与证据同时正确 | 31/50，第二轮 29/50、第四轮 31/50 |
-| 第五轮全变体截断 | 1/600 |
+## 核心实验总表
 
-第一轮保留为正式 SFT 基线，第二轮保留为紧凑写法对照，第三至第五轮记录 validation 结果。阶段六已验证漏列、多列、重复 ID、等差漏报和书面小计矛盾。逐类小计支持性和证据完整性单独记录。第五轮详细评分与离线核验汇总已随仓库归档，模型、图片、完整预测和云端压缩包存放于本地或云端实验目录。[第五轮评分](reports/stage5_round5_results.md) · [阶段六评分汇总](reports/stage6_reward_validation.json)
+### 1. Stage 10 内部正式评测（5 模型 × 3 条件 × 1,800 题 = 27,000 条）
 
-SFT 已实现程序验证轨迹、assistant-only 图文监督、LLM-only LoRA、梯度/长度审计、JSONL 与 SwanLab 指标、保存重载与续训，以及同协议 B0/B1 评测和成对验收。操作命令见 [阶段五 SFT 指南](docs/stage5_sft.md)，代码实现历史见 [阶段五实现记录](reports/stage5_summary.md)。
+| 模型 | 原题 Acc (600) | 全变体 Acc (1,800) | Evidence F1 / EvEM | Pair / Triplet Acc | `test_difficulty` (D5) | 视觉依赖 (`img−txt` / `img−rnd`) |
+|---|---:|---:|---:|---:|---:|---:|
+| **`B0`**（冻结口径 / 去 `deg/°` 诊断） | `65.50%` / `80.50%` | `67.17%` / `82.00%` | `0.7813` / `43.56%` | `60.42%` / `57.17%` | `48.67%` | `+56.28pp*` / `+62.44pp*` |
+| **`B1`**（SFT Round 2 合并底座） | `73.17%` | `73.39%` | `0.9082` / `66.11%` | `67.83%` / `63.33%` | `39.33%` | `+65.50pp*` / `+63.00pp*` |
+| **`B3-triple`**（仅答案 GRPO） | `79.00%` | `79.17%` | `0.9160` / `67.89%` | `74.33%` / `70.50%` | `50.00%` | `+69.50pp*` / `+68.72pp*` |
+| **`M1`**（`+Evidence` GRPO） | **`80.50%`** | **`80.61%`** | **`0.9320`** / **`73.56%`** | **`75.58%`** / **`71.67%`** | **`52.00%`** | **`+70.83pp*`** / **`+70.44pp*`** |
+| **`M2`**（`+Ev+CF` GRPO） | `78.33%` | `78.44%` | `0.9282` / `72.33%` | `73.00%` / `69.50%` | `46.67%` | `+69.17pp*` / `+67.61pp*` |
 
-当前 SFT 数据为 `datasets/generated/stage5_sft_v002`：训练轨迹已从 3,600 条扩到 **7,200 条（2,400 个反事实组）**，验证集仍为 600 条，五个测试集合计仍为 1,800 条。旧题目与图片保留，只追加训练组；生成配置见 [stage3_train7200.yaml](configs/data/stage3_train7200.yaml)，复核记录见 [训练集扩容报告](reports/training_expansion_v002.md)。新轨迹引用 `datasets/generated/stage3_train7200_v002` 中的图片，上传云端时需要一并保留。
+![Stage 10 主结果与帕累托前沿](reports/figures/fig2_stage10_main_results.png)
 
-阶段四已完成真实 B0，以及第一轮 B1 的正常图、纯文字和随机图对照。第一轮 100 条已填核验中，6 条由用户核验、94 条由 Codex 辅助核验，核验来源按实际记录解释。评测支持冻结协议、答案/证据/反事实指标、组级置信区间、分层报告与效率/截断统计。操作命令见 [阶段四评测说明](docs/stage4_evaluation.md)，云端结果见 [第一轮完整复盘](reports/stage5_round1_diagnostic_retrospective.md)。
+### 2. We-Math 1.0 `testmini` 外部正式评测（5 模型 × 1,740 题 = 8,700 条）
 
-阶段 3 的 CPU 数据链路已实现：四个任务族、难度 1–5、组级切分、四种源外测试、文本先验诊断和质量报告。默认发布为 2,000 道原题及其两个反事实，共 6,000 条图片记录。真实模型的有图/text-only 对照需要在有模型权重的环境运行，完成后才能确认视觉依赖验收。阶段 2 的原入口和数据格式继续可用。
+| 模型 | 解析率 / 截断率 / 均长 | `Score (Strict)` | `Score (Loose)` | 全 1,740 Acc | `S1` / `S2` / **`S3`** | `CM` ↑ / `IK` ↓ / `IG` ↓ / `RM` ↓ |
+|---|---|---:|---:|---:|---:|---:|
+| **`B0`** | `86.7%` / `13.3%` / `211 tok` | `43.62%` | `58.29%` | `66.38%` | `71.6%` / `58.1%` / `46.1%` | `37.0%` / `32.4%` / `13.3%` / `31.9%` |
+| **`B1`** | **`97.9%`** / **`2.1%`** / **`123 tok`** | **`44.19%`** | `58.48%` | **`67.36%`** | **`73.7%`** / **`58.3%`** / `40.0%` | `36.2%` / **`31.4%`** / `16.0%` / **`31.2%`** |
+| **`B3-triple`** | `97.6%` / `2.4%` / `125 tok` | `41.90%` | `56.57%` | `66.03%` | `72.8%` / `54.2%` / `41.8%` | `33.5%` / `33.0%` / `16.8%` / `33.3%` |
+| **`M1`** | `97.5%` / `2.5%` / `124 tok` | `41.81%` | `58.00%` | `66.55%` | `73.5%` / `53.6%` / `43.6%` | `33.0%` / `31.8%` / `17.7%` / `34.7%` |
+| **`M2`** | `97.8%` / `2.2%` / `125 tok` | `42.38%` | **`59.14%`** | `67.07%` | `73.1%` / `56.4%` / **`46.1%`** | `34.9%` / `31.8%` / **`15.0%`** / `34.4%` |
 
-## 阶段 3 操作入口
+![We-Math 外部评测与域内域外权衡](reports/figures/fig4_wemath_external_eval.png)
 
-完整设计、难度定义、切分配额和云端操作见 [阶段三操作说明](docs/stage3_data_engine.md)，本次实际结果见 [阶段三总结](reports/stage3_summary.md) 和 [数据质量报告](reports/data_report_stage3_v001.md)。
+---
 
-```bash
-python scripts/generate_stage3.py --output-dir datasets/generated/stage3_smoke_80 --num-base-samples 80
-python scripts/generate_stage3.py --output-dir datasets/generated/stage3_2000
-python scripts/generate_stage3.py --output-dir datasets/generated/stage3_2000 --validate-only
-python scripts/run_inference.py --input-jsonl datasets/generated/stage3_2000/splits/test_iid.jsonl --dry-run
-python scripts/run_inference.py --input-jsonl datasets/generated/stage3_2000/text_only/test_iid.jsonl --text-only --dry-run
-```
-
-已有输出目录不会被覆盖；本地若已有本次生成的数据，直接运行 `--validate-only`，再次生成请换目录。Windows 终端遇到中文或数学符号编码问题时使用 `python -X utf8 ...`。计数单位为原始问题/反事实组，默认每类 500 组；难度 5 的 100 组全部保留在 `test_difficulty`，不会进入训练或调参集。
-
-## 数据生成（阶段 2，CPU 即可）
-
-只生成数据时，无需安装模型和 GPU 依赖：
-
-```bash
-python -m pip install -r requirements-data.txt
-```
-
-先生成 10 个原始样本做检查，再生成 100 个原始样本：
-
-```bash
-python scripts/generate_data.py --output-dir datasets/generated/stage2_smoke_10 --num-base-samples 10
-python scripts/generate_data.py --output-dir datasets/generated/stage2_100 --num-base-samples 100
-```
-
-`--num-base-samples` **只计算原始样本**。每个原图另带一个相关反事实和一个无关反事实，因此上述两次运行分别输出 **30 条、300 条记录及对应 PNG**。输出目录必须不存在；已有数据不会被覆盖，重跑时请使用新的目录。默认配置为 `configs/data/stage2.yaml`，可用 `--config`、`--seed` 覆盖。第一版支持难度 1、2，暂不做阶段三的源外切分。
-
-| 任务族 | 答案来源 | 最小证据 | 相关反事实 |
-| --- | --- | --- | --- |
-| `count_by_color_shape` | 按颜色和形状筛选后计数 | 所有匹配对象 | 新增一个匹配对象 |
-| `spatial_relation` | 比较目标与参照物的坐标 | 目标及参照物 | 交换两者位置 |
-| `supplementary_angle` | `180 - 图中已知角度` | 已知角、直线 | 改变已知角并重新绘图 |
-
-三个任务的无关反事实均改变背景颜色，答案及证据保持不变。图中显示对象 ID，供模型引用。角度数值仅出现在图片中；空间关系只使用明确的水平/垂直布局。计数原图含 1–5 个目标，相关变体含 2–6 个目标，暂不包含零计数题，保持证据集合非空。
-
-每次生成得到：
+## 仓库目录结构
 
 ```text
-datasets/generated/stage2_100/
-├── images/                  每条记录一张 PNG
-├── samples.jsonl            场景图、问题、答案、证据、答案程序及反事实组
-├── run.json                 有效配置、种子、数据版本、Git 状态、环境和运行状态
-└── validation_report.json   数量/答案分布及逐项一致性验证结果
+qwen3-vl-posttrain/
+├── configs/                # 数据生成、推理、SFT 与 verl GRPO 配置文件
+├── data_engine/            # 场景图、4类任务生成器、Pillow渲染器、反事实干预与一致性校验
+├── datasets/               # 生成数据（本地 9,600 图）与固定版本 We-Math 外部数据集
+├── rewards/                # 五项可验证奖励单一真相源（answer / evidence / cf / format / length）
+├── training/               # SFT 训练器与 verl GRPO 多模态/反事实配对适配模块
+├── evaluation/             # 输出解析器、多条件推理引擎、反事实指标与组级 Bootstrap CI
+├── scripts/
+│   ├── generate_stage3.py             # 阶段 3 场景图与反事实数据生成及 --validate-only 校验
+│   ├── stage6.py                      # 阶段 6 CPU 离线奖励压力测试与投机对照
+│   ├── stage10.py                     # Stage 10 评测与配对评分入口
+│   └── stage11_analyze_and_plot.py    # 阶段 11 纯离线分析、案例抽取与全套 5 张 300-DPI 主图生成
+├── tests/                  # 158+ 项单元测试与集成测试
+├── docs/                   # 执行手册、数据卡、模型卡、面试材料及各阶段操作文档
+├── reports/
+│   ├── final_technical_report_qwen3vl_posttrain.md   # 13 节最终技术报告
+│   └── figures/                                      # 全套 5 张高清主图与分析汇总 JSON
+└── artifacts/              # 本地已通过 SHA-256 校验的训练权重备份与 35,700 条评测产物（Git 忽略大文件）
 ```
 
-`samples.jsonl` 中 `image_path` 相对于清单文件所在目录。真值字段既位于记录顶层，也复制到 `metadata`，以便现有推理流程保留真值；`scene_graph` 可独立重新渲染，`object_regions` 保存对象及 ID 标签的图像区域，`image_sha256` 用于检测图片变化。答案程序是受限操作列表，不执行任意代码。完整字段及设计见 [阶段二说明](docs/stage2_data_engine.md)。
+---
 
-生成时立即验证每条样本及每个反事实组，保存后还会读回全部 PNG，与场景图重新渲染的像素逐一比对。可以独立复核已有数据：
+## 快速本地离线复现命令（无需 GPU）
 
 ```bash
-python scripts/generate_data.py --output-dir datasets/generated/stage2_100 --validate-only
+# 1. 一键复现阶段 11 全套 5 张 300-DPI 主图与分析汇总 JSON（纯离线，~10 秒）
+python -X utf8 scripts/stage11_analyze_and_plot.py
+
+# 2. 运行全量单元测试（覆盖数据引擎、输出解析、奖励防投机、评测与训练适配）
+python -X utf8 -m unittest discover -s tests -v
+
+# 3. 离线验证阶段 3 正式 9,600 张图像数据一致性（不覆盖既有数据）
+python -X utf8 scripts/generate_stage3.py --output-dir datasets/generated/stage3_train7200_v002 --validate-only
+
+# 4. 离线复现阶段 6 五项奖励压力测试与反投机审计（CPU ~1.5 万条/秒）
+python -X utf8 -m unittest discover -s tests -p test_stage6_rewards.py -v
 ```
 
-接入现有推理入口，先执行无需模型的检查：
-
-```bash
-python scripts/run_inference.py --input-jsonl datasets/generated/stage2_100/samples.jsonl --dry-run
-```
-
-实际模型推理时去掉 `--dry-run`，添加 `--output-jsonl results/stage2_base_model.jsonl`。测试使用标准库 `unittest`，无需额外安装 pytest：
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-固定配置和种子可复现相同 JSONL 和 PNG；像素级复现需保持 Pillow 版本及字体一致，`run.json` 的运行时间不参与复现比较。生成目录已被 Git 忽略。程序验证通过率表示数据内部一致性，不能替代模型评测准确率和人工图片检查。
-
-## 推理环境
-
-本地代码检查使用 Conda 环境 `D:\anaconda\envs\pytorch`。云服务器应创建独立环境，并根据服务器 CUDA 版本选择对应的 PyTorch 安装源，再安装其余依赖：
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-当前依赖固定为 PyTorch 2.10.0、Transformers 5.3.0 和 Accelerate 1.13.0；已核验本地 AutoModel 映射为 `Qwen3VLForConditionalGeneration`。正式 4B 基线与五轮 SFT 已在 Linux CUDA 环境执行。复现实验使用固定 revision `ebb281ec70b05090aa6165b016eac8ec08e71b17`，并核对各轮配置与环境快照。
-
-默认图片预算为 262,144–1,048,576 像素，对应约 256–1024 个视觉 token；这是面积而非边长，Qwen3-VL 按 `16 × 2 = 32` 像素单元处理图片。程序直接设置实际 image processor 的 `size`，在生成前校验图像 patch、网格与视觉占位 token 一致性。推理结果包含实际 `visual_tokens`、`image_grid_thw`、`processed_image_sizes`；运行快照记录 processor/tokenizer 类型、有效图片预算和模板哈希。抽查缩放后的数字、ID 和细线，不能只看原图。
-
-迁移详情及云端复验见 [Qwen3-VL 迁移说明](docs/qwen3_vl_migration.md)。默认 4B Instruct；低成本调试可传 `--model Qwen/Qwen3-VL-2B-Instruct`，使用独立输出目录并重建该模型的基线。
-
-## 单图推理
-
-先检查配置、图片和最终提示词，不加载模型：
-
-```bash
-python scripts/run_inference.py \
-  --image path/to/image.png \
-  --question "图中有多少个红色圆形？" \
-  --dry-run
-```
-
-运行模型并保存结构化结果：
-
-```bash
-python scripts/run_inference.py \
-  --image path/to/image.png \
-  --question "图中有多少个红色圆形？" \
-  --sample-id count_circle_000001 \
-  --output-jsonl results/qwen3vl4b_single_image.jsonl
-```
-
-## JSONL 批量推理
-
-输入清单中的相对图片路径以清单文件所在目录为基准：
-
-```json
-{"sample_id":"count_circle_000001","image_path":"../images/count_circle_000001.png","question":"图中有多少个红色圆形？","metadata":{"answer":"3"}}
-```
-
-运行批量推理：
-
-```bash
-python scripts/run_inference.py \
-  --input-jsonl datasets/manifests/manual_10.jsonl \
-  --output-jsonl results/qwen3vl4b_base_model_10.jsonl
-```
-
-中断后继续时使用 `--resume`。程序会跳过已有的成功样本，并重新尝试失败样本。模型或像素预算变化时会拒绝续跑；本次迁移请使用新的 `qwen3vl4b_` 结果文件：
-
-```bash
-python scripts/run_inference.py \
-  --input-jsonl datasets/manifests/manual_10.jsonl \
-  --output-jsonl results/qwen3vl4b_base_model_10.jsonl \
-  --resume
-```
-
-默认配置位于 `configs/inference/base.yaml`。每次运行会为每个样本保存回答、耗时、输入/输出 token 数和各 GPU 峰值显存，并在结果旁生成 `.log` 与 `.run.json` 文件，记录有效配置、Git commit、模型 revision、Python/CUDA/GPU 和核心依赖版本。
-
-## 输出解析（阶段 1.3）
-
-新推理结果的每条 JSONL 记录包含 `parsed`：
-
-```json
-{"evidence":["object_1","object_3"],"analysis":"简短推理","answer":"65","answer_raw":"65 度","answer_unit":"度","parse_success":true,"errors":[]}
-```
-
-解析器要求 `<evidence>`、`<analysis>`、`<answer>` 各出现一次且顺序正确。缺少/重复标签、空字段、多答案及标签外多余文字会返回 `parse_success=false` 和错误代码；原始 `response` 始终保留。带单位的数值答案会去掉单位作为标准答案，同时保存 `answer_raw` 与 `answer_unit`。
-
-已有推理结果无需重新运行模型，可单独解析：
-
-```bash
-python scripts/parse_outputs.py \
-  --input-jsonl results/qwen3vl4b_base_model_10.jsonl \
-  --output-jsonl results/qwen3vl4b_base_model_10.parsed.jsonl
-```
-
-也可以使用 `--text` 解析单条输出。这个解析器只检查结构与答案唯一性，不判断答案是否正确；准确率与证据真值比较在后续评测阶段实现。
-
-## 基线行为记录（阶段 1.4）
-
-在云端完成推理后，用同一份带 `answer`（顶层或 `metadata.answer`）的清单与推理结果离线生成记录，无需再次加载模型：
-
-```bash
-python scripts/record_baseline.py \
-  --manifest datasets/manifests/manual_10.jsonl \
-  --inference-jsonl results/qwen3vl4b_base_model_10.jsonl \
-  --output-dir results/baseline_10_report
-```
-
-输出目录必须不存在；会生成 `records.jsonl`（保留完整推理记录和重新解析结果）、`table.csv`（方便人工检查）和 `summary.json`（计数、严格准确率、有效答案准确率及输入 SHA256）。清单中的 `sample_id` 必须唯一，推理结果允许失败后重试，但拒绝多次成功或混入清单外样本。缺失、推理异常、格式错误、答案错误分别记录，不能混为“答错”。`strict_accuracy` 以清单全体为分母；`valid_answer_accuracy` 只以格式有效的答案为分母。已有推理文件里若带 `parsed`，会与原文重新解析的结果核对，防止旧解析结果混入。
-
-可选的人工观察清单每行形如：
-
-```json
-{"sample_id":"count_circle_000001","visual_use_observation":"apparent_reference","notes":"提到了图中对象的颜色"}
-```
-
-通过 `--annotations-jsonl path/to/review.jsonl` 传入。观察值为 `apparent_reference`、`no_visible_reference`、`uncertain`；未标注为 `not_assessed`。表中的 `image_dependence_assessment` 始终为 `not_determined`：这些观察只描述输出文本的表象，**不能证明模型真的看图**。后续应通过图像移除/文本对照及反事实配对实验评估视觉依赖性。阶段 1 的 10 张人工图片目前尚未随仓库提供；本脚本不生成虚构图像、真值或模型结果。相同记录程序可复用于后续批量推理。
+> 详细的云端 SFT、verl GRPO 与线性加速推理复现命令请参阅 [`docs/stage5_sft.md`](docs/stage5_sft.md)、[`docs/stage7_grpo.md`](docs/stage7_grpo.md)、[`docs/model_card.md`](docs/model_card.md) 与 [`reports/stage11_delivery_handoff_20261125.md`](reports/stage11_delivery_handoff_20261125.md)。

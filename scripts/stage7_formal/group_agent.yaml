@@ -1,0 +1,2 @@
+- name: stage8_single_turn
+  _target_: group_agent.GroupSingleTurn

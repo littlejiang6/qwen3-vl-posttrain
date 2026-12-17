@@ -6,102 +6,127 @@ data:
   train_batch_size: 4
   val_batch_size: 4
   dataloader_num_workers: 0
-  max_prompt_length: 3840
+  max_prompt_length: 1024
   max_response_length: 256
   seed: 42
   image_patch_size: 16
   validation_shuffle: false
   filter_overlong_prompts: false
   truncation: error
-  custom_cls:
+  custom_cls:   #custom_cls 指定自定义的数据集处理类。
     path: ${oc.env:STAGE7_REPO}/training/verl_dataset.py
     name: Stage7Dataset
 
 algorithm:
-  adv_estimator: grpo
-  norm_adv_by_std_in_grpo: true
-  use_kl_in_reward: false
+  adv_estimator: grpo   #指定优势估计方法
+  norm_adv_by_std_in_grpo: true   #控制是否用标准差缩放优势。
+  use_kl_in_reward: false     #控制是否把 KL 惩罚放进奖励。
 
 actor_rollout_ref:
   model:
-    enable_gradient_checkpointing: true
-    use_remove_padding: false
-    lora_rank: 16
+    enable_gradient_checkpointing: true     #开启梯度检查点
+    use_remove_padding: false         #关闭去除 padding 的计算优化。
+    lora_rank: 16               #设置 LoRA 的秩，也就是低秩分支的中间维度，注意这里强化学习也是按照LoRA的方法
     lora_alpha: 32
-    target_modules: [q_proj, k_proj, v_proj, o_proj]
+    target_modules: '^model\.language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|o_proj)$'
     override_config:
       attn_implementation: sdpa
+      max_position_embeddings: 4096
   actor:
-    strategy: fsdp2
-    freeze_vision_tower: true
-    ppo_mini_batch_size: 4
-    ppo_micro_batch_size_per_gpu: 1
-    ppo_epochs: 1
+    strategy: fsdp2       #使用 PyTorch FSDP2 管理分布式训练。多卡时可分片存储参数、梯度和优化器状态，减少每张卡的显存负担
+    freeze_vision_tower: true     #冻结视觉塔的参数，继续用它提取图像特征，但不更新它的权重
+    ppo_mini_batch_size: 4      #一次优化器更新使用的数据量配置；这个 verl 版本会按每题回答数量进行换算
+    ppo_micro_batch_size_per_gpu: 1       #每张 GPU 一次前向、反向计算处理 1 条回答轨迹，通过梯度累积组成完整 mini batch
+    ppo_epochs: 1       #	对当前这一批生成的数据训练 1 遍，然后重新采集回答
     use_kl_loss: true
-    kl_loss_coef: 0.001
-    kl_loss_type: low_var_kl
-    loss_agg_mode: token-mean
+    kl_loss_coef: 0.001     #KL损失的权重
+    kl_loss_type: low_var_kl    #用名为 low_var_kl 的 KL 估计方式，对应实现中的 K3 估计器
+    loss_agg_mode: token-mean     #	每次损失聚合时，按有效回答 token 求平均，排除 padding 等无效位置
     entropy_coeff: 0.0
-    clip_ratio: 0.2
-    clip_ratio_low: 0.2
-    clip_ratio_high: 0.2
-    grad_clip: 1.0
+    clip_ratio: 0.2         #	PPO 概率比裁剪的默认幅度；未单独指定上下界时使用它
+    clip_ratio_low: 0.2     #下界
+    clip_ratio_high: 0.2    #上界
+    grad_clip: 1.0    #梯度裁剪
     optim:
-      lr: 1.0e-6
+      lr: 1.0e-6    #学习率
     fsdp_config:
-      model_dtype: bf16
-      param_offload: true
-      optimizer_offload: true
+      model_dtype: bf16     #使用 BF16 加载模型权重，降低权重存储和相关计算的显存开销
+      param_offload: true     #在相应阶段将模型参数卸载到 CPU 内存，需要计算时再加载到 GPU
+      optimizer_offload: true     #将优化器状态，例如 Adam 的动量统计，卸载到 CPU 内存，更新时按需加载
   ref:
     log_prob_micro_batch_size_per_gpu: 1
   rollout:
     name: vllm
-    mode: async
-    tensor_model_parallel_size: 1
-    n: 4
-    temperature: 0.8
-    top_p: 1.0
-    top_k: -1
-    calculate_log_probs: true
-    logprobs_mode: processed_logprobs
-    log_prob_micro_batch_size_per_gpu: 1
-    load_format: safetensors
-    layered_summon: true
-    enforce_eager: true
-    enable_prefix_caching: false
+    mode: async     #使用异步接口提交生成请求并接收结果，多个请求可以同时等待生成。
+    #比如，同一道题要采样 4 个回答（n: 4）。假设分别提交 4 个请求：
+    #- 同步等待时，程序提交第 1 个请求，等它生成完整回答，再提交第 2 个。
+    #- 异步提交时，程序可以先后提交这 4 个请求，让它们同时处于等待或生成状态。vLLM 根据显存和调度情况，决定哪些请求能一起计算。
+
+    tensor_model_parallel_size: 1 #	每个 rollout 实例的张量并行度为 1，即模型的张量计算无需跨 GPU 拆分。这个 1 描述单个实例，整个训练任务可以使用多张 GPU。
+    n: 4      #	对同一个输入采样 4 条完整回答
+    temperature: 0.8      #	每一步把候选 token 的 logits 除以 0.8，再通过 softmax 得到概率。相比温度 1.0，高分 token 更容易被选中，同时保留随机性。
+    top_p: 1.0        #关闭按累计概率截断。例如设为 0.9 时，会从概率最高的 token 开始保留，直到累计概率达到 90%。
+    top_k: -1       #	关闭按排名截断。例如设为 20 时，每一步只从得分最高的 20 个 token 中采样。
+    calculate_log_probs: true     #	让 rollout 返回每个实际生成的 token 的对数概率。
+    logprobs_mode: processed_logprobs     #返回经过温度等采样规则处理后的对数概率
+    log_prob_micro_batch_size_per_gpu: 1      #在训练端需要重新计算策略的 log probability 且使用固定微批时，每张 GPU 每次前向处理 1 条回答序列。
+
+    load_format: safetensors      #vLLM 启动时从 .safetensors 文件加载基础模型权重。阶段七先加载基座 B1，训练过程中再接收更新后的 LoRA 参数。
+    layered_summon: true      #当训练端把 LoRA 同步给 vLLM 时，按模型层逐层收集所需的 FSDP 参数。这样可以降低同步权重时的峰值显存
+    enforce_eager: true       #	强制 vLLM 使用 eager 模式执行推理，关闭 CUDA Graph 的捕获和回放。这样省去了计算图捕获的开销，但逐 token 生成的吞吐可能降低
+    #eager 模式可以理解成“程序执行到哪个算子，就把哪个算子提交给 GPU”。比如模型生成下一个 token，需要做矩阵乘法、计算注意力。这些操作由 CPU 在运行时陆续提交
+    #GPU 负责计算。CPU 提交后可以继续往下走，无需等每个操作算完。
+
+    #为什么这会影响生成速度？假设模型连续生成 100 个 token，每一步都要执行一套相似的 GPU 操作。
+    #- eager 模式下，每一步，CPU 都要重新发起这些操作。
+    #- CUDA Graph 模式下，对于形状和执行流程匹配的步骤，可以提前把一串 GPU 操作及其依赖关系记录成图，之后由 CPU 发起一次“回放”。
+    #每个新 token 仍然要重新计算，省下的是 CPU 反复提交操作的开销。
+
+
+    enable_prefix_caching: false    #关闭跨请求的前缀缓存复用。同一道题采样 4 次时，即使输入前缀相同，也不会通过这项功能复用前缀的计算结果。
+    #每条回答在自身逐 token 生成时仍会使用 KV cache。
     gpu_memory_utilization: 0.48
-    max_model_len: 4096
-    max_num_seqs: 4
+    max_model_len: 4096       #输入和已生成回答合计最多占 4096 个 token 位置。对 Qwen3-VL，图像在模型输入里占用的位置也计入上下文。
+    max_num_seqs: 4           #	vLLM 每轮最多处理 4 条序列。这 4 条可以来自同一道题，也可以来自不同题。
     max_num_batched_tokens: 4096
     val_kwargs:
       temperature: 0
       do_sample: false
-      n: 1
+      n: 1      #每个验证输入只生成 1 条回答
     agent:
-      num_workers: 1
+      num_workers: 1      #启动 1 个 agent worker，负责组织输入、提交生成请求和收集结果。一个 worker 可以异步处理多个请求，因此它与 max_num_seqs: 4 可以同时成立。
       default_agent_loop: stage7_single_turn
+      #默认使用项目定义的单轮生成流程。每次给模型一个输入，生成一条回答，并记录样本 ID、GRPO 分组 UID 和本次回答的唯一 ID，方便后续将回答与原题对应起来。
+
       agent_loop_config_path: ${oc.env:STAGE7_REPO}/configs/verl/agent.yaml
+      #从环境变量 STAGE7_REPO 取得仓库根目录，再读取 configs/verl/agent.yaml。该文件把名字 stage7_single_turn
+      #映射到 Python 类 training.verl_agent.Stage7SingleTurn。
 
 reward_model:
-  enable: false
-  use_reward_loop: false
+  enable: false   #无需额外加载一个模型来评价回答。项目有标准答案，可以直接用代码判分。
+  use_reward_loop: false        #关闭 verl 的 Reward Loop 执行流程。这份配置通过下面指定的 Stage7RewardManager 处理一批已经生成的回答
   reward_kwargs:
-    method: B3
-    eos_ids: [151645, 151643]
+    method: B3        #	传给奖励管理器的打分方案。
+    eos_ids: [151645, 151643]     #奖励代码认可的两个结束标记 ID。它用回答的最后一个 token 判断是否因长度上限被截断。
 reward_manager:
-  source: importlib
-  name: Stage7RewardManager
+  source: importlib         #让 verl 在运行时通过 Python 的导入机制加载项目自定义的奖励管理器。
+  name: Stage7RewardManager       #指定要实例化的 Python 类名。这个类负责读取回答和标准答案、调用评分函数，并把分数交给训练器。
   module:
-    path: ${oc.env:STAGE7_REPO}/training/verl_reward.py
+    path: ${oc.env:STAGE7_REPO}/training/verl_reward.py         #	指定这个类所在的文件。`${oc.env:STAGE7_REPO}` 会替换成环境变量中的仓库根目录，最终定位到 training/verl_reward.py
 
 trainer:
   project_name: qwen3vl_stage7
-  n_gpus_per_node: 1
-  nnodes: 1
-  use_legacy_worker_impl: enable
-  logger: [console, file]
-  val_before_train: true
-  test_freq: 10
-  save_freq: 10
+  n_gpus_per_node: 1        #每台训练机器使用 1 张 GPU
+  nnodes: 1       #使用一台机器
+  use_legacy_worker_impl: enable          #显式选择 verl 0.7.0 的旧版 worker 实现。它决定框架用哪套执行代码来运行训练任务
+  logger: [console, file]       #	训练指标同时输出到终端和文件。项目启动脚本将文件指标写入本次运行的 metrics.jsonl，终端输出另存为 console.log
+  val_before_train: true        #	第一次更新模型参数前，先跑一次验证，得到本次训练的起点指标。
+  test_freq: 50       #每 50 个全局训练步跑一次验证集
+  save_freq: 10       #	每 10 个全局训练步保存一次检查点，最后一个训练步也会保存。
   max_actor_ckpt_to_keep: 1
   total_epochs: 100
+
+ray_kwargs:
+  ray_init:
+    runtime_env:
+      worker_process_setup_hook: training.verl_runtime.setup_worker

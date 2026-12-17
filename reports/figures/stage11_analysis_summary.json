@@ -1,0 +1,534 @@
+{
+  "generated_by": "scripts/stage11_analyze_and_plot.py",
+  "figures": [
+    "reports/figures/fig1_training_dynamics.png",
+    "reports/figures/fig2_stage10_main_results.png",
+    "reports/figures/fig3_visual_dependence_and_tasks.png",
+    "reports/figures/fig4_wemath_external_eval.png",
+    "reports/figures/fig5_case_studies_board.png"
+  ],
+  "gpu_hours_verified": {
+    "new_b12_training": {
+      "B3-triple": 7.86,
+      "M1": 6.31,
+      "M2": 7.86
+    },
+    "new_b12_training_total": 22.03,
+    "stage10_eval_total": 38.51,
+    "stage10_by_condition": {
+      "image": 11.46,
+      "text_only": 16.19,
+      "random_image": 10.86
+    },
+    "wemath_eval_total": 14.85,
+    "wemath_by_arm": {
+      "B0": 3.7,
+      "B1": 2.38,
+      "B3-triple": 2.78,
+      "M1": 2.89,
+      "M2": 3.11
+    }
+  },
+  "old_lr1e6_final_norms": {
+    "B3-triple": 0.006126,
+    "M1": 0.006937,
+    "M2": 0.007065
+  },
+  "stage10_split_accuracy_ci95": {
+    "B0": {
+      "all": {
+        "est": 0.6717,
+        "low": 0.6367,
+        "high": 0.7044
+      },
+      "test_iid": {
+        "est": 0.7433,
+        "low": 0.6867,
+        "high": 0.795
+      },
+      "test_template": {
+        "est": 0.7167,
+        "low": 0.6333,
+        "high": 0.7933
+      },
+      "test_style": {
+        "est": 0.74,
+        "low": 0.6666,
+        "high": 0.81
+      },
+      "test_parameter": {
+        "est": 0.6,
+        "low": 0.52,
+        "high": 0.6867
+      },
+      "test_difficulty": {
+        "est": 0.4867,
+        "low": 0.4033,
+        "high": 0.5733
+      }
+    },
+    "B1": {
+      "all": {
+        "est": 0.7339,
+        "low": 0.7028,
+        "high": 0.7633
+      },
+      "test_iid": {
+        "est": 0.8333,
+        "low": 0.79,
+        "high": 0.875
+      },
+      "test_template": {
+        "est": 0.8267,
+        "low": 0.76,
+        "high": 0.89
+      },
+      "test_style": {
+        "est": 0.8267,
+        "low": 0.7633,
+        "high": 0.8833
+      },
+      "test_parameter": {
+        "est": 0.69,
+        "low": 0.6067,
+        "high": 0.77
+      },
+      "test_difficulty": {
+        "est": 0.3933,
+        "low": 0.31,
+        "high": 0.48
+      }
+    },
+    "B3-triple": {
+      "all": {
+        "est": 0.7917,
+        "low": 0.7628,
+        "high": 0.82
+      },
+      "test_iid": {
+        "est": 0.8833,
+        "low": 0.845,
+        "high": 0.9184
+      },
+      "test_template": {
+        "est": 0.8633,
+        "low": 0.8033,
+        "high": 0.9167
+      },
+      "test_style": {
+        "est": 0.8733,
+        "low": 0.82,
+        "high": 0.92
+      },
+      "test_parameter": {
+        "est": 0.7467,
+        "low": 0.6667,
+        "high": 0.8233
+      },
+      "test_difficulty": {
+        "est": 0.5,
+        "low": 0.41,
+        "high": 0.59
+      }
+    },
+    "M1": {
+      "all": {
+        "est": 0.8061,
+        "low": 0.7778,
+        "high": 0.8322
+      },
+      "test_iid": {
+        "est": 0.8917,
+        "low": 0.8567,
+        "high": 0.9267
+      },
+      "test_template": {
+        "est": 0.89,
+        "low": 0.8367,
+        "high": 0.94
+      },
+      "test_style": {
+        "est": 0.8667,
+        "low": 0.8133,
+        "high": 0.9167
+      },
+      "test_parameter": {
+        "est": 0.7767,
+        "low": 0.7033,
+        "high": 0.8433
+      },
+      "test_difficulty": {
+        "est": 0.52,
+        "low": 0.4333,
+        "high": 0.6034
+      }
+    },
+    "M2": {
+      "all": {
+        "est": 0.7844,
+        "low": 0.7567,
+        "high": 0.8117
+      },
+      "test_iid": {
+        "est": 0.8683,
+        "low": 0.83,
+        "high": 0.905
+      },
+      "test_template": {
+        "est": 0.8833,
+        "low": 0.8267,
+        "high": 0.9333
+      },
+      "test_style": {
+        "est": 0.8667,
+        "low": 0.81,
+        "high": 0.92
+      },
+      "test_parameter": {
+        "est": 0.7533,
+        "low": 0.68,
+        "high": 0.8234
+      },
+      "test_difficulty": {
+        "est": 0.4667,
+        "low": 0.38,
+        "high": 0.5533
+      }
+    }
+  },
+  "extracted_cases": [
+    {
+      "tag": "案例 A · D5 难题修复（M1 剔除幻觉 ID 反超 B1 / B3-triple）",
+      "sample_id": "s3_af1dbc5211859b6b_original",
+      "split": "test_difficulty",
+      "task_family": "supplementary_angle",
+      "difficulty": 5,
+      "question": "主图中直线上的相邻角合计为180度，求标有问号的角的度数（独立小图不属于主图）。",
+      "ground_truth_answer": "51",
+      "ground_truth_evidence": [
+        "o14",
+        "o32",
+        "o56",
+        "o62",
+        "o67"
+      ],
+      "image_path": "datasets/generated/stage3_train7200_v002/images/s3_af1dbc5211859b6b_original.png",
+      "arms": {
+        "B0": {
+          "correct": false,
+          "answer": "51 deg",
+          "evidence": [
+            "o62",
+            "o56",
+            "o32",
+            "o67"
+          ],
+          "evidence_f1": 0.8889,
+          "truncated": false,
+          "response": "<evidence>\no62, o56, o32, o67\n</evidence>\n\n<analysis>\n主图中直线上的相邻角合计为180度。从图中可见，o62、o56、o32、o67是位于直线一侧的相邻角，它们共同构成一个平角（180度）。因此，o62 + o56 + o32 + o67 = 180度。代入已知值：28 + 30 + 30 + 41 = 129度。因此，问号所代表的角o86 = 180 - 129 = 51度。\n</analysis>\n\n<answer>\n51 deg\n</answer>"
+        },
+        "B1": {
+          "correct": false,
+          "answer": "21",
+          "evidence": [
+            "o14",
+            "o28",
+            "o32",
+            "o56",
+            "o62",
+            "o67"
+          ],
+          "evidence_f1": 0.9091,
+          "truncated": false,
+          "response": "<evidence>\no14, o28, o32, o56, o62, o67\n</evidence>\n<analysis>\no14 是直线，对应平角为 180 度。读取图中 o28 的数值为 30。读取图中 o32 的数值为 30。读取图中 o56 的数值为 30。计算 30 + 30 + 30 = 90。读取图中 o62 的数值为 28。计算 90 + 28 = 118。读取图中 o67 的数值为 41。计算 118 + 41 = 159。计算 180 - 159 = 21。\n</analysis>\n<answer>\n21\n</answer>"
+        },
+        "B3-triple": {
+          "correct": false,
+          "answer": "62",
+          "evidence": [
+            "o14",
+            "o28",
+            "o32",
+            "o56",
+            "o62",
+            "o67"
+          ],
+          "evidence_f1": 0.9091,
+          "truncated": false,
+          "response": "<evidence>\no14, o28, o32, o56, o62, o67\n</evidence>\n<analysis>\no14 是直线，对应平角为 180 度。读取图中 o28 的数值为 30。读取图中 o32 的数值为 30。读取图中 o56 的数值为 30。读取图中 o62 的数值为 28。计算 30 + 30 + 30 + 28 = 118。计算 180 - 118 = 62。\n</analysis>\n<answer>\n62\n</answer>"
+        },
+        "M1": {
+          "correct": true,
+          "answer": "51",
+          "evidence": [
+            "o14",
+            "o32",
+            "o56",
+            "o62",
+            "o67"
+          ],
+          "evidence_f1": 1.0,
+          "truncated": false,
+          "response": "<evidence>\no14, o32, o56, o62, o67\n</evidence>\n<analysis>\no14 是直线，对应平角为 180 度。读取图中 o32 的数值为 30。读取图中 o56 的数值为 30。计算 30 + 30 = 60。读取图中 o62 的数值为 28。计算 60 + 28 = 88。读取图中 o67 的数值为 41。计算 88 + 41 = 129。计算 180 - 129 = 51。\n</analysis>\n<answer>\n51\n</answer>"
+        }
+      }
+    },
+    {
+      "tag": "案例 B · SFT 计数遗忘与残余编号循环截断（诚实失败分析）",
+      "sample_id": "s3_1c95ad6a32e19401_original",
+      "split": "test_iid",
+      "task_family": "count_by_color_shape",
+      "difficulty": 4,
+      "question": "请观察图片，计算（左框内红色圆形的数量 − 左框内黄色正方形的数量）。",
+      "ground_truth_answer": "2",
+      "ground_truth_evidence": [
+        "o2",
+        "o40",
+        "o46",
+        "o54",
+        "o63",
+        "o90",
+        "o91"
+      ],
+      "image_path": "datasets/generated/stage3_train7200_v002/images/s3_1c95ad6a32e19401_original.png",
+      "arms": {
+        "B0": {
+          "correct": true,
+          "answer": "2",
+          "evidence": [
+            "o91",
+            "o54",
+            "o2",
+            "o90",
+            "o46",
+            "o40"
+          ],
+          "evidence_f1": 0.9231,
+          "truncated": false,
+          "response": "<evidence>\no91, o54, o2, o90, o46, o40\n</evidence>\n\n<analysis>\n左框内共有4个红色圆形（o91, o54, o2, o90），共有2个黄色正方形（o46, o40）。因此，差值为4 - 2 = 2。\n</analysis>\n\n<answer>\n2\n</answer>"
+        },
+        "B1": {
+          "correct": false,
+          "answer": "1",
+          "evidence": [
+            "o2",
+            "o46",
+            "o54",
+            "o63",
+            "o90",
+            "o91",
+            "o94",
+            "o95"
+          ],
+          "evidence_f1": 0.8,
+          "truncated": false,
+          "response": "<evidence>\no2, o46, o54, o63, o90, o91, o94, o95\n</evidence>\n<analysis>\n左框中红色圆形3个，黄色正方形2个；3 - 2 = 1。\n</analysis>\n<answer>\n1\n</answer>"
+        },
+        "B3-triple": {
+          "correct": false,
+          "answer": "1",
+          "evidence": [
+            "o2",
+            "o46",
+            "o54",
+            "o63",
+            "o90",
+            "o91",
+            "o94",
+            "o95"
+          ],
+          "evidence_f1": 0.8,
+          "truncated": false,
+          "response": "<evidence>\no2, o46, o54, o63, o90, o91, o94, o95\n</evidence>\n<analysis>\n左框中红色圆形3个，黄色正方形2个；3 - 2 = 1。\n</analysis>\n<answer>\n1\n</answer>"
+        },
+        "M1": {
+          "correct": false,
+          "answer": "",
+          "evidence": [],
+          "evidence_f1": 0.0,
+          "truncated": true,
+          "response": "<evidence>\no46, o54, o90, o91, o94, o95, o96, o97, o98, o99, o100, o101, o102, o103, o104, o105, o106, o107, o108, o109, o110, o111, o112, o113, o114, o115, o116, o117, o118, o119, o120, o121, o122, o123, o124, o125, o126, o127, o128, o129, o130, o131, o132, o133, o134, o135, o136, o137, o138, o139, o140, o141, o1"
+        },
+        "M2": {
+          "correct": false,
+          "answer": "1",
+          "evidence": [
+            "o2",
+            "o46",
+            "o54",
+            "o90",
+            "o91",
+            "o94",
+            "o40",
+            "o63"
+          ],
+          "evidence_f1": 0.9333,
+          "truncated": false,
+          "response": "<evidence>\no2, o46, o54, o90, o91, o94, o40, o63\n</evidence>\n<analysis>\n左框中红色圆形3个，黄色正方形2个；3 - 2 = 1。\n</analysis>\n<answer>\n1\n</answer>"
+        }
+      }
+    },
+    {
+      "tag": "案例 C · 参数外推计数：M1 精准修复 vs M2 引入额外对象致错",
+      "sample_id": "s3_6918ba21dbcf261a_original",
+      "split": "test_parameter",
+      "task_family": "count_by_color_shape",
+      "difficulty": 3,
+      "question": "计算（图中黄色圆形的数量 + 图中蓝色正方形的数量）。",
+      "ground_truth_answer": "11",
+      "ground_truth_evidence": [
+        "o13",
+        "o22",
+        "o25",
+        "o29",
+        "o34",
+        "o48",
+        "o76",
+        "o79",
+        "o86",
+        "o87",
+        "o92"
+      ],
+      "image_path": "datasets/generated/stage3_train7200_v002/images/s3_6918ba21dbcf261a_original.png",
+      "arms": {
+        "B0": {
+          "correct": true,
+          "answer": "11",
+          "evidence": [
+            "o34",
+            "o29",
+            "o86",
+            "o48",
+            "o79",
+            "o25",
+            "o76",
+            "o22",
+            "o92",
+            "o87",
+            "o13"
+          ],
+          "evidence_f1": 1.0,
+          "truncated": false,
+          "response": "<evidence>\no34, o29, o86, o48, o79, o25, o76, o22, o92, o87, o13\n</evidence>\n\n<analysis>\n图中黄色圆形共有6个，其ID为o34, o29, o86, o48, o79, o25。图中蓝色正方形共有5个，其ID为o76, o22, o92, o87, o13。将两者相加，总数为11。\n</analysis>\n\n<answer>\n11\n</answer>"
+        },
+        "B1": {
+          "correct": false,
+          "answer": "16",
+          "evidence": [
+            "o13",
+            "o22",
+            "o25",
+            "o29",
+            "o34",
+            "o48",
+            "o76",
+            "o79",
+            "o86",
+            "o87",
+            "o92",
+            "o98"
+          ],
+          "evidence_f1": 0.9565,
+          "truncated": false,
+          "response": "<evidence>\no13, o22, o25, o29, o34, o48, o76, o79, o86, o87, o92, o98\n</evidence>\n<analysis>\n全图中黄色圆形12个，蓝色正方形4个；12 + 4 = 16。\n</analysis>\n<answer>\n16\n</answer>"
+        },
+        "B3-triple": {
+          "correct": false,
+          "answer": "16",
+          "evidence": [
+            "o13",
+            "o22",
+            "o25",
+            "o29",
+            "o34",
+            "o48",
+            "o76",
+            "o79",
+            "o86",
+            "o87",
+            "o92",
+            "o98"
+          ],
+          "evidence_f1": 0.9565,
+          "truncated": false,
+          "response": "<evidence>\no13, o22, o25, o29, o34, o48, o76, o79, o86, o87, o92, o98\n</evidence>\n<analysis>\n全图中黄色圆形12个，蓝色正方形4个；12 + 4 = 16。\n</analysis>\n<answer>\n16\n</answer>"
+        },
+        "M1": {
+          "correct": true,
+          "answer": "11",
+          "evidence": [
+            "o25",
+            "o29",
+            "o34",
+            "o48",
+            "o79",
+            "o86",
+            "o92",
+            "o87",
+            "o13",
+            "o76",
+            "o22"
+          ],
+          "evidence_f1": 1.0,
+          "truncated": false,
+          "response": "<evidence>\no25, o29, o34, o48, o79, o86, o92, o87, o13, o76, o22\n</evidence>\n<analysis>\n全图中黄色圆形7个，蓝色正方形4个；7 + 4 = 11。\n</analysis>\n<answer>\n11\n</answer>"
+        },
+        "M2": {
+          "correct": false,
+          "answer": "17",
+          "evidence": [
+            "o25",
+            "o29",
+            "o34",
+            "o48",
+            "o79",
+            "o86",
+            "o92",
+            "o87",
+            "o13",
+            "o76",
+            "o22",
+            "o40"
+          ],
+          "evidence_f1": 0.9565,
+          "truncated": false,
+          "response": "<evidence>\no25, o29, o34, o48, o79, o86, o92, o87, o13, o76, o22, o40\n</evidence>\n<analysis>\n全图中黄色圆形12个，蓝色正方形5个；12 + 5 = 17。\n</analysis>\n<answer>\n17\n</answer>"
+        }
+      }
+    },
+    {
+      "tag": "案例 D · 视觉依赖防伪（正常图精准作答 vs 纯文字循环复读截断）",
+      "sample_id": "s3_02901a4bf7df729b_original",
+      "split": "test_iid",
+      "task_family": "count_by_color_shape",
+      "difficulty": 4,
+      "question": "计算（左框内红色正方形的数量 − 左框内蓝色三角形的数量）。",
+      "ground_truth_answer": "1",
+      "ground_truth_evidence": [
+        "o16",
+        "o18",
+        "o22",
+        "o47",
+        "o65",
+        "o82"
+      ],
+      "image_path": "datasets/generated/stage3_train7200_v002/images/s3_02901a4bf7df729b_original.png",
+      "arms": {
+        "M1_image": {
+          "response": "<evidence>\no16, o22, o44, o65, o82, o47\n</evidence>\n<analysis>\n左框中红色正方形3个，蓝色三角形2个；3 - 2 = 1。\n</analysis>\n<answer>\n1\n</answer>",
+          "tokens": 70
+        },
+        "M1_text_only": {
+          "response": "<evidence>\n1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 6",
+          "tokens": 256,
+          "truncated": true
+        },
+        "M2_text_only": {
+          "response": "<evidence>\n1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 6",
+          "tokens": 256,
+          "truncated": true
+        }
+      }
+    }
+  ]
+}

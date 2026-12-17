@@ -67,6 +67,11 @@ artifacts/
 /datasets/images/*
 !/datasets/images/.gitkeep
 /datasets/generated/
+/datasets/external/
+
+# Personal / unrelated local scratch directories
+/irrelevant_to_project/
+/新建文件夹/
 
 # Large archives
 *.tar
